@@ -41,6 +41,8 @@
     "estimator": "Estimativa de Custos",
     "blog": "Blogue",
     "faq": "Perguntas Frequentes",
+    "domains": "Domínios",
+    "domainsHosting": "Domínios e alojamento",
     "contact": "Contacto",
     "bookConsultation": "Marcar Consulta",
     "getQuote": "Pedir Orçamento",
@@ -430,6 +432,69 @@
       "revisions": "Revisões",
       "support": "Apoio e manutenção"
     }
+  },
+  "domains": {
+    "eyebrow": "Domínios e alojamento",
+    "title": "Domínio, alojamento e website da mesma equipa",
+    "subtitle": "A Vorakai, Lda. também regista nomes de domínio e oferece alojamento web. Obtenha o seu domínio, aloje o site que construímos para si e configure email profissional, tudo num só lugar.",
+    "searchCta": "Pesquisar um domínio",
+    "talkCta": "Falar com a equipa",
+    "storeNote": "As encomendas são concluídas na nossa loja oficial, domains.vorakai.com, onde são mostrados os preços e a disponibilidade atuais.",
+    "viewOnStore": "Ver na loja",
+    "opensNewTab": "(abre num novo separador)",
+    "alsoAvailable": "Também na loja: Microsoft 365, segurança e cópias de segurança de websites, ferramentas de SEO e email marketing.",
+    "products": {
+      "registration": {
+        "name": "Registo de domínios",
+        "text": "Encontre e registe o nome da sua marca ou empresa."
+      },
+      "transfer": {
+        "name": "Transferência de domínios",
+        "text": "Mude para a Vorakai um domínio que já possui e gira-o com os seus outros serviços."
+      },
+      "hosting": {
+        "name": "Alojamento web",
+        "text": "Alojamento com painel de controlo cPanel para websites empresariais e email."
+      },
+      "wordpress": {
+        "name": "Alojamento WordPress",
+        "text": "Alojamento preparado para WordPress, para blogues, sites de empresas e lojas online."
+      },
+      "email": {
+        "name": "Email profissional",
+        "text": "Endereços de email no seu próprio domínio, como voce@suaempresa.com."
+      },
+      "ssl": {
+        "name": "Certificados SSL",
+        "text": "Mostre o cadeado e proteja os dados dos visitantes com HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "Um servidor virtual privado para aplicações à medida que precisam de mais controlo e potência."
+      },
+      "builder": {
+        "name": "Criador de websites",
+        "text": "Crie um website simples por si, com um editor guiado."
+      }
+    },
+    "whyTitle": "Porquê escolher-nos?",
+    "whyOne": {
+      "title": "Um só parceiro",
+      "text": "O seu website, domínio, alojamento e email são tratados pela mesma equipa, para que nada se perca entre fornecedores."
+    },
+    "whyTwo": {
+      "title": "Configurado com o seu site",
+      "text": "A construir um website com a Vora Labs? Peça-nos para apontar o domínio, ligar o alojamento e ativar o HTTPS."
+    },
+    "whyThree": {
+      "title": "Local, em Timor-Leste",
+      "text": "A Vorakai, Lda. está sediada em Díli, com apoio no seu fuso horário."
+    },
+    "ctaTitle": "Precisa de um domínio para o seu novo website?",
+    "ctaText": "Pesquise o nome agora ou marque uma consulta gratuita e ajudamos a escolher a configuração certa.",
+    "teaserTitle": "Precisa de um nome de domínio ou alojamento?",
+    "teaserText": "A Vorakai, Lda. também regista domínios e oferece alojamento, email profissional e SSL. Obtenha as bases do seu website com a mesma equipa.",
+    "teaserExplore": "Explorar domínios e alojamento"
   },
   "cta": {
     "title": "Tem uma ideia? Vamos construí-la.",

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/page-seo";
 import { CtaBanner } from "@/components/home/cta-banner";
+import { DomainsTeaser } from "@/components/home/domains-teaser";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { Hero } from "@/components/home/hero";
 import { MetricsBar } from "@/components/home/metrics-bar";
@@ -53,6 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero desktopSrc={heroDesktop} mobileSrc={heroMobile} />
       <MetricsBar metrics={metrics} />
       <ServicesSection services={services} />
+      <DomainsTeaser />
       <ProcessSection />
       <TechSection />
       <FeaturedProjects projects={featured.length > 0 ? featured : all.slice(0, 4)} />

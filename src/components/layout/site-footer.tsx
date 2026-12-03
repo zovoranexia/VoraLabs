@@ -24,6 +24,7 @@ export async function SiteFooter() {
   ];
   const services = [
     { label: nav("services"), href: "/#services" },
+    { label: nav("domainsHosting"), href: "/domains" },
     { label: nav("getQuote"), href: "/quote" },
   ];
 

@@ -41,6 +41,8 @@
     "estimator": "Cost Estimator",
     "blog": "Blog",
     "faq": "FAQ",
+    "domains": "Domains",
+    "domainsHosting": "Domains & Hosting",
     "contact": "Contact",
     "bookConsultation": "Book a Consultation",
     "getQuote": "Get a Quote",
@@ -430,6 +432,69 @@
       "revisions": "Revisions",
       "support": "Support & maintenance"
     }
+  },
+  "domains": {
+    "eyebrow": "Domains & hosting",
+    "title": "Domain, hosting and website from one team",
+    "subtitle": "Vorakai, Lda. also registers domain names and provides web hosting. Get your domain, host the site we build for you and set up professional email, all in one place.",
+    "searchCta": "Search for a domain",
+    "talkCta": "Ask our team",
+    "storeNote": "Orders are completed on our official store, domains.vorakai.com, where current prices and availability are shown.",
+    "viewOnStore": "View on the store",
+    "opensNewTab": "(opens in a new tab)",
+    "alsoAvailable": "Also on the store: Microsoft 365, website security and backups, SEO tools and email marketing.",
+    "products": {
+      "registration": {
+        "name": "Domain registration",
+        "text": "Find and register the name for your brand or business."
+      },
+      "transfer": {
+        "name": "Domain transfer",
+        "text": "Move a domain you already own to Vorakai and manage it with your other services."
+      },
+      "hosting": {
+        "name": "Web hosting",
+        "text": "Hosting with a cPanel control panel for business websites and email."
+      },
+      "wordpress": {
+        "name": "WordPress hosting",
+        "text": "Hosting prepared for WordPress, for blogs, company sites and online stores."
+      },
+      "email": {
+        "name": "Professional email",
+        "text": "Email addresses on your own domain, such as you@yourcompany.com."
+      },
+      "ssl": {
+        "name": "SSL certificates",
+        "text": "Show the padlock and protect visitor data with HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "A virtual private server for custom apps that need more control and power."
+      },
+      "builder": {
+        "name": "Website builder",
+        "text": "Build a simple website yourself with a guided editor."
+      }
+    },
+    "whyTitle": "Why get them from us?",
+    "whyOne": {
+      "title": "One partner",
+      "text": "Your website, domain, hosting and email are handled by the same team, so nothing falls between vendors."
+    },
+    "whyTwo": {
+      "title": "Set up with your site",
+      "text": "Building a website with Vora Labs? Ask us to point your domain, connect hosting and switch on HTTPS."
+    },
+    "whyThree": {
+      "title": "Local, in Timor-Leste",
+      "text": "Vorakai, Lda. is based in Dili, with support in your time zone."
+    },
+    "ctaTitle": "Need a domain for your new website?",
+    "ctaText": "Search for the name now, or book a free consultation and we will help you choose the right setup.",
+    "teaserTitle": "Need a domain name or hosting?",
+    "teaserText": "Vorakai, Lda. also registers domains and provides hosting, professional email and SSL. Get the foundations of your website from the same team.",
+    "teaserExplore": "Explore domains & hosting"
   },
   "cta": {
     "title": "Have an idea? Let's build it.",

@@ -41,6 +41,8 @@
     "estimator": "Estimasi Biaya",
     "blog": "Blog",
     "faq": "FAQ",
+    "domains": "Domain",
+    "domainsHosting": "Domain & Hosting",
     "contact": "Kontak",
     "bookConsultation": "Jadwalkan Konsultasi",
     "getQuote": "Minta Penawaran",
@@ -430,6 +432,69 @@
       "revisions": "Revisi",
       "support": "Dukungan & pemeliharaan"
     }
+  },
+  "domains": {
+    "eyebrow": "Domain & hosting",
+    "title": "Domain, hosting, dan website dari satu tim",
+    "subtitle": "Vorakai, Lda. juga mendaftarkan nama domain dan menyediakan hosting web. Dapatkan domain Anda, hosting-kan situs yang kami bangun, dan siapkan email profesional, semuanya di satu tempat.",
+    "searchCta": "Cari domain",
+    "talkCta": "Tanya tim kami",
+    "storeNote": "Pesanan diselesaikan di toko resmi kami, domains.vorakai.com, yang menampilkan harga dan ketersediaan terkini.",
+    "viewOnStore": "Lihat di toko",
+    "opensNewTab": "(dibuka di tab baru)",
+    "alsoAvailable": "Juga tersedia di toko: Microsoft 365, keamanan dan pencadangan website, alat SEO, dan email marketing.",
+    "products": {
+      "registration": {
+        "name": "Pendaftaran domain",
+        "text": "Temukan dan daftarkan nama untuk merek atau bisnis Anda."
+      },
+      "transfer": {
+        "name": "Transfer domain",
+        "text": "Pindahkan domain yang sudah Anda miliki ke Vorakai dan kelola bersama layanan Anda yang lain."
+      },
+      "hosting": {
+        "name": "Hosting web",
+        "text": "Hosting dengan panel kontrol cPanel untuk website bisnis dan email."
+      },
+      "wordpress": {
+        "name": "Hosting WordPress",
+        "text": "Hosting yang disiapkan untuk WordPress, untuk blog, situs perusahaan, dan toko online."
+      },
+      "email": {
+        "name": "Email profesional",
+        "text": "Alamat email di domain Anda sendiri, seperti anda@perusahaananda.com."
+      },
+      "ssl": {
+        "name": "Sertifikat SSL",
+        "text": "Tampilkan ikon gembok dan lindungi data pengunjung dengan HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "Server pribadi virtual untuk aplikasi khusus yang membutuhkan kontrol dan tenaga lebih."
+      },
+      "builder": {
+        "name": "Pembuat website",
+        "text": "Buat website sederhana sendiri dengan editor yang memandu."
+      }
+    },
+    "whyTitle": "Mengapa memilih kami?",
+    "whyOne": {
+      "title": "Satu mitra",
+      "text": "Website, domain, hosting, dan email Anda ditangani tim yang sama, sehingga tidak ada yang terlewat di antara vendor."
+    },
+    "whyTwo": {
+      "title": "Disiapkan bersama situs Anda",
+      "text": "Membangun website dengan Vora Labs? Minta kami mengarahkan domain, menghubungkan hosting, dan mengaktifkan HTTPS."
+    },
+    "whyThree": {
+      "title": "Lokal, di Timor-Leste",
+      "text": "Vorakai, Lda. berbasis di Dili, dengan dukungan di zona waktu Anda."
+    },
+    "ctaTitle": "Butuh domain untuk website baru Anda?",
+    "ctaText": "Cari namanya sekarang, atau pesan konsultasi gratis dan kami bantu memilih pengaturan yang tepat.",
+    "teaserTitle": "Butuh nama domain atau hosting?",
+    "teaserText": "Vorakai, Lda. juga mendaftarkan domain dan menyediakan hosting, email profesional, dan SSL. Dapatkan fondasi website Anda dari tim yang sama.",
+    "teaserExplore": "Jelajahi domain & hosting"
   },
   "cta": {
     "title": "Punya ide? Mari kita wujudkan.",

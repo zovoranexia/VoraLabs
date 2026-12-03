@@ -268,8 +268,10 @@ demo-vektra.vorakai.com {
 ```
 
 ```bash
-sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 ```
+
+(Gunakan `sudo -u caddy`, bukan root: validasi sebagai root dapat membuat file log Caddy berpemilik root sehingga service gagal start.)
 
 **Jika aplikasi demo-nya Next.js**, pastikan `next.config.ts`-nya tidak mengirim `X-Frame-Options` dan boleh juga menetapkan CSP sendiri:
 

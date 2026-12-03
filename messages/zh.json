@@ -41,6 +41,8 @@
     "estimator": "费用估算",
     "blog": "博客",
     "faq": "常见问题",
+    "domains": "域名与主机",
+    "domainsHosting": "域名与主机",
     "contact": "联系我们",
     "bookConsultation": "预约咨询",
     "getQuote": "获取报价",
@@ -430,6 +432,69 @@
       "revisions": "修改",
       "support": "支持与维护"
     }
+  },
+  "domains": {
+    "eyebrow": "域名与主机",
+    "title": "域名、主机与网站，一个团队搞定",
+    "subtitle": "Vorakai, Lda. 同时提供域名注册和网站主机服务。在同一处获取您的域名、托管我们为您建设的网站，并设置专业企业邮箱。",
+    "searchCta": "搜索域名",
+    "talkCta": "咨询我们的团队",
+    "storeNote": "订单在我们的官方商店 domains.vorakai.com 完成，那里显示当前价格和可用性。",
+    "viewOnStore": "在商店查看",
+    "opensNewTab": "（在新标签页中打开）",
+    "alsoAvailable": "商店还提供：Microsoft 365、网站安全与备份、SEO 工具和电子邮件营销。",
+    "products": {
+      "registration": {
+        "name": "域名注册",
+        "text": "查找并注册适合您品牌或企业的名称。"
+      },
+      "transfer": {
+        "name": "域名转入",
+        "text": "将您已有的域名转入 Vorakai，与您的其他服务一起管理。"
+      },
+      "hosting": {
+        "name": "网站主机",
+        "text": "配备 cPanel 控制面板的主机，适用于企业网站和邮箱。"
+      },
+      "wordpress": {
+        "name": "WordPress 主机",
+        "text": "为 WordPress 优化的主机，适合博客、公司网站和网店。"
+      },
+      "email": {
+        "name": "专业企业邮箱",
+        "text": "使用您自己域名的邮箱地址，例如 you@yourcompany.com。"
+      },
+      "ssl": {
+        "name": "SSL 证书",
+        "text": "显示安全锁标志，用 HTTPS 保护访客数据。"
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "虚拟专用服务器，适合需要更多控制权和性能的定制应用。"
+      },
+      "builder": {
+        "name": "网站建设工具",
+        "text": "通过引导式编辑器，自己搭建简单的网站。"
+      }
+    },
+    "whyTitle": "为什么选择我们？",
+    "whyOne": {
+      "title": "一个合作伙伴",
+      "text": "您的网站、域名、主机和邮箱由同一团队负责，不会在不同供应商之间出现遗漏。"
+    },
+    "whyTwo": {
+      "title": "与网站一同设置",
+      "text": "正在与 Vora Labs 建设网站？请我们为您解析域名、连接主机并启用 HTTPS。"
+    },
+    "whyThree": {
+      "title": "本地团队，位于东帝汶",
+      "text": "Vorakai, Lda. 总部位于帝力，提供与您时区一致的支持。"
+    },
+    "ctaTitle": "新网站需要域名吗？",
+    "ctaText": "立即搜索名称，或预约免费咨询，我们帮您选择合适的方案。",
+    "teaserTitle": "需要域名或主机吗？",
+    "teaserText": "Vorakai, Lda. 同时提供域名注册、主机、专业企业邮箱和 SSL。从同一团队获得网站的全部基础。",
+    "teaserExplore": "了解域名与主机"
   },
   "cta": {
     "title": "有想法？让我们一起实现。",

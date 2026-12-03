@@ -127,4 +127,5 @@ src/lib/           prisma client, USD + Dili-time helpers, localised-content hel
 ## Notes
 
 - The seeded project previews are generated SVG mockups of fictional client sites; replace them with real screenshots from the CMS. Each seeded project's `demoUrl` is `/demo/<slug>` (built-in responsive demo sites); point it to a real site in the CMS when you have one.
+- **Domains & hosting:** Vorakai, Lda. also sells domains and hosting through its own store. The site shows a homepage teaser and a `/domains` page that link to the matching product pages on <https://domains.vorakai.com>. Store URL and product list live in [`src/config/domains.ts`](src/config/domains.ts); prices are deliberately not copied (they change on the store). Copy is in the `domains` namespace of `messages/<locale>.json`, and the page has its own SEO override in the CMS (SEO & analytics → Domains & hosting).
 - `public/brand/vora-labs-logo.png` is the supplied Vora Labs logo, kept as a reference asset.

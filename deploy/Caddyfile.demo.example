@@ -2,7 +2,7 @@
 # in the Vora Labs preview viewer. Append it to /etc/caddy/Caddyfile (one block per demo).
 #
 #   sudo nano /etc/caddy/Caddyfile
-#   sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#   sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 #
 # Then in the CMS (Admin → Portfolio → project → Demo URL) enter: https://demo-vektra.vorakai.com
 #

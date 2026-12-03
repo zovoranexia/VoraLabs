@@ -10,6 +10,7 @@ const STATIC_PAGES = [
   { key: "home", path: "", priority: 1, changeFrequency: "weekly" },
   { key: "portfolio", path: "/portfolio", priority: 0.9, changeFrequency: "weekly" },
   { key: "estimator", path: "/estimator", priority: 0.8, changeFrequency: "monthly" },
+  { key: "domains", path: "/domains", priority: 0.7, changeFrequency: "monthly" },
   { key: "booking", path: "/booking", priority: 0.8, changeFrequency: "monthly" },
   { key: "quote", path: "/quote", priority: 0.7, changeFrequency: "monthly" },
   { key: "blog", path: "/blog", priority: 0.8, changeFrequency: "weekly" },

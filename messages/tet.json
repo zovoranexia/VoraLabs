@@ -41,6 +41,8 @@
     "estimator": "Kalkula Kustu",
     "blog": "Blog",
     "faq": "Pergunta Barak",
+    "domains": "Domíniu",
+    "domainsHosting": "Domíniu & Hosting",
     "contact": "Kontaktu",
     "bookConsultation": "Marka Konsultasaun",
     "getQuote": "Husu Orsamentu",
@@ -430,6 +432,69 @@
       "revisions": "Revizaun",
       "support": "Apoiu no manutensaun"
     }
+  },
+  "domains": {
+    "eyebrow": "Domíniu & hosting",
+    "title": "Domíniu, hosting no website husi ekipa ida de'it",
+    "subtitle": "Vorakai, Lda. mós rejistu naran domíniu no fornese hosting web. Hetan ita-nia domíniu, hosting ba website neʼebé ami harii no hari'i email profisionál, hotu iha fatin ida de'it.",
+    "searchCta": "Buka domíniu",
+    "talkCta": "Husu ami-nia ekipa",
+    "storeNote": "Enkomenda kompleta iha ami-nia loja ofisiál, domains.vorakai.com, neʼebé hatudu folin no disponibilidade atuál.",
+    "viewOnStore": "Haree iha loja",
+    "opensNewTab": "(loke iha tab foun)",
+    "alsoAvailable": "Iha loja mós: Microsoft 365, seguransa no backup website, ferramenta SEO no email marketing.",
+    "products": {
+      "registration": {
+        "name": "Rejistu domíniu",
+        "text": "Buka no rejistu naran ba ita-nia marka ka negósiu."
+      },
+      "transfer": {
+        "name": "Transferénsia domíniu",
+        "text": "Book domíniu neʼebé ita iha ona mai Vorakai no jere hamutuk ho ita-nia servisu seluk."
+      },
+      "hosting": {
+        "name": "Hosting web",
+        "text": "Hosting ho painel kontrolu cPanel ba website negósiu no email."
+      },
+      "wordpress": {
+        "name": "Hosting WordPress",
+        "text": "Hosting preparadu ba WordPress, ba blog, website kompañia no loja online."
+      },
+      "email": {
+        "name": "Email profisionál",
+        "text": "Enderesu email iha ita-nia domíniu rasik, hanesan ita@ita-nia-kompañia.com."
+      },
+      "ssl": {
+        "name": "Sertifikadu SSL",
+        "text": "Hatudu kadeadu no proteje dadus bainaka ho HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "Servidór virtuál privadu ba aplikasaun espesiál neʼebé presiza kontrolu no forsa liu."
+      },
+      "builder": {
+        "name": "Harii website",
+        "text": "Harii website simples ho ita-nia an liu husi editór neʼebé gia ita."
+      }
+    },
+    "whyTitle": "Tanbasá hetan husi ami?",
+    "whyOne": {
+      "title": "Parseiru ida",
+      "text": "Ita-nia website, domíniu, hosting no email ekipa ida de'it mak jere, nune'e laiha buat ida monu entre fornesedór."
+    },
+    "whyTwo": {
+      "title": "Hari'i hamutuk ho ita-nia site",
+      "text": "Harii website ho Vora Labs? Husu ami atu hatudu domíniu, liga hosting no ativa HTTPS."
+    },
+    "whyThree": {
+      "title": "Lokál, iha Timor-Leste",
+      "text": "Vorakai, Lda. hela iha Dili, ho apoiu iha ita-nia oras."
+    },
+    "ctaTitle": "Presiza domíniu ba ita-nia website foun?",
+    "ctaText": "Buka naran agora, ka marka konsultasaun grátis no ami sei ajuda ita hili konfigurasaun loos.",
+    "teaserTitle": "Presiza naran domíniu ka hosting?",
+    "teaserText": "Vorakai, Lda. mós rejistu domíniu no fornese hosting, email profisionál no SSL. Hetan fundasaun ba ita-nia website husi ekipa ida de'it.",
+    "teaserExplore": "Haree domíniu & hosting"
   },
   "cta": {
     "title": "Iha ideia ida? Ita harii hamutuk.",
