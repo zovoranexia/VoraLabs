@@ -499,7 +499,7 @@ sudo cp /opt/voralabs/deploy/Caddyfile.example /etc/caddy/Caddyfile
 sudo nano /etc/caddy/Caddyfile      # domain sudah labs.vorakai.com; periksa email notifikasi sertifikat
 
 sudo install -d -o caddy -g caddy /var/log/caddy
-sudo caddy validate --config /etc/caddy/Caddyfile
+sudo -u caddy caddy validate --config /etc/caddy/Caddyfile   # jalankan sebagai user caddy, bukan root (lihat catatan di bawah)
 sudo systemctl enable --now caddy
 sudo systemctl reload caddy
 sudo systemctl status caddy --no-pager | head -n 12
@@ -508,6 +508,8 @@ sudo systemctl status caddy --no-pager | head -n 12
 Isi Caddyfile (lihat [`deploy/Caddyfile.example`](../deploy/Caddyfile.example)): `encode zstd gzip`, batas unggahan 12 MB, HSTS & `nosniff`, `reverse_proxy 127.0.0.1:3000` dengan health check ke `/api/health`, dan log akses berotasi.
 
 Caddy meneruskan `X-Forwarded-For` dengan **menimpa** nilai kiriman klien; aplikasi memakainya untuk pembatasan laju (rate limit) per IP, jadi pengunjung tidak bisa memalsukannya.
+
+> **Catatan:** jangan menjalankan `sudo caddy validate` (sebagai root) setelah folder log dibuat. Perintah itu membuat `/var/log/caddy/voralabs.log` dengan pemilik `root`, lalu service gagal start dengan `open /var/log/caddy/voralabs.log: permission denied`. Jika terlanjur: `sudo chown -R caddy:caddy /var/log/caddy && sudo systemctl restart caddy`.
 
 Jika sertifikat belum terbit, lihat log: `sudo journalctl -u caddy -n 50 --no-pager` (penyebab umum: DNS belum menunjuk ke VPS, port 80/443 tertutup).
 
