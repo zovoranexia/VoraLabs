@@ -531,7 +531,8 @@
     "privacy": "隐私政策",
     "terms": "服务条款",
     "timezone": "办公时间：周一至周五 09:00–17:00 TLT (UTC+9)",
-    "currency": "所有价格均为美元"
+    "currency": "所有价格均为美元",
+    "weAccept": "支持的付款方式"
   },
   "validation": {
     "required": "此项为必填",

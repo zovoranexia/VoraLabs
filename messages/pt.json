@@ -531,7 +531,8 @@
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",
     "timezone": "Horário: seg–sex, 09:00–17:00 TLT (UTC+9)",
-    "currency": "Todos os preços em USD"
+    "currency": "Todos os preços em USD",
+    "weAccept": "Aceitamos"
   },
   "validation": {
     "required": "Este campo é obrigatório",

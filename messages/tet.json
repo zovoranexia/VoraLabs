@@ -531,7 +531,8 @@
     "privacy": "Politika privasidade",
     "terms": "Termu servisu",
     "timezone": "Oras servisu: Seg–Sex, 09:00–17:00 TLT (UTC+9)",
-    "currency": "Folin hotu iha USD"
+    "currency": "Folin hotu iha USD",
+    "weAccept": "Ami simu"
   },
   "validation": {
     "required": "Kampu ida ne'e presiza",

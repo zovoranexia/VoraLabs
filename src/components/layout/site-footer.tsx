@@ -5,6 +5,7 @@ import { COMPANY } from "@/config/site";
 import { getContact } from "@/lib/settings";
 import { Container } from "@/components/ui/section";
 import { Logo } from "./logo";
+import { PaymentMethods } from "./payment-methods";
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
@@ -60,8 +61,11 @@ export async function SiteFooter() {
         <FooterColumn title={t("resources")} links={resources} />
       </Container>
       <div className="border-t border-border">
-        <Container className="flex flex-col items-center justify-between gap-2 py-5 text-sm text-muted sm:flex-row">
+        {/* Right padding keeps the payment badges clear of the floating chat / WhatsApp buttons. */}
+        <Container className="flex flex-col items-center justify-between gap-4 py-5 text-sm text-muted sm:flex-row sm:pr-24 lg:pr-28">
           <p>{t("rights", { year })}</p>
+          <PaymentMethods />
+
         </Container>
       </div>
     </footer>

@@ -531,7 +531,8 @@
     "privacy": "Privacy policy",
     "terms": "Terms of service",
     "timezone": "Office hours: Mon–Fri, 09:00–17:00 TLT (UTC+9)",
-    "currency": "All prices in USD"
+    "currency": "All prices in USD",
+    "weAccept": "We accept"
   },
   "validation": {
     "required": "This field is required",

@@ -531,7 +531,8 @@
     "privacy": "개인정보 처리방침",
     "terms": "서비스 약관",
     "timezone": "운영 시간: 월–금 09:00–17:00 TLT (UTC+9)",
-    "currency": "모든 가격은 USD 기준"
+    "currency": "모든 가격은 USD 기준",
+    "weAccept": "결제 수단"
   },
   "validation": {
     "required": "필수 입력 항목입니다",

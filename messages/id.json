@@ -531,7 +531,8 @@
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan layanan",
     "timezone": "Jam kerja: Sen–Jum, 09:00–17:00 TLT (UTC+9)",
-    "currency": "Semua harga dalam USD"
+    "currency": "Semua harga dalam USD",
+    "weAccept": "Kami menerima"
   },
   "validation": {
     "required": "Kolom ini wajib diisi",
