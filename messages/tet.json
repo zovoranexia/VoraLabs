@@ -50,7 +50,7 @@
   },
   "hero": {
     "eyebrow": "Ajénsia dezenvolvimentu web · Dili, Timor-Leste",
-    "title": "Ami harii <hl>produtu dijitál</hl> ne'ebé bele kreske.",
+    "title": "Ami harii <hl>produtu dijitál</hl> ne'ebé prontu atu buras.",
     "subtitle": "Website, loja online no aplikasaun web ne'ebé lalais, seguru no prontu ba SEO — dezeña, harii no apoia husi ekipa sénior ida deit, ho folin transparente iha USD hahú husi loron dahuluk.",
     "ctaPrimary": "Marka Konsultasaun",
     "ctaSecondary": "Haree Demo Moris",
@@ -436,10 +436,10 @@
   "domains": {
     "eyebrow": "Domíniu & hosting",
     "title": "Domíniu, hosting no website husi ekipa ida de'it",
-    "subtitle": "Vorakai, Lda. mós rejistu naran domíniu no fornese hosting web. Hetan ita-nia domíniu, hosting ba website neʼebé ami harii no hari'i email profisionál, hotu iha fatin ida de'it.",
+    "subtitle": "Vorakai, Lda. mós rejistu naran domíniu no fornese hosting web. Hetan ita-nia domíniu, hosting ba website ne'ebé ami harii no hari'i email profisionál, hotu iha fatin ida de'it.",
     "searchCta": "Buka domíniu",
     "talkCta": "Husu ami-nia ekipa",
-    "storeNote": "Enkomenda kompleta iha ami-nia loja ofisiál, domains.vorakai.com, neʼebé hatudu folin no disponibilidade atuál.",
+    "storeNote": "Enkomenda kompleta iha ami-nia loja ofisiál, domains.vorakai.com, ne'ebé hatudu folin no disponibilidade atuál.",
     "viewOnStore": "Haree iha loja",
     "opensNewTab": "(loke iha tab foun)",
     "alsoAvailable": "Iha loja mós: Microsoft 365, seguransa no backup website, ferramenta SEO no email marketing.",
@@ -450,7 +450,7 @@
       },
       "transfer": {
         "name": "Transferénsia domíniu",
-        "text": "Book domíniu neʼebé ita iha ona mai Vorakai no jere hamutuk ho ita-nia servisu seluk."
+        "text": "Book domíniu ne'ebé ita iha ona mai Vorakai no jere hamutuk ho ita-nia servisu seluk."
       },
       "hosting": {
         "name": "Hosting web",
@@ -470,11 +470,11 @@
       },
       "vps": {
         "name": "VPS",
-        "text": "Servidór virtuál privadu ba aplikasaun espesiál neʼebé presiza kontrolu no forsa liu."
+        "text": "Servidór virtuál privadu ba aplikasaun espesiál ne'ebé presiza kontrolu no forsa liu."
       },
       "builder": {
         "name": "Harii website",
-        "text": "Harii website simples ho ita-nia an liu husi editór neʼebé gia ita."
+        "text": "Harii website simples ho ita-nia an liu husi editór ne'ebé gia ita."
       }
     },
     "whyTitle": "Tanbasá hetan husi ami?",
