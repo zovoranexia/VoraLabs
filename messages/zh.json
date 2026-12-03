@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "siteTitle": "VoraDev — 可扩展的网站与 Web 应用",
+    "siteDescription": "VoraDev 设计并开发快速、SEO 友好的网站、电商商店和定制 Web 应用。美元透明报价、在线演示，团队位于东帝汶。"
+  },
+  "common": {
+    "learnMore": "了解更多",
+    "readMore": "阅读更多",
+    "viewAll": "查看全部",
+    "backToTop": "返回顶部",
+    "loading": "加载中…",
+    "submit": "提交",
+    "cancel": "取消",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "send": "发送",
+    "search": "搜索",
+    "from": "起价",
+    "perProject": "每个项目",
+    "days": "{count} 天",
+    "weeks": "{count} 周",
+    "daysRange": "{min}–{max} 天",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "toggleTheme": "切换浅色 / 深色模式",
+    "language": "语言",
+    "skipToContent": "跳转到内容",
+    "required": "必填",
+    "optional": "选填",
+    "yes": "是",
+    "no": "否",
+    "share": "分享",
+    "copied": "链接已复制"
+  },
+  "nav": {
+    "home": "首页",
+    "services": "服务",
+    "portfolio": "作品集",
+    "process": "流程",
+    "estimator": "费用估算",
+    "blog": "博客",
+    "faq": "常见问题",
+    "contact": "联系我们",
+    "bookConsultation": "预约咨询",
+    "getQuote": "获取报价",
+    "primary": "主导航"
+  },
+  "hero": {
+    "eyebrow": "网站开发机构 · 东帝汶 帝力",
+    "title": "我们打造可扩展的<hl>数字产品</hl>。",
+    "subtitle": "快速、安全、SEO 友好的网站、网店和定制 Web 应用——由同一支资深团队设计、开发与支持，从第一天起就提供透明的美元报价。",
+    "ctaPrimary": "预约咨询",
+    "ctaSecondary": "浏览在线演示",
+    "badges": {
+      "pricing": "美元透明报价",
+      "speed": "Core Web Vitals 90+",
+      "source": "源代码归您所有"
+    }
+  },
+  "metrics": {
+    "clients": "满意客户",
+    "projects": "完成项目",
+    "uptime": "正常运行时间",
+    "languages": "支持语言"
+  },
+  "services": {
+    "eyebrow": "服务套餐",
+    "title": "选择套餐，价格一目了然。",
+    "subtitle": "每个套餐均包含 SSL、响应式设计、SEO 基础和上线后支持。需要其他方案？估算器几秒钟即可给出价格。",
+    "startingAt": "起价",
+    "delivery": "交付周期",
+    "mostPopular": "最受欢迎",
+    "cta": "选择此套餐",
+    "includes": "包含内容",
+    "customNote": "不确定哪个适合？试试费用估算器，或预约 45 分钟免费咨询。"
+  },
+  "process": {
+    "eyebrow": "合作流程",
+    "title": "从创意到上线，路径清晰",
+    "subtitle": "五个可预期的步骤、每周演示，范围和预算绝无意外。",
+    "stepLabel": "第 {number} 步",
+    "steps": {
+      "discovery": {
+        "title": "需求调研与咨询",
+        "description": "我们了解您的目标、受众和限制，然后就范围、时间表和美元固定报价达成一致。"
+      },
+      "design": {
+        "title": "UI/UX 设计与原型",
+        "description": "在编写任何生产代码之前，您可以在任意设备上审阅线框图和可点击原型。"
+      },
+      "development": {
+        "title": "全栈开发",
+        "description": "类型安全、经过测试的 Next.js 和 Node.js 代码，配备由您掌控的 CMS，以短迭代和每周演示的方式构建。"
+      },
+      "qa": {
+        "title": "质量测试与修改",
+        "description": "跨浏览器和设备测试、性能与无障碍审计，以及套餐内包含的修改轮次。"
+      },
+      "launch": {
+        "title": "上线与持续支持",
+        "description": "安全部署、数据分析、培训和维护保障，让您的网站始终快速在线。"
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "技术与质量",
+    "title": "现代技术栈，可衡量的标准。",
+    "subtitle": "我们采用成熟的开放技术，让您的网站加载迅速、易于维护，也不会被我们锁定。",
+    "guarantees": {
+      "ssl": {
+        "title": "SSL / HTTPS 安全",
+        "description": "默认加密，配备加固的安全头和安全认证。"
+      },
+      "speed": {
+        "title": "Core Web Vitals 90+",
+        "description": "优化图片、边缘缓存和精简 JavaScript，获得顶级 Lighthouse 分数。"
+      },
+      "seo": {
+        "title": "SEO 就绪架构",
+        "description": "内置语义化标记、站点地图、结构化数据和本地化元数据。"
+      },
+      "responsive": {
+        "title": "移动优先响应式",
+        "description": "优先为手机设计，并在平板、笔记本和大屏幕上精心打磨。"
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "作品集",
+    "title": "可点击体验的在线演示",
+    "subtitle": "按行业浏览已完成的项目，在桌面、平板和手机上预览，然后申请类似项目。",
+    "searchPlaceholder": "搜索项目、技术或标签…",
+    "searchLabel": "搜索项目",
+    "filterLabel": "按行业筛选",
+    "sortLabel": "排序方式",
+    "sort": {
+      "newest": "最新",
+      "featured": "精选",
+      "priceAsc": "价格：从低到高"
+    },
+    "results": "{count, plural, =0 {未找到项目} other {# 个项目}}",
+    "demo": "演示",
+    "caseStudy": "案例研究",
+    "referencePrice": "参考价格",
+    "bookmark": "收藏项目",
+    "bookmarked": "已收藏",
+    "inquire": "咨询此项目",
+    "empty": "没有符合搜索条件的项目。请尝试其他关键词或分类。",
+    "clearFilters": "清除筛选",
+    "viewAllProjects": "查看所有项目",
+    "categories": {
+      "all": "全部",
+      "property": "房地产",
+      "fnb": "餐饮",
+      "education": "教育",
+      "corporate": "企业",
+      "ecommerce": "电子商务",
+      "logistics-saas": "物流 / SaaS"
+    }
+  },
+  "preview": {
+    "title": "在线预览",
+    "viewports": "预览尺寸",
+    "desktop": "桌面",
+    "tablet": "平板",
+    "mobile": "手机",
+    "requestSimilar": "申请类似项目",
+    "openNewTab": "在新标签页打开",
+    "close": "关闭预览",
+    "backToProject": "返回案例研究",
+    "loadingDemo": "正在加载演示…",
+    "frameTitle": "{project} 在线演示"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "作品集",
+    "demo": "演示",
+    "screenshots": "截图",
+    "overview": "概览",
+    "clientChallenge": "客户挑战",
+    "technicalSolution": "技术方案",
+    "keyFeatures": "核心功能",
+    "results": "成果",
+    "performance": "性能",
+    "performanceNote": "上线时在移动设备上测得的 Lighthouse 与 Core Web Vitals 快照。",
+    "scores": {
+      "performance": "性能",
+      "accessibility": "无障碍",
+      "bestPractices": "最佳实践",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "最大内容绘制 (LCP)",
+      "cls": "累积布局偏移 (CLS)",
+      "inp": "下次绘制交互 (INP)"
+    },
+    "desktopView": "桌面",
+    "mobileView": "手机",
+    "startingPrice": "套餐起价",
+    "priceNote": "美元参考价格。最终报价取决于项目范围。",
+    "requestSimilar": "申请类似项目",
+    "bookConsultation": "预约咨询",
+    "deliverables": "包含交付物",
+    "deliverable": {
+      "ssl": "SSL 证书与 HTTPS",
+      "responsive": "响应式设计",
+      "sourceCode": "完整源代码",
+      "support": "30 天免费支持"
+    },
+    "trust": {
+      "ownership": "100% 代码所有权",
+      "payments": "按里程碑美元付款",
+      "warranty": "上线后质保"
+    },
+    "specs": {
+      "title": "项目详情",
+      "lastUpdate": "最后更新",
+      "techStack": "技术栈",
+      "highResolution": "高分辨率",
+      "browsers": "兼容浏览器",
+      "responsive": "响应式布局",
+      "delivery": "预计交付时间",
+      "category": "分类",
+      "client": "客户",
+      "tags": "标签"
+    },
+    "relatedProjects": "更多类似项目",
+    "notFound": "未找到该项目。"
+  },
+  "estimator": {
+    "eyebrow": "费用估算",
+    "title": "几秒钟估算您的项目",
+    "subtitle": "选择您的需求，即刻查看美元价格区间和时间表。无需注册。",
+    "step": {
+      "type": "网站类型",
+      "pages": "页面数量",
+      "addons": "附加功能",
+      "priority": "交付优先级"
+    },
+    "types": {
+      "LANDING_PAGE": "落地页",
+      "COMPANY_PROFILE": "企业官网",
+      "ECOMMERCE": "电子商务",
+      "CUSTOM_WEB_APP": "定制 Web 应用"
+    },
+    "pagesValue": "{count} 个页面",
+    "pagesMax": "{count}+ 个页面",
+    "pagesHint": "拖动滑块设置大致的独立页面或界面数量。",
+    "addons": {
+      "i18n": "多语言 (i18n)",
+      "payment": "支付网关",
+      "booking": "预订系统",
+      "cms": "定制管理后台 CMS",
+      "seo": "高级 SEO",
+      "api": "API 集成",
+      "chat": "在线客服"
+    },
+    "priority": {
+      "standard": "标准",
+      "standardNote": "常规排期，性价比最高。",
+      "express": "加急",
+      "expressNote": "优先团队与更快交付（费用 +30%，约快 40%）。"
+    },
+    "summary": "您的估算",
+    "priceRange": "预估价格",
+    "timeline": "预估周期",
+    "timelineValue": "{min}–{max} 天",
+    "breakdown": "明细",
+    "basePackage": "基础套餐",
+    "extraPages": "额外页面",
+    "addonsTotal": "附加功能",
+    "expressSurcharge": "加急附加费",
+    "lock": "锁定估算并申请报价",
+    "disclaimer": "这是不具约束力的美元估算。简短的需求沟通后，我们将确认固定报价。",
+    "pagesIncluded": "基础套餐已包含 {count} 个页面。",
+    "included": "已包含"
+  },
+  "quote": {
+    "eyebrow": "申请报价",
+    "title": "告诉我们您的项目",
+    "subtitle": "分享一些细节，我们将在一个工作日内（帝力时间）回复后续步骤和固定报价。",
+    "fields": {
+      "fullName": "姓名",
+      "email": "电子邮箱",
+      "phone": "电话 / WhatsApp",
+      "company": "公司名称",
+      "serviceType": "服务类型",
+      "budget": "目标预算（美元）",
+      "launchDate": "目标上线日期",
+      "references": "设计参考网址",
+      "brief": "项目简介",
+      "attachment": "补充文档"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "you@company.com",
+      "phone": "+670 7700 0000",
+      "company": "您的公司",
+      "budget": "例如 2500",
+      "references": "每行一个网址——您喜欢的网站",
+      "brief": "您要做什么、面向谁，成功的标准是什么？"
+    },
+    "attachmentHint": "PDF、DOCX、PNG 或 JPG——最大 10 MB。",
+    "attachmentChoose": "选择文件",
+    "attachmentRemove": "移除文件",
+    "estimateAttached": "已附上您的估算：{range}，约 {days} 天。",
+    "submit": "提交申请",
+    "submitting": "发送中…",
+    "successTitle": "已收到您的申请——谢谢！",
+    "successMessage": "我们已保存您的项目简介，并将在一个工作日内（帝力时间）回复。参考编号：{reference}。",
+    "newRequest": "再提交一个申请",
+    "error": "发送申请时出错。请重试，或通过 WhatsApp 联系我们。",
+    "projectRef": "参考项目：{name}",
+    "selectPlaceholder": "请选择服务"
+  },
+  "booking": {
+    "eyebrow": "免费咨询",
+    "title": "预约 45 分钟咨询",
+    "subtitle": "选择适合您的时间。所有时段均为帝力时间（TLT，UTC+9），周一至周五，09:00–17:00。",
+    "selectDate": "1. 选择日期",
+    "selectTime": "2. 选择时间",
+    "yourDetails": "3. 您的信息",
+    "timezoneNote": "时间以帝力时间显示（TLT，UTC+9）。",
+    "yourLocalTime": "您的当地时间：{time}",
+    "platform": "会议平台",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "WhatsApp 通话"
+    },
+    "topic": "您想讨论什么？",
+    "topicPlaceholder": "简要描述您的项目或问题",
+    "noSlots": "当天没有空闲时段。请选择其他日期。",
+    "slotTaken": "该时段刚刚被其他人预订。请选择其他时间。",
+    "weekendClosed": "休息（周末）",
+    "confirm": "确认预约",
+    "confirming": "预约中…",
+    "confirmedTitle": "预约成功！",
+    "confirmedMessage": "您的咨询已确认：{when}。日历邀请可供下载。",
+    "downloadIcs": "添加到日历 (.ics)",
+    "bookAnother": "预约其他时间",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "error": "无法完成预约。请重试。",
+    "selectDatePrompt": "请选择日期以查看可预约时间。",
+    "meetingNote": "通话前，我们的团队会与您联系并提供会议详情。"
+  },
+  "chat": {
+    "title": "与 VoraDev 聊天",
+    "subtitle": "我们通常会在几小时内回复（帝力时间）。",
+    "greeting": "您好！👋 有什么可以帮您？",
+    "quickQuestions": "快捷问题",
+    "faq": {
+      "pricing": "做一个网站要多少钱？",
+      "timeline": "一个项目需要多长时间？",
+      "source": "我拥有源代码吗？",
+      "support": "上线后包含技术支持吗？"
+    },
+    "faqAnswers": {
+      "pricing": "落地页起价 $499，企业官网 $1,250，电商 $3,200，定制 Web 应用 $6,500。使用费用估算器可即时获得价格区间。",
+      "timeline": "落地页约 1 周，企业官网 2–4 周，网店 4–6 周，定制应用 6–12 周，具体取决于项目范围。",
+      "source": "是的。支付最后一期里程碑款项后，您将获得完整源代码并完全拥有它。",
+      "support": "每个套餐均包含上线后支持，我们还提供持续更新的维护计划。"
+    },
+    "placeholder": "输入您的消息…",
+    "namePlaceholder": "您的姓名",
+    "emailPlaceholder": "邮箱（以便我们回复）",
+    "send": "发送消息",
+    "sent": "消息已发送。我们会尽快通过邮件回复。",
+    "error": "消息发送失败。请重试。",
+    "open": "打开在线聊天",
+    "close": "关闭聊天",
+    "whatsappButton": "通过 WhatsApp 聊天",
+    "whatsappGreeting": "您好 VoraDev！我正在浏览 {page}，想进一步了解你们的网站开发服务。",
+    "floatingLabel": "联系方式",
+    "team": "VoraDev 团队",
+    "you": "您"
+  },
+  "testimonials": {
+    "eyebrow": "客户评价",
+    "title": "深受高效团队信赖",
+    "subtitle": "来自我们服务过的客户的真实验证评价。",
+    "verified": "已验证客户",
+    "project": "项目：{name}",
+    "rating": "5 星中的 {rating} 星",
+    "previous": "上一条评价",
+    "next": "下一条评价"
+  },
+  "clients": {
+    "title": "深受成长型企业信赖，使用您熟悉的技术构建",
+    "clientsLabel": "客户",
+    "techLabel": "技术"
+  },
+  "blog": {
+    "eyebrow": "博客",
+    "title": "打造更好网站的见解",
+    "subtitle": "关于网页设计、SEO 和数字化转型的实用指南。",
+    "all": "全部文章",
+    "categories": {
+      "web-design": "网页设计",
+      "seo": "SEO",
+      "tech-insights": "技术洞察",
+      "digital-transformation": "数字化转型"
+    },
+    "readingTime": "阅读约 {minutes} 分钟",
+    "publishedOn": "发布于 {date}",
+    "by": "作者：{author}",
+    "tableOfContents": "本页目录",
+    "relatedPosts": "相关文章",
+    "shareArticle": "分享这篇文章",
+    "noPosts": "此分类下暂无文章。",
+    "backToBlog": "返回博客",
+    "notFound": "未找到该文章。",
+    "shareOn": "分享到 {network}",
+    "copyLink": "复制链接"
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "常见问题解答",
+    "subtitle": "关于价格、所有权、付款和支持，您需要了解的一切。",
+    "searchPlaceholder": "搜索问题…",
+    "searchLabel": "搜索常见问题",
+    "noResults": "没有符合搜索条件的问题。",
+    "stillQuestions": "还有疑问？",
+    "stillQuestionsText": "预约免费咨询，我们将当面为您解答。",
+    "groups": {
+      "pricing": "价格与托管",
+      "ownership": "源代码与所有权",
+      "payments": "付款",
+      "revisions": "修改",
+      "support": "支持与维护"
+    }
+  },
+  "cta": {
+    "title": "有想法？让我们一起实现。",
+    "subtitle": "预约免费咨询，或使用费用估算器几秒钟内为您的项目报价。",
+    "primary": "预约咨询",
+    "secondary": "估算我的项目"
+  },
+  "footer": {
+    "tagline": "加载迅速、排名靠前、转化出色的网站与 Web 应用。",
+    "company": "公司",
+    "services": "服务",
+    "resources": "资源",
+    "contact": "联系我们",
+    "rights": "© {year} VoraDev。保留所有权利。",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "timezone": "办公时间：周一至周五 09:00–17:00 TLT (UTC+9)",
+    "currency": "所有价格均为美元"
+  },
+  "validation": {
+    "required": "此项为必填",
+    "email": "请输入有效的电子邮箱地址",
+    "minLength": "至少需要 {min} 个字符",
+    "maxLength": "最多 {max} 个字符",
+    "phone": "请输入有效的电话或 WhatsApp 号码",
+    "url": "请输入有效的网址，每行一个",
+    "budget": "请输入 {min} 至 {max} 美元之间的预算",
+    "date": "请选择有效日期",
+    "dateFuture": "请选择未来的日期",
+    "fileType": "仅允许 PDF、DOCX、PNG 或 JPG 文件",
+    "fileSize": "文件大小不得超过 {max} MB",
+    "slot": "请选择日期和时间"
+  },
+  "errors": {
+    "generic": "出错了。请重试。",
+    "notFoundTitle": "页面未找到",
+    "notFoundText": "您查找的页面不存在或已被移动。",
+    "goHome": "返回首页",
+    "tooManyRequests": "请求过多。请稍候再试。"
+  }
+}

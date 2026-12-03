@@ -1,0 +1,83 @@
+# VoraDev — app + PostgreSQL.
+#
+#   cp .env.example .env     # set AUTH_SECRET (required) and the other values
+#   docker compose up -d --build
+#   docker compose --profile tools run --rm seed     # first run only: demo content + default admin
+#
+# Database only (local development):   docker compose up -d db
+# Explicit project name so containers/volumes never collide with other stacks on this machine.
+name: voradev
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: voradev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voradev}
+      POSTGRES_DB: voradev
+      TZ: UTC
+    ports:
+      # Bound to localhost only. Set DB_PORT if 5432 is already taken.
+      - "127.0.0.1:${DB_PORT-5432}:5432"
+    volumes:
+      - voradev_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voradev -d voradev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      # Inside the compose network the database host is "db" (the DATABASE_URL in .env is for local dev).
+      DATABASE_URL: postgresql://voradev:${POSTGRES_PASSWORD:-voradev}@db:5432/voradev?schema=public
+      # Required: the container refuses to start without it (generate with: openssl rand -base64 32).
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      AUTH_TRUST_HOST: "true"
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
+      NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+      UPLOAD_MAX_BYTES: ${UPLOAD_MAX_BYTES:-10485760}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-auto}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      TZ: UTC
+    volumes:
+      # Visitor attachments and CMS uploads when STORAGE_DRIVER=local.
+      - voradev_storage:/app/storage
+
+  # One-off job: docker compose --profile tools run --rm seed
+  seed:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: tools
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://voradev:${POSTGRES_PASSWORD:-voradev}@db:5432/voradev?schema=public
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@voradev.example}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe!2026}
+      SEED_EDITOR_PASSWORD: ${SEED_EDITOR_PASSWORD:-}
+      NODE_ENV: ${SEED_NODE_ENV:-development}
+
+volumes:
+  voradev_pgdata:
+  voradev_storage:

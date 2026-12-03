@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "siteTitle": "VoraDev — 확장 가능한 웹사이트 & 웹 애플리케이션",
+    "siteDescription": "VoraDev는 빠르고 SEO에 강한 웹사이트, 이커머스 스토어, 맞춤형 웹 애플리케이션을 설계하고 개발합니다. 투명한 USD 가격, 라이브 데모, 동티모르 기반 팀."
+  },
+  "common": {
+    "learnMore": "자세히 보기",
+    "readMore": "더 읽기",
+    "viewAll": "전체 보기",
+    "backToTop": "맨 위로",
+    "loading": "불러오는 중…",
+    "submit": "제출",
+    "cancel": "취소",
+    "close": "닫기",
+    "back": "뒤로",
+    "next": "다음",
+    "send": "보내기",
+    "search": "검색",
+    "from": "시작가",
+    "perProject": "프로젝트당",
+    "days": "{count}일",
+    "weeks": "{count}주",
+    "daysRange": "{min}–{max}일",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "toggleTheme": "라이트 / 다크 모드 전환",
+    "language": "언어",
+    "skipToContent": "본문으로 건너뛰기",
+    "required": "필수",
+    "optional": "선택",
+    "yes": "예",
+    "no": "아니오",
+    "share": "공유",
+    "copied": "링크가 복사되었습니다"
+  },
+  "nav": {
+    "home": "홈",
+    "services": "서비스",
+    "portfolio": "포트폴리오",
+    "process": "프로세스",
+    "estimator": "비용 견적",
+    "blog": "블로그",
+    "faq": "자주 묻는 질문",
+    "contact": "문의하기",
+    "bookConsultation": "상담 예약",
+    "getQuote": "견적 요청",
+    "primary": "주요 내비게이션"
+  },
+  "hero": {
+    "eyebrow": "웹 개발 에이전시 · 동티모르 딜리",
+    "title": "우리는 확장 가능한 <hl>디지털 제품</hl>을 만듭니다.",
+    "subtitle": "빠르고 안전하며 SEO에 강한 웹사이트, 온라인 스토어, 맞춤형 웹 앱을 하나의 시니어 팀이 설계·개발·지원하며, 첫날부터 투명한 USD 가격을 제공합니다.",
+    "ctaPrimary": "상담 예약",
+    "ctaSecondary": "라이브 데모 보기",
+    "badges": {
+      "pricing": "투명한 USD 가격",
+      "speed": "Core Web Vitals 90+",
+      "source": "소스 코드는 고객님의 소유"
+    }
+  },
+  "metrics": {
+    "clients": "만족한 고객",
+    "projects": "완료된 프로젝트",
+    "uptime": "가동률",
+    "languages": "지원 언어"
+  },
+  "services": {
+    "eyebrow": "서비스 패키지",
+    "title": "패키지를 고르세요. 가격은 투명합니다.",
+    "subtitle": "모든 패키지에는 SSL, 반응형 디자인, SEO 기초, 출시 후 지원이 포함됩니다. 다른 요구가 있으신가요? 견적기가 몇 초 만에 가격을 계산해 드립니다.",
+    "startingAt": "시작가",
+    "delivery": "납기",
+    "mostPopular": "가장 인기",
+    "cta": "이 패키지 선택",
+    "includes": "포함 내용",
+    "customNote": "어떤 패키지가 맞는지 모르시겠나요? 비용 견적기를 사용하거나 45분 무료 상담을 예약하세요."
+  },
+  "process": {
+    "eyebrow": "진행 방식",
+    "title": "아이디어에서 출시까지 명확한 길",
+    "subtitle": "예측 가능한 5단계, 주간 데모, 범위나 예산에 대한 예상치 못한 변경 없음.",
+    "stepLabel": "{number}단계",
+    "steps": {
+      "discovery": {
+        "title": "탐색 및 상담",
+        "description": "목표, 대상 고객, 제약 조건을 파악한 뒤 범위, 일정, USD 고정 견적에 합의합니다."
+      },
+      "design": {
+        "title": "UI/UX 디자인 및 프로토타입",
+        "description": "프로덕션 코드를 작성하기 전에 어떤 기기에서든 검토할 수 있는 와이어프레임과 클릭 가능한 프로토타입을 제공합니다."
+      },
+      "development": {
+        "title": "풀스택 개발",
+        "description": "타입이 보장되고 테스트된 Next.js 및 Node.js 코드와 직접 관리할 수 있는 CMS를 짧은 반복 주기와 주간 데모로 구축합니다."
+      },
+      "qa": {
+        "title": "QA 테스트 및 수정",
+        "description": "크로스 브라우저·기기 테스트, 성능 및 접근성 감사, 패키지에 포함된 수정 라운드를 진행합니다."
+      },
+      "launch": {
+        "title": "출시 및 지속 지원",
+        "description": "안전한 배포, 분석 설정, 교육, 유지보수 보증으로 사이트를 빠르고 안정적으로 유지합니다."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "기술 & 품질",
+    "title": "최신 스택. 측정 가능한 기준.",
+    "subtitle": "검증된 오픈 기술을 사용해 사이트가 빠르게 로드되고, 유지보수가 쉬우며, 저희에게 종속되지 않도록 합니다.",
+    "guarantees": {
+      "ssl": {
+        "title": "SSL / HTTPS 보안",
+        "description": "기본 암호화, 강화된 보안 헤더, 안전한 인증."
+      },
+      "speed": {
+        "title": "Core Web Vitals 90+",
+        "description": "최적화된 이미지, 엣지 캐싱, 가벼운 JavaScript로 최상위 Lighthouse 점수를 달성합니다."
+      },
+      "seo": {
+        "title": "SEO 최적화 아키텍처",
+        "description": "시맨틱 마크업, 사이트맵, 구조화된 데이터, 현지화된 메타데이터를 기본 제공합니다."
+      },
+      "responsive": {
+        "title": "모바일 우선 반응형",
+        "description": "스마트폰을 우선으로 설계하고 태블릿, 노트북, 대형 화면까지 완성도 있게 다듬습니다."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "포트폴리오",
+    "title": "직접 클릭해 볼 수 있는 라이브 데모",
+    "subtitle": "업종별로 완료된 프로젝트를 둘러보고, 데스크톱·태블릿·모바일에서 미리 본 뒤 비슷한 프로젝트를 요청하세요.",
+    "searchPlaceholder": "프로젝트, 기술 또는 태그 검색…",
+    "searchLabel": "프로젝트 검색",
+    "filterLabel": "업종별 필터",
+    "sortLabel": "정렬",
+    "sort": {
+      "newest": "최신순",
+      "featured": "추천순",
+      "priceAsc": "가격 낮은 순"
+    },
+    "results": "{count, plural, =0 {프로젝트를 찾을 수 없습니다} other {#개 프로젝트}}",
+    "demo": "데모",
+    "caseStudy": "사례 연구",
+    "referencePrice": "참고 가격",
+    "bookmark": "프로젝트 저장",
+    "bookmarked": "저장됨",
+    "inquire": "이 프로젝트 문의",
+    "empty": "검색 조건에 맞는 프로젝트가 없습니다. 다른 키워드나 카테고리를 시도해 보세요.",
+    "clearFilters": "필터 초기화",
+    "viewAllProjects": "모든 프로젝트 보기",
+    "categories": {
+      "all": "전체",
+      "property": "부동산",
+      "fnb": "식음료",
+      "education": "교육",
+      "corporate": "기업",
+      "ecommerce": "이커머스",
+      "logistics-saas": "물류 / SaaS"
+    }
+  },
+  "preview": {
+    "title": "라이브 미리보기",
+    "viewports": "미리보기 크기",
+    "desktop": "데스크톱",
+    "tablet": "태블릿",
+    "mobile": "모바일",
+    "requestSimilar": "비슷한 프로젝트 요청",
+    "openNewTab": "새 탭에서 열기",
+    "close": "미리보기 닫기",
+    "backToProject": "사례 연구로 돌아가기",
+    "loadingDemo": "데모 불러오는 중…",
+    "frameTitle": "{project} 라이브 데모"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "포트폴리오",
+    "demo": "데모",
+    "screenshots": "스크린샷",
+    "overview": "개요",
+    "clientChallenge": "고객 과제",
+    "technicalSolution": "기술 솔루션",
+    "keyFeatures": "주요 기능",
+    "results": "달성 성과",
+    "performance": "성능",
+    "performanceNote": "출시 시점에 모바일에서 측정한 Lighthouse 및 Core Web Vitals 스냅샷입니다.",
+    "scores": {
+      "performance": "성능",
+      "accessibility": "접근성",
+      "bestPractices": "권장 사항",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "최대 콘텐츠풀 페인트 (LCP)",
+      "cls": "누적 레이아웃 이동 (CLS)",
+      "inp": "다음 페인트까지의 상호작용 (INP)"
+    },
+    "desktopView": "데스크톱",
+    "mobileView": "모바일",
+    "startingPrice": "패키지 시작가",
+    "priceNote": "USD 기준 참고 가격입니다. 최종 견적은 범위에 따라 달라집니다.",
+    "requestSimilar": "비슷한 프로젝트 요청",
+    "bookConsultation": "상담 예약",
+    "deliverables": "포함된 산출물",
+    "deliverable": {
+      "ssl": "SSL 인증서 및 HTTPS",
+      "responsive": "반응형 디자인",
+      "sourceCode": "전체 소스 코드",
+      "support": "30일 무료 지원"
+    },
+    "trust": {
+      "ownership": "코드 소유권 100%",
+      "payments": "마일스톤별 USD 결제",
+      "warranty": "출시 후 보증"
+    },
+    "specs": {
+      "title": "프로젝트 정보",
+      "lastUpdate": "마지막 업데이트",
+      "techStack": "기술 스택",
+      "highResolution": "고해상도",
+      "browsers": "호환 브라우저",
+      "responsive": "반응형 레이아웃",
+      "delivery": "예상 납기",
+      "category": "카테고리",
+      "client": "고객",
+      "tags": "태그"
+    },
+    "relatedProjects": "비슷한 프로젝트 더 보기",
+    "notFound": "이 프로젝트를 찾을 수 없습니다."
+  },
+  "estimator": {
+    "eyebrow": "비용 견적",
+    "title": "몇 초 만에 프로젝트 비용을 추정하세요",
+    "subtitle": "필요한 항목을 선택하면 USD 가격 범위와 일정을 즉시 확인할 수 있습니다. 가입이 필요 없습니다.",
+    "step": {
+      "type": "웹사이트 유형",
+      "pages": "페이지 수",
+      "addons": "추가 기능",
+      "priority": "납기 우선순위"
+    },
+    "types": {
+      "LANDING_PAGE": "랜딩 페이지",
+      "COMPANY_PROFILE": "회사 소개 사이트",
+      "ECOMMERCE": "이커머스",
+      "CUSTOM_WEB_APP": "맞춤형 웹 앱"
+    },
+    "pagesValue": "{count}페이지",
+    "pagesMax": "{count}+ 페이지",
+    "pagesHint": "고유 페이지 또는 화면의 대략적인 수를 슬라이더로 설정하세요.",
+    "addons": {
+      "i18n": "다국어 (i18n)",
+      "payment": "결제 게이트웨이",
+      "booking": "예약 시스템",
+      "cms": "맞춤형 관리자 CMS",
+      "seo": "고급 SEO",
+      "api": "API 연동",
+      "chat": "실시간 채팅"
+    },
+    "priority": {
+      "standard": "일반",
+      "standardNote": "일반 일정, 최고의 가성비.",
+      "express": "긴급",
+      "expressNote": "우선 배정 팀과 빠른 납기 (비용 +30%, 약 40% 단축)."
+    },
+    "summary": "견적 결과",
+    "priceRange": "예상 가격",
+    "timeline": "예상 기간",
+    "timelineValue": "{min}–{max}일",
+    "breakdown": "세부 내역",
+    "basePackage": "기본 패키지",
+    "extraPages": "추가 페이지",
+    "addonsTotal": "추가 기능",
+    "expressSurcharge": "긴급 할증",
+    "lock": "견적 확정 및 견적서 요청",
+    "disclaimer": "구속력이 없는 USD 기준 예상 견적입니다. 간단한 상담 후 고정 견적을 확정해 드립니다.",
+    "pagesIncluded": "기본 패키지에 {count}페이지가 포함되어 있습니다.",
+    "included": "포함"
+  },
+  "quote": {
+    "eyebrow": "견적 요청",
+    "title": "프로젝트에 대해 알려주세요",
+    "subtitle": "간단한 정보를 남겨주시면 영업일 기준 1일 이내(딜리 시간)에 다음 단계와 고정 견적을 회신드립니다.",
+    "fields": {
+      "fullName": "성명",
+      "email": "이메일",
+      "phone": "전화 / WhatsApp",
+      "company": "회사명",
+      "serviceType": "서비스 유형",
+      "budget": "목표 예산 (USD)",
+      "launchDate": "희망 출시일",
+      "references": "디자인 참고 URL",
+      "brief": "프로젝트 설명",
+      "attachment": "첨부 문서"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "you@company.com",
+      "phone": "+670 7700 0000",
+      "company": "회사 이름",
+      "budget": "예: 2500",
+      "references": "한 줄에 URL 하나 — 마음에 드는 사이트",
+      "brief": "무엇을 만들고 싶으신가요? 대상은 누구이며 성공의 기준은 무엇인가요?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG 또는 JPG — 최대 10MB.",
+    "attachmentChoose": "파일 선택",
+    "attachmentRemove": "파일 삭제",
+    "estimateAttached": "견적이 첨부되었습니다: {range}, 약 {days}일.",
+    "submit": "요청 보내기",
+    "submitting": "전송 중…",
+    "successTitle": "요청이 접수되었습니다. 감사합니다!",
+    "successMessage": "프로젝트 설명을 저장했으며 영업일 기준 1일 이내(딜리 시간)에 회신드리겠습니다. 접수 번호: {reference}.",
+    "newRequest": "다른 요청 보내기",
+    "error": "요청을 보내는 중 문제가 발생했습니다. 다시 시도하거나 WhatsApp으로 문의해 주세요.",
+    "projectRef": "참고 프로젝트: {name}",
+    "selectPlaceholder": "서비스를 선택하세요"
+  },
+  "booking": {
+    "eyebrow": "무료 상담",
+    "title": "45분 상담 예약",
+    "subtitle": "편한 시간을 선택하세요. 모든 시간은 딜리 시간(TLT, UTC+9) 기준이며 월–금 09:00–17:00입니다.",
+    "selectDate": "1. 날짜 선택",
+    "selectTime": "2. 시간 선택",
+    "yourDetails": "3. 정보 입력",
+    "timezoneNote": "시간은 딜리 시간(TLT, UTC+9)으로 표시됩니다.",
+    "yourLocalTime": "현지 시간: {time}",
+    "platform": "미팅 플랫폼",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "WhatsApp 통화"
+    },
+    "topic": "어떤 내용을 논의하고 싶으신가요?",
+    "topicPlaceholder": "프로젝트 또는 궁금한 점을 간단히 적어주세요",
+    "noSlots": "이 날짜에는 가능한 시간이 없습니다. 다른 날짜를 선택해 주세요.",
+    "slotTaken": "해당 시간은 방금 다른 분이 예약했습니다. 다른 시간을 선택해 주세요.",
+    "weekendClosed": "휴무 (주말)",
+    "confirm": "예약 확정",
+    "confirming": "예약 중…",
+    "confirmedTitle": "예약이 완료되었습니다!",
+    "confirmedMessage": "상담이 {when}에 확정되었습니다. 캘린더 초대 파일을 다운로드할 수 있습니다.",
+    "downloadIcs": "캘린더에 추가 (.ics)",
+    "bookAnother": "다른 시간 예약",
+    "prevMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "error": "예약을 완료하지 못했습니다. 다시 시도해 주세요.",
+    "selectDatePrompt": "날짜를 선택하면 가능한 시간이 표시됩니다.",
+    "meetingNote": "통화 전에 팀이 미팅 세부 정보를 안내해 드립니다."
+  },
+  "chat": {
+    "title": "VoraDev와 채팅",
+    "subtitle": "보통 몇 시간 내에 답변드립니다 (딜리 시간).",
+    "greeting": "안녕하세요! 👋 무엇을 도와드릴까요?",
+    "quickQuestions": "빠른 질문",
+    "faq": {
+      "pricing": "웹사이트 제작 비용은 얼마인가요?",
+      "timeline": "프로젝트는 얼마나 걸리나요?",
+      "source": "소스 코드는 제가 소유하나요?",
+      "support": "출시 후 지원이 포함되나요?"
+    },
+    "faqAnswers": {
+      "pricing": "랜딩 페이지는 $499부터, 회사 사이트는 $1,250, 이커머스는 $3,200, 맞춤형 웹 앱은 $6,500부터 시작합니다. 비용 견적기로 즉시 가격 범위를 확인하세요.",
+      "timeline": "범위에 따라 랜딩 페이지는 약 1주, 회사 사이트 2–4주, 스토어 4–6주, 맞춤형 앱 6–12주가 소요됩니다.",
+      "source": "네. 마지막 마일스톤 결제가 완료되면 전체 소스 코드를 전달받고 완전한 소유권을 갖게 됩니다.",
+      "support": "모든 패키지에 출시 후 지원이 포함되며, 지속적인 업데이트를 위한 유지보수 플랜도 제공합니다."
+    },
+    "placeholder": "메시지를 입력하세요…",
+    "namePlaceholder": "이름",
+    "emailPlaceholder": "이메일 (회신용)",
+    "send": "메시지 보내기",
+    "sent": "메시지를 보냈습니다. 최대한 빨리 이메일로 회신드리겠습니다.",
+    "error": "메시지를 보내지 못했습니다. 다시 시도해 주세요.",
+    "open": "실시간 채팅 열기",
+    "close": "채팅 닫기",
+    "whatsappButton": "WhatsApp으로 문의",
+    "whatsappGreeting": "안녕하세요 VoraDev! {page} 페이지를 보고 있는데, 웹 개발 서비스에 대해 더 알고 싶습니다.",
+    "floatingLabel": "문의 옵션",
+    "team": "VoraDev 팀",
+    "you": "나"
+  },
+  "testimonials": {
+    "eyebrow": "고객 후기",
+    "title": "결과를 만드는 팀들이 신뢰합니다",
+    "subtitle": "저희와 함께한 고객의 검증된 후기입니다.",
+    "verified": "검증된 고객",
+    "project": "프로젝트: {name}",
+    "rating": "5점 만점에 {rating}점",
+    "previous": "이전 후기",
+    "next": "다음 후기"
+  },
+  "clients": {
+    "title": "성장하는 기업들이 신뢰하며, 익숙한 기술로 구축합니다",
+    "clientsLabel": "고객사",
+    "techLabel": "기술"
+  },
+  "blog": {
+    "eyebrow": "블로그",
+    "title": "더 나은 웹사이트를 위한 인사이트",
+    "subtitle": "웹 디자인, SEO, 디지털 전환에 대한 실용적인 가이드.",
+    "all": "모든 글",
+    "categories": {
+      "web-design": "웹 디자인",
+      "seo": "SEO",
+      "tech-insights": "기술 인사이트",
+      "digital-transformation": "디지털 전환"
+    },
+    "readingTime": "읽는 데 {minutes}분",
+    "publishedOn": "{date} 게시",
+    "by": "작성자: {author}",
+    "tableOfContents": "이 페이지 목차",
+    "relatedPosts": "관련 글",
+    "shareArticle": "이 글 공유하기",
+    "noPosts": "이 카테고리에는 아직 글이 없습니다.",
+    "backToBlog": "블로그로 돌아가기",
+    "notFound": "이 글을 찾을 수 없습니다.",
+    "shareOn": "{network}에 공유",
+    "copyLink": "링크 복사"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "자주 묻는 질문",
+    "subtitle": "가격, 소유권, 결제, 지원에 대해 알아야 할 모든 것.",
+    "searchPlaceholder": "질문 검색…",
+    "searchLabel": "FAQ 검색",
+    "noResults": "검색 조건에 맞는 질문이 없습니다.",
+    "stillQuestions": "더 궁금한 점이 있으신가요?",
+    "stillQuestionsText": "무료 상담을 예약하시면 직접 답변드리겠습니다.",
+    "groups": {
+      "pricing": "가격 & 호스팅",
+      "ownership": "소스 코드 & 소유권",
+      "payments": "결제",
+      "revisions": "수정",
+      "support": "지원 & 유지보수"
+    }
+  },
+  "cta": {
+    "title": "아이디어가 있으신가요? 함께 만들어 보세요.",
+    "subtitle": "무료 상담을 예약하거나 비용 견적기로 몇 초 만에 프로젝트 가격을 확인하세요.",
+    "primary": "상담 예약",
+    "secondary": "내 프로젝트 견적 내기"
+  },
+  "footer": {
+    "tagline": "빠르게 로드되고, 검색 순위가 높으며, 전환율이 좋은 웹사이트와 웹 애플리케이션.",
+    "company": "회사",
+    "services": "서비스",
+    "resources": "리소스",
+    "contact": "문의",
+    "rights": "© {year} VoraDev. All rights reserved.",
+    "privacy": "개인정보 처리방침",
+    "terms": "서비스 약관",
+    "timezone": "운영 시간: 월–금 09:00–17:00 TLT (UTC+9)",
+    "currency": "모든 가격은 USD 기준"
+  },
+  "validation": {
+    "required": "필수 입력 항목입니다",
+    "email": "올바른 이메일 주소를 입력해 주세요",
+    "minLength": "최소 {min}자 이상이어야 합니다",
+    "maxLength": "최대 {max}자까지 입력할 수 있습니다",
+    "phone": "올바른 전화번호 또는 WhatsApp 번호를 입력해 주세요",
+    "url": "올바른 URL을 한 줄에 하나씩 입력해 주세요",
+    "budget": "{min}–{max} USD 사이의 예산을 입력해 주세요",
+    "date": "올바른 날짜를 선택해 주세요",
+    "dateFuture": "미래 날짜를 선택해 주세요",
+    "fileType": "PDF, DOCX, PNG, JPG 파일만 허용됩니다",
+    "fileSize": "파일 크기는 {max}MB 이하여야 합니다",
+    "slot": "날짜와 시간을 선택해 주세요"
+  },
+  "errors": {
+    "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "notFoundTitle": "페이지를 찾을 수 없습니다",
+    "notFoundText": "찾으시는 페이지가 존재하지 않거나 이동되었습니다.",
+    "goHome": "홈으로 이동",
+    "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+  }
+}

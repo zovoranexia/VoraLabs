@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "siteTitle": "VoraDev — Website no Aplikasaun Web ne'ebé Bele Kreske",
+    "siteDescription": "VoraDev dezeña no harii website lalais no prontu ba SEO, loja online no aplikasaun web tuir ita-nia presiza. Folin transparente iha USD, demo moris no ekipa iha Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Hatene liu tan",
+    "readMore": "Lee liu tan",
+    "viewAll": "Haree hotu",
+    "backToTop": "Fila ba leten",
+    "loading": "Hein hela…",
+    "submit": "Haruka",
+    "cancel": "Kansela",
+    "close": "Taka",
+    "back": "Fila fali",
+    "next": "Tuir mai",
+    "send": "Haruka",
+    "search": "Buka",
+    "from": "Hahú husi",
+    "perProject": "ba projetu ida",
+    "days": "loron {count}",
+    "weeks": "semana {count}",
+    "daysRange": "loron {min}–{max}",
+    "openMenu": "Loke menu",
+    "closeMenu": "Taka menu",
+    "toggleTheme": "Troka modu naroman / mutin",
+    "language": "Lian",
+    "skipToContent": "Bá ba konteúdu",
+    "required": "Presiza",
+    "optional": "Opsionál",
+    "yes": "Sin",
+    "no": "Lae",
+    "share": "Fahe",
+    "copied": "Link kopia tiha ona"
+  },
+  "nav": {
+    "home": "Pájina Inísiu",
+    "services": "Servisu",
+    "portfolio": "Portfólio",
+    "process": "Prosesu",
+    "estimator": "Kalkula Kustu",
+    "blog": "Blog",
+    "faq": "Pergunta Barak",
+    "contact": "Kontaktu",
+    "bookConsultation": "Marka Konsultasaun",
+    "getQuote": "Husu Orsamentu",
+    "primary": "Navigasaun prinsipál"
+  },
+  "hero": {
+    "eyebrow": "Ajénsia dezenvolvimentu web · Dili, Timor-Leste",
+    "title": "Ami harii <hl>produtu dijitál</hl> ne'ebé bele kreske.",
+    "subtitle": "Website, loja online no aplikasaun web ne'ebé lalais, seguru no prontu ba SEO — dezeña, harii no apoia husi ekipa sénior ida deit, ho folin transparente iha USD hahú husi loron dahuluk.",
+    "ctaPrimary": "Marka Konsultasaun",
+    "ctaSecondary": "Haree Demo Moris",
+    "badges": {
+      "pricing": "Folin transparente iha USD",
+      "speed": "Core Web Vitals 90+",
+      "source": "Ita mak na'in ba kódigu-fonte"
+    }
+  },
+  "metrics": {
+    "clients": "Kliente kontente",
+    "projects": "Projetu remata",
+    "uptime": "Disponibilidade",
+    "languages": "Lian ne'ebé apoia"
+  },
+  "services": {
+    "eyebrow": "Pakote servisu",
+    "title": "Hili pakote ida. Hatene folin.",
+    "subtitle": "Pakote hotu-hotu inklui SSL, dezeñu responsivu, baze SEO no apoiu depois de lansa. Presiza buat seluk? Kalkulador sei hatudu folin iha segundu uitoan.",
+    "startingAt": "Hahú husi",
+    "delivery": "Prazu entrega",
+    "mostPopular": "Ne'ebé popular liu",
+    "cta": "Hili pakote ida ne'e",
+    "includes": "Buat ne'ebé inklui",
+    "customNote": "La hatene hili ida ne'ebé? Koko kalkulador kustu ka marka konsultasaun gratuita minutu 45."
+  },
+  "process": {
+    "eyebrow": "Ami nia dalan serbisu",
+    "title": "Dalan klaru husi ideia to'o lansamentu",
+    "subtitle": "Etapa lima ne'ebé bele prevee, demo kada semana no la iha surpreza kona-ba eskopu ka orsamentu.",
+    "stepLabel": "Etapa {number}",
+    "steps": {
+      "discovery": {
+        "title": "Deskoberta no Konsultasaun",
+        "description": "Ami komprende ita-nia objetivu, públiku no limitasaun, depois ita hanesan kona-ba eskopu, prazu no orsamentu fiksu iha USD."
+      },
+      "design": {
+        "title": "Dezeñu UI/UX no Protótipu",
+        "description": "Wireframe no protótipu ne'ebé ita bele haree iha aparellu ida-ida molok ami hakerek kódigu produsaun."
+      },
+      "development": {
+        "title": "Dezenvolvimentu Full-Stack",
+        "description": "Kódigu Next.js no Node.js ne'ebé teste didi'ak, ho CMS ne'ebé ita kontrola, harii iha ronda badak ho demo kada semana."
+      },
+      "qa": {
+        "title": "Teste Kualidade no Revizaun",
+        "description": "Teste iha browser no aparellu oioin, auditoria ba velosidade no asesibilidade, no ronda revizaun ne'ebé inklui iha ita-nia pakote."
+      },
+      "launch": {
+        "title": "Lansamentu no Apoiu Kontinuu",
+        "description": "Implementasaun seguru, analítika, formasaun no garantia manutensaun atu ita-nia site nafatin lalais no online."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Teknolojia no kualidade",
+    "title": "Stack modernu. Padraun ne'ebé bele mede.",
+    "subtitle": "Ami uza teknolojia abertu no komprovadu atu ita-nia site loke lalais, fasil atu mantein no la depende husi ami.",
+    "guarantees": {
+      "ssl": {
+        "title": "Seguransa SSL / HTTPS",
+        "description": "Kriptografadu hanesan padraun, ho header ne'ebé forte no autentikasaun seguru."
+      },
+      "speed": {
+        "title": "Core Web Vitals 90+",
+        "description": "Imajen otimizadu, cache iha edge no JavaScript ne'ebé kmaan atu hetan pontu Lighthouse aas."
+      },
+      "seo": {
+        "title": "Arkitetura prontu ba SEO",
+        "description": "Marka semántika, sitemap, dadus estruturadu no metadata lokalizadu inklui ona."
+      },
+      "responsive": {
+        "title": "Responsivu mobile-first",
+        "description": "Dezeña uluk ba telemovel, depois hadi'a ba tablet, laptop no ekran boot."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portfólio",
+    "title": "Demo moris ne'ebé ita bele klik",
+    "subtitle": "Haree projetu remata tuir setór, haree iha desktop, tablet no telemovel, depois husu projetu ne'ebé hanesan.",
+    "searchPlaceholder": "Buka projetu, teknolojia ka etiketa…",
+    "searchLabel": "Buka projetu",
+    "filterLabel": "Filtra tuir setór",
+    "sortLabel": "Ordena tuir",
+    "sort": {
+      "newest": "Foun liu",
+      "featured": "Destake",
+      "priceAsc": "Folin: ki'ik ba boot"
+    },
+    "results": "{count, plural, =0 {La hetan projetu} other {Projetu #}}",
+    "demo": "DEMO",
+    "caseStudy": "Estudu kazu",
+    "referencePrice": "Folin referénsia",
+    "bookmark": "Rai projetu",
+    "bookmarked": "Rai tiha ona",
+    "inquire": "Husu kona-ba projetu ida ne'e",
+    "empty": "La iha projetu ne'ebé hanesan ho ita-nia buka. Koko liafuan-xave ka kategoria seluk.",
+    "clearFilters": "Hamoos filtru",
+    "viewAllProjects": "Haree projetu hotu",
+    "categories": {
+      "all": "Hotu",
+      "property": "Imóvel",
+      "fnb": "Hahán no Hemu",
+      "education": "Edukasaun",
+      "corporate": "Korporativu",
+      "ecommerce": "Komérsiu Eletróniku",
+      "logistics-saas": "Lojístika / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Previsaun moris",
+    "viewports": "Tamanhu previsaun",
+    "desktop": "Desktop",
+    "tablet": "Tablet",
+    "mobile": "Telemovel",
+    "requestSimilar": "Husu Projetu Hanesan",
+    "openNewTab": "Loke iha tab foun",
+    "close": "Taka previsaun",
+    "backToProject": "Fila ba estudu kazu",
+    "loadingDemo": "Demo hein hela…",
+    "frameTitle": "Demo moris husi {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Portfólio",
+    "demo": "DEMO",
+    "screenshots": "Screenshot",
+    "overview": "Vizaun jerál",
+    "clientChallenge": "Dezafiu husi kliente",
+    "technicalSolution": "Solusaun tékniku",
+    "keyFeatures": "Funsionalidade prinsipál",
+    "results": "Rezultadu ne'ebé atinji",
+    "performance": "Dezempeñu",
+    "performanceNote": "Rezumu Lighthouse no Core Web Vitals ne'ebé mede iha telemovel bainhira lansa.",
+    "scores": {
+      "performance": "Dezempeñu",
+      "accessibility": "Asesibilidade",
+      "bestPractices": "Prátika di'ak",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Desktop",
+    "mobileView": "Telemovel",
+    "startingPrice": "Folin pakote hahú husi",
+    "priceNote": "Folin referénsia iha USD. Orsamentu finál depende ba eskopu.",
+    "requestSimilar": "Husu Projetu Hanesan",
+    "bookConsultation": "Marka konsultasaun",
+    "deliverables": "Buat ne'ebé entrega",
+    "deliverable": {
+      "ssl": "Sertifikadu SSL no HTTPS",
+      "responsive": "Dezeñu responsivu",
+      "sourceCode": "Kódigu-fonte kompletu",
+      "support": "Apoiu gratuita loron 30"
+    },
+    "trust": {
+      "ownership": "Na'in 100% ba kódigu",
+      "payments": "Pagamentu USD tuir etapa",
+      "warranty": "Garantia depois lansa"
+    },
+    "specs": {
+      "title": "Detallu projetu",
+      "lastUpdate": "Atualizasaun ikus",
+      "techStack": "Teknolojia",
+      "highResolution": "Rezolusaun aas",
+      "browsers": "Browser ne'ebé kompativel",
+      "responsive": "Layout responsivu",
+      "delivery": "Estimasaun entrega",
+      "category": "Kategoria",
+      "client": "Kliente",
+      "tags": "Etiketa"
+    },
+    "relatedProjects": "Projetu seluk hanesan ida ne'e",
+    "notFound": "La hetan projetu ida ne'e."
+  },
+  "estimator": {
+    "eyebrow": "Kalkula kustu",
+    "title": "Kalkula ita-nia projetu iha segundu uitoan",
+    "subtitle": "Hili buat ne'ebé ita presiza no haree hotu-hotu folin USD no prazu. La presiza rejistu.",
+    "step": {
+      "type": "Tipu website",
+      "pages": "Númeru pájina",
+      "addons": "Funsionalidade adisionál",
+      "priority": "Prioridade entrega"
+    },
+    "types": {
+      "LANDING_PAGE": "Landing Page",
+      "COMPANY_PROFILE": "Perfil Kompañia",
+      "ECOMMERCE": "Komérsiu Eletróniku",
+      "CUSTOM_WEB_APP": "Aplikasaun Web Espesiál"
+    },
+    "pagesValue": "pájina {count}",
+    "pagesMax": "pájina {count}+",
+    "pagesHint": "Lori atu hatuur númeru aproximadu husi pájina ka ekran úniku.",
+    "addons": {
+      "i18n": "Lian barak (i18n)",
+      "payment": "Gateway pagamentu",
+      "booking": "Sistema marka enkontru",
+      "cms": "CMS admin espesiál",
+      "seo": "SEO avansadu",
+      "api": "Integrasaun API",
+      "chat": "Chat moris"
+    },
+    "priority": {
+      "standard": "Standard",
+      "standardNote": "Orariu normál, folin di'ak liu.",
+      "express": "Express",
+      "expressNote": "Ekipa prioridade no entrega lalais liu (+30% kustu, besik 40% lalais liu)."
+    },
+    "summary": "Ita-nia estimasaun",
+    "priceRange": "Folin estimadu",
+    "timeline": "Prazu estimadu",
+    "timelineValue": "loron {min}–{max}",
+    "breakdown": "Detallu",
+    "basePackage": "Pakote baze",
+    "extraPages": "Pájina adisionál",
+    "addonsTotal": "Adisionál",
+    "expressSurcharge": "Taxa express",
+    "lock": "Fiksa Estimasaun no Husu Orsamentu",
+    "disclaimer": "Ida ne'e estimasaun ne'ebé la obriga iha USD. Ami konfirma orsamentu fiksu depois de konversa badak kona-ba ita-nia projetu.",
+    "pagesIncluded": "Pájina {count} inklui iha pakote baze.",
+    "included": "Inklui"
+  },
+  "quote": {
+    "eyebrow": "Husu orsamentu",
+    "title": "Konta ba ami kona-ba ita-nia projetu",
+    "subtitle": "Fahe detallu uitoan no ami sei responde iha loron servisu ida laran (oras Dili) ho pasu tuir mai no orsamentu fiksu.",
+    "fields": {
+      "fullName": "Naran kompletu",
+      "email": "Email",
+      "phone": "Telefone / WhatsApp",
+      "company": "Naran kompañia",
+      "serviceType": "Tipu servisu",
+      "budget": "Orsamentu ne'ebé hakarak (USD)",
+      "launchDate": "Data lansamentu ne'ebé hakarak",
+      "references": "URL referénsia dezeñu",
+      "brief": "Deskrisaun projetu",
+      "attachment": "Dokumentu apoiu"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "ita@kompania.com",
+      "phone": "+670 7700 0000",
+      "company": "Ita-nia kompañia",
+      "budget": "ez.: 2500",
+      "references": "URL ida kada liña — site ne'ebé ita gosta",
+      "brief": "Ita harii saida, ba ema saida, no susesu mak oinsá?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG ka JPG — to'o 10 MB.",
+    "attachmentChoose": "Hili fixeiru",
+    "attachmentRemove": "Hasai fixeiru",
+    "estimateAttached": "Ita-nia estimasaun mai hamutuk: {range}, besik loron {days}.",
+    "submit": "Haruka pedidu",
+    "submitting": "Haruka hela…",
+    "successTitle": "Pedidu simu ona — obrigadu barak!",
+    "successMessage": "Ami rai ona ita-nia deskrisaun no sei responde iha loron servisu ida laran (oras Dili). Referénsia: {reference}.",
+    "newRequest": "Haruka pedidu seluk",
+    "error": "Iha problema bainhira haruka ita-nia pedidu. Koko fali ka kontaktu ami liuhosi WhatsApp.",
+    "projectRef": "Projetu referénsia: {name}",
+    "selectPlaceholder": "Hili servisu ida"
+  },
+  "booking": {
+    "eyebrow": "Konsultasaun gratuita",
+    "title": "Marka konsultasaun minutu 45",
+    "subtitle": "Hili oras ne'ebé di'ak ba ita. Oras hotu-hotu tuir oras Dili (TLT, UTC+9), Segunda to'o Sexta, 09:00–17:00.",
+    "selectDate": "1. Hili data",
+    "selectTime": "2. Hili oras",
+    "yourDetails": "3. Ita-nia detallu",
+    "timezoneNote": "Oras hatudu tuir oras Dili (TLT, UTC+9).",
+    "yourLocalTime": "Ita-nia oras lokál: {time}",
+    "platform": "Plataforma enkontru",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "Xamada WhatsApp"
+    },
+    "topic": "Ita hakarak koalia kona-ba saida?",
+    "topicPlaceholder": "Deskrisaun badak kona-ba projetu ka pergunta",
+    "noSlots": "La iha oras livre iha loron ida ne'e. Favór hili data seluk.",
+    "slotTaken": "Oras ne'e ema seluk marka tiha ona. Favór hili oras seluk.",
+    "weekendClosed": "Taka (fim-de-semana)",
+    "confirm": "Konfirma marka",
+    "confirming": "Marka hela…",
+    "confirmedTitle": "Marka remata ona!",
+    "confirmedMessage": "Ita-nia konsultasaun konfirma ona ba {when}. Konvite kalendáriu prontu atu download.",
+    "downloadIcs": "Aumenta ba kalendáriu (.ics)",
+    "bookAnother": "Marka oras seluk",
+    "prevMonth": "Fulan kotuk",
+    "nextMonth": "Fulan tuir mai",
+    "error": "Ami la konsege remata ita-nia marka. Favór koko fali.",
+    "selectDatePrompt": "Hili data atu haree oras ne'ebé livre.",
+    "meetingNote": "Ami-nia ekipa sei kontaktu ita ho detallu enkontru molok xamada."
+  },
+  "chat": {
+    "title": "Koalia ho VoraDev",
+    "subtitle": "Ami normalmente responde iha oras balu laran (oras Dili).",
+    "greeting": "Olá! 👋 Ami bele ajuda ita iha saida?",
+    "quickQuestions": "Pergunta lalais",
+    "faq": {
+      "pricing": "Website folin hira?",
+      "timeline": "Projetu foin kleur hira?",
+      "source": "Ha'u mak na'in ba kódigu-fonte?",
+      "support": "Apoiu depois lansa inklui ka lae?"
+    },
+    "faqAnswers": {
+      "pricing": "Landing page hahú husi $499, site kompañia $1,250, loja online $3,200 no aplikasaun web espesiál $6,500. Uza kalkulador kustu atu hatene folin lalais.",
+      "timeline": "Landing page kleur semana 1, site kompañia semana 2–4, loja online semana 4–6 no aplikasaun espesiál semana 6–12, tuir eskopu.",
+      "source": "Sin. Ita simu kódigu-fonte kompletu no sai na'in ba tomak bainhira pagamentu etapa ikus remata.",
+      "support": "Pakote hotu-hotu inklui apoiu depois lansa, no ami iha mós planu manutensaun ba atualizasaun kontinuu."
+    },
+    "placeholder": "Hakerek ita-nia mensajen…",
+    "namePlaceholder": "Ita-nia naran",
+    "emailPlaceholder": "Email (atu ami bele responde)",
+    "send": "Haruka mensajen",
+    "sent": "Mensajen haruka ona. Ami sei responde liuhosi email lalais tebes.",
+    "error": "Mensajen la konsege haruka. Favór koko fali.",
+    "open": "Loke chat moris",
+    "close": "Taka chat",
+    "whatsappButton": "Koalia iha WhatsApp",
+    "whatsappGreeting": "Olá VoraDev! Ha'u haree {page} no hakarak hatene liu tan kona-ba ita-nia servisu dezenvolvimentu web.",
+    "floatingLabel": "Opsaun kontaktu",
+    "team": "Ekipa VoraDev",
+    "you": "Ita"
+  },
+  "testimonials": {
+    "eyebrow": "Testemuña",
+    "title": "Ekipa sira ne'ebé entrega fiar ami",
+    "subtitle": "Avaliasaun verifikadu husi kliente sira ne'ebé ami harii ba.",
+    "verified": "Kliente verifikadu",
+    "project": "Projetu: {name}",
+    "rating": "Estrela {rating} husi 5",
+    "previous": "Avaliasaun molok",
+    "next": "Avaliasaun tuir mai"
+  },
+  "clients": {
+    "title": "Negósiu ne'ebé kreske fiar ami, harii ho teknolojia ne'ebé ita hatene",
+    "clientsLabel": "Kliente",
+    "techLabel": "Teknolojia"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Ideia atu harii website di'ak liu",
+    "subtitle": "Guia prátiku kona-ba dezeñu web, SEO no transformasaun dijitál.",
+    "all": "Artigu hotu",
+    "categories": {
+      "web-design": "Dezeñu Web",
+      "seo": "SEO",
+      "tech-insights": "Vizaun Teknolojia",
+      "digital-transformation": "Transformasaun Dijitál"
+    },
+    "readingTime": "Lee minutu {minutes}",
+    "publishedOn": "Publika iha {date}",
+    "by": "Husi {author}",
+    "tableOfContents": "Iha pájina ne'e",
+    "relatedPosts": "Artigu relasionadu",
+    "shareArticle": "Fahe artigu ida ne'e",
+    "noPosts": "Seidauk iha artigu iha kategoria ida ne'e.",
+    "backToBlog": "Fila ba blog",
+    "notFound": "La hetan artigu ida ne'e.",
+    "shareOn": "Fahe iha {network}",
+    "copyLink": "Kopia link"
+  },
+  "faq": {
+    "eyebrow": "Pergunta Barak",
+    "title": "Pergunta ne'ebé ema husu barak",
+    "subtitle": "Buat hotu ne'ebé ita presiza hatene kona-ba folin, na'in ba kódigu, pagamentu no apoiu.",
+    "searchPlaceholder": "Buka pergunta…",
+    "searchLabel": "Buka iha pergunta barak",
+    "noResults": "La iha pergunta ne'ebé hanesan ho ita-nia buka.",
+    "stillQuestions": "Seidauk hetan resposta?",
+    "stillQuestionsText": "Marka konsultasaun gratuita no ami sei responde diretamente.",
+    "groups": {
+      "pricing": "Folin no hosting",
+      "ownership": "Kódigu-fonte no na'in",
+      "payments": "Pagamentu",
+      "revisions": "Revizaun",
+      "support": "Apoiu no manutensaun"
+    }
+  },
+  "cta": {
+    "title": "Iha ideia ida? Ita harii hamutuk.",
+    "subtitle": "Marka konsultasaun gratuita ka kalkula folin ba ita-nia projetu iha segundu uitoan ho kalkulador kustu.",
+    "primary": "Marka Konsultasaun",
+    "secondary": "Kalkula Ha'u-nia Projetu"
+  },
+  "footer": {
+    "tagline": "Website no aplikasaun web ne'ebé loke lalais, hetan pozisaun di'ak no fó rezultadu.",
+    "company": "Kompañia",
+    "services": "Servisu",
+    "resources": "Rekursu",
+    "contact": "Kontaktu",
+    "rights": "© {year} VoraDev. Direitu hotu rezervadu.",
+    "privacy": "Politika privasidade",
+    "terms": "Termu servisu",
+    "timezone": "Oras servisu: Seg–Sex, 09:00–17:00 TLT (UTC+9)",
+    "currency": "Folin hotu iha USD"
+  },
+  "validation": {
+    "required": "Kampu ida ne'e presiza",
+    "email": "Hatama enderesu email ne'ebé válidu",
+    "minLength": "Tenke ho karakter {min} ka liu",
+    "maxLength": "Tenke ho karakter {max} ka menus",
+    "phone": "Hatama númeru telefone ka WhatsApp ne'ebé válidu",
+    "url": "Hatama URL válidu, ida kada liña",
+    "budget": "Hatama orsamentu entre USD {min} no {max}",
+    "date": "Hili data ne'ebé válidu",
+    "dateFuture": "Hili data iha futuru",
+    "fileType": "Só fixeiru PDF, DOCX, PNG ka JPG mak bele",
+    "fileSize": "Fixeiru tenke {max} MB ka menus",
+    "slot": "Favór hili data no oras"
+  },
+  "errors": {
+    "generic": "Iha problema. Favór koko fali.",
+    "notFoundTitle": "La hetan pájina",
+    "notFoundText": "Pájina ne'ebé ita buka la existe ka muda tiha ona.",
+    "goHome": "Fila ba pájina inísiu",
+    "tooManyRequests": "Pedidu barak liu. Favór hein uitoan no koko fali."
+  }
+}

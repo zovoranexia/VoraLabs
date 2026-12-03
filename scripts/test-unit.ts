@@ -1,0 +1,169 @@
+/**
+ * Dependency-free unit checks for the pure business logic (pricing, time/slots, ICS, upload sniffing, validation).
+ *   npm run test:unit
+ */
+import assert from "node:assert/strict";
+import { passwordSchema } from "../src/lib/admin/password";
+import { bookableRange, isSlotInGrid } from "../src/lib/booking-rules";
+import { formatUsd, formatUsdRange } from "../src/lib/currency";
+import { sniffKind } from "../src/lib/file-sniff";
+import { buildIcs } from "../src/lib/ics";
+import { extractHeadings, slugify } from "../src/lib/markdown";
+import { calculateEstimate, type EstimateInput, estimateFromSearchParams, estimateToSearchParams, normalizeEstimateInput } from "../src/lib/pricing";
+import { businessSlotsForDay, diliToUtc, isBusinessDay, toDiliDateKey } from "../src/lib/time";
+import { bookingSchema, chatMessageSchema, quoteFormSchema } from "../src/lib/validation";
+
+let passed = 0;
+const test = (name: string, fn: () => void) => {
+  try {
+    fn();
+    passed++;
+  } catch (error) {
+    console.error(`✖ ${name}\n`, error);
+    process.exit(1);
+  }
+};
+
+// ── currency ────────────────────────────────────────────────────────────────
+test("USD formatting is consistent", () => {
+  assert.equal(formatUsd(499), "$499");
+  assert.equal(formatUsd(1250), "$1,250");
+  assert.equal(formatUsdRange(1200, 1800), "$1,200 – $1,800");
+});
+
+// ── pricing ─────────────────────────────────────────────────────────────────
+test("base packages match the advertised starting prices", () => {
+  assert.equal(calculateEstimate({ type: "LANDING_PAGE", pages: 1, addons: [], priority: "STANDARD" }).totalUsd, 499);
+  assert.equal(calculateEstimate({ type: "COMPANY_PROFILE", pages: 8, addons: [], priority: "STANDARD" }).totalUsd, 1250);
+  assert.equal(calculateEstimate({ type: "ECOMMERCE", pages: 10, addons: [], priority: "STANDARD" }).totalUsd, 3200);
+  assert.equal(calculateEstimate({ type: "CUSTOM_WEB_APP", pages: 10, addons: [], priority: "STANDARD" }).totalUsd, 6500);
+});
+
+test("extra pages, add-ons and express surcharge", () => {
+  const r = calculateEstimate({ type: "COMPANY_PROFILE", pages: 12, addons: ["i18n", "seo"], priority: "EXPRESS" });
+  assert.equal(r.extraPages, 4);
+  assert.equal(r.extraPagesUsd, 360);
+  assert.equal(r.addonsUsd, 700);
+  assert.equal(r.expressUsd, 693); // 30% of 2,310
+  assert.equal(r.totalUsd, 3003);
+  assert.equal(r.minUsd, 2700);
+  assert.equal(r.maxUsd, 3600);
+  assert.deepEqual([r.minDays, r.maxDays], [14, 24]);
+});
+
+test("add-ons bundled with a package are free", () => {
+  const r = calculateEstimate({ type: "ECOMMERCE", pages: 10, addons: ["payment", "cms", "chat"], priority: "STANDARD" });
+  assert.equal(r.addonsUsd, 150);
+  assert.equal(r.addons.filter((a) => a.included).length, 2);
+});
+
+test("express is never faster than 3 days and range brackets the estimate", () => {
+  const r = calculateEstimate({ type: "LANDING_PAGE", pages: 1, addons: [], priority: "EXPRESS" });
+  assert.ok(r.minDays >= 3 && r.maxDays > r.minDays);
+  assert.ok(r.minUsd <= r.totalUsd && r.totalUsd <= r.maxUsd);
+});
+
+test("untrusted input is clamped and de-duplicated", () => {
+  const n = normalizeEstimateInput({ type: "HACK", pages: 9999, addons: ["seo", "seo", "nope"], priority: "x" });
+  assert.deepEqual(n, { type: "COMPANY_PROFILE", pages: 30, addons: ["seo"], priority: "STANDARD" });
+  assert.equal(normalizeEstimateInput({ type: "LANDING_PAGE", pages: -5, addons: [], priority: "STANDARD" }).pages, 1);
+});
+
+test("estimate survives the URL round trip to the quote page", () => {
+  const input: EstimateInput = { type: "ECOMMERCE", pages: 14, addons: ["booking", "api"], priority: "EXPRESS" };
+  const params = Object.fromEntries(estimateToSearchParams(input));
+  assert.deepEqual(estimateFromSearchParams(params), input);
+  assert.equal(estimateFromSearchParams({ service: "ECOMMERCE" }), null);
+});
+
+// ── time & booking slots ────────────────────────────────────────────────────
+test("Dili business slots: Mon–Fri 09:00–17:00 TLT", () => {
+  assert.ok(isBusinessDay("2026-12-07") && !isBusinessDay("2026-12-05") && !isBusinessDay("2026-12-06"));
+  const slots = businessSlotsForDay("2026-12-07");
+  assert.equal(slots.length, 8);
+  assert.equal(slots[0]?.toISOString(), "2026-12-07T00:00:00.000Z"); // 09:00 TLT
+  assert.equal(slots.at(-1)?.toISOString(), "2026-12-07T07:00:00.000Z"); // 16:00 TLT (ends 16:45)
+  assert.equal(businessSlotsForDay("2026-12-06").length, 0);
+});
+
+test("slot rules: notice period, horizon, grid membership", () => {
+  const now = new Date("2026-12-07T00:00:00Z"); // Mon 09:00 TLT
+  const key = (d: string, h: number, m = 0) => diliToUtc(d, h, m);
+  assert.equal(isSlotInGrid(key("2026-12-07", 10), now), false); // < 12h notice
+  assert.equal(isSlotInGrid(key("2026-12-08", 10), now), true);
+  assert.equal(isSlotInGrid(key("2026-12-08", 10, 30), now), false); // off-grid
+  assert.equal(isSlotInGrid(key("2026-12-12", 10), now), false); // Saturday
+  assert.equal(isSlotInGrid(key("2027-02-01", 10), now), false); // beyond 30-day horizon
+  assert.deepEqual(bookableRange(now), { first: "2026-12-07", last: "2027-01-06" });
+  assert.equal(toDiliDateKey(new Date("2026-12-06T16:00:00Z")), "2026-12-07");
+});
+
+// ── ICS ─────────────────────────────────────────────────────────────────────
+test("ICS output is RFC 5545 shaped (CRLF, escapes, folding, UTC)", () => {
+  const ics = buildIcs({
+    uid: "abc",
+    start: new Date("2026-12-08T01:00:00Z"),
+    end: new Date("2026-12-08T01:45:00Z"),
+    summary: "Consult, intro; test",
+    description: "Line one\nLine two " + "x".repeat(120),
+    location: "Zoom",
+    attendeeEmail: "a@b.co",
+  });
+  assert.ok(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.endsWith("END:VCALENDAR\r\n"));
+  assert.ok(ics.includes("DTSTART:20261208T010000Z") && ics.includes("DTEND:20261208T014500Z"));
+  assert.ok(ics.includes("SUMMARY:Consult\\, intro\\; test"));
+  assert.ok(ics.includes("\\n"));
+  for (const line of ics.split("\r\n")) assert.ok(Buffer.byteLength(line) <= 75, `line too long: ${line}`);
+  assert.ok(!/[^\r]\n/.test(ics), "bare LF found");
+});
+
+// ── upload sniffing ─────────────────────────────────────────────────────────
+test("uploads are identified by content, not by name", () => {
+  assert.equal(sniffKind(Buffer.from("%PDF-1.7\n...")), "pdf");
+  assert.equal(sniffKind(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0])), "png");
+  assert.equal(sniffKind(Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0])), "jpg");
+  assert.equal(sniffKind(Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.from("....word/document.xml....")])), "docx");
+  assert.equal(sniffKind(Buffer.from([0x50, 0x4b, 0x03, 0x04, 1, 2, 3])), null); // zip that is not a docx
+  assert.equal(sniffKind(Buffer.from("<?php echo 1; ?>")), null);
+  assert.equal(sniffKind(Buffer.from("MZ\x90\x00")), null); // exe
+});
+
+// ── validation ──────────────────────────────────────────────────────────────
+const validQuote = { fullName: "Maria Silva", email: "Maria@Example.com", phone: "+670 7700 0000", serviceType: "ECOMMERCE", brief: "We need an online store for our coffee shop." };
+
+test("quote schema accepts a valid form and returns translatable codes on errors", () => {
+  assert.ok(quoteFormSchema.safeParse(validQuote).success);
+  const bad = quoteFormSchema.safeParse({ ...validQuote, email: "nope", phone: "x", brief: "short", budgetUsd: "5", referenceUrls: "not a url", targetLaunch: "2001-01-01" });
+  assert.ok(!bad.success);
+  const codes = Object.fromEntries(bad.error.issues.map((i) => [i.path[0], i.message]));
+  assert.deepEqual(codes, { email: "email", phone: "phone", brief: "minLength:20", budgetUsd: "budget:100:1000000", referenceUrls: "url", targetLaunch: "dateFuture" });
+  assert.equal(quoteFormSchema.safeParse({ ...validQuote, serviceType: "X" }).success, false);
+});
+
+test("booking and chat schemas", () => {
+  const ok = bookingSchema.safeParse({ name: "Ana", email: "ana@x.co", platform: "ZOOM", slot: "2026-12-08T01:00:00.000Z" });
+  assert.ok(ok.success);
+  assert.equal(bookingSchema.safeParse({ name: "Ana", email: "ana@x.co", platform: "SKYPE", slot: "2026-12-08T01:00:00.000Z" }).success, false);
+  assert.equal(bookingSchema.safeParse({ name: "Ana", email: "ana@x.co", platform: "ZOOM", slot: "tomorrow" }).success, false);
+  assert.ok(chatMessageSchema.safeParse({ message: "Hi" }).success);
+  assert.equal(chatMessageSchema.safeParse({ message: "   " }).success, false);
+  assert.equal(chatMessageSchema.safeParse({ message: "hi", email: "bad" }).success, false);
+});
+
+// ── markdown headings ───────────────────────────────────────────────────────
+test("TOC headings match rendered ids (dedupe, code fences, CJK)", () => {
+  const md = "# Title\n## What's new?\n### Details\n```\n## not a heading\n```\n## What's new?\n## 为什么\n";
+  const h = extractHeadings(md);
+  assert.deepEqual(h.map((x) => x.id), ["whats-new", "details", "whats-new-1", "为什么"]);
+  assert.equal(slugify("  Hello,  World!  "), "hello-world");
+});
+
+// ── admin password policy ───────────────────────────────────────────────────
+test("password policy rejects weak and default passwords", () => {
+  for (const bad of ["short1!", "onlyletterslong", "1234567890123", "ChangeMe!2026", "password123", "Admin-1234567"]) {
+    assert.equal(passwordSchema.safeParse(bad).success, false, `should reject ${bad}`);
+  }
+  assert.ok(passwordSchema.safeParse("Correct-horse-battery-9").success);
+});
+
+console.log(`✔ ${passed} unit checks passed`);

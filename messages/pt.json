@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "siteTitle": "VoraDev — Websites e Aplicações Web que Escalam",
+    "siteDescription": "A VoraDev desenha e desenvolve websites rápidos e otimizados para SEO, lojas online e aplicações web à medida. Preços transparentes em USD, demos ao vivo e uma equipa em Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Saber mais",
+    "readMore": "Ler mais",
+    "viewAll": "Ver tudo",
+    "backToTop": "Voltar ao topo",
+    "loading": "A carregar…",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "send": "Enviar",
+    "search": "Pesquisar",
+    "from": "Desde",
+    "perProject": "por projeto",
+    "days": "{count, plural, one {# dia} other {# dias}}",
+    "weeks": "{count, plural, one {# semana} other {# semanas}}",
+    "daysRange": "{min}–{max} dias",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "toggleTheme": "Alternar modo claro / escuro",
+    "language": "Idioma",
+    "skipToContent": "Saltar para o conteúdo",
+    "required": "Obrigatório",
+    "optional": "Opcional",
+    "yes": "Sim",
+    "no": "Não",
+    "share": "Partilhar",
+    "copied": "Ligação copiada"
+  },
+  "nav": {
+    "home": "Início",
+    "services": "Serviços",
+    "portfolio": "Portefólio",
+    "process": "Processo",
+    "estimator": "Estimativa de Custos",
+    "blog": "Blogue",
+    "faq": "Perguntas Frequentes",
+    "contact": "Contacto",
+    "bookConsultation": "Marcar Consulta",
+    "getQuote": "Pedir Orçamento",
+    "primary": "Navegação principal"
+  },
+  "hero": {
+    "eyebrow": "Agência de desenvolvimento web · Díli, Timor-Leste",
+    "title": "Criamos <hl>produtos digitais</hl> que escalam.",
+    "subtitle": "Websites, lojas online e aplicações web rápidos, seguros e otimizados para SEO — desenhados, desenvolvidos e apoiados por uma única equipa sénior, com preços transparentes em USD desde o primeiro dia.",
+    "ctaPrimary": "Marcar Consulta",
+    "ctaSecondary": "Explorar Demos ao Vivo",
+    "badges": {
+      "pricing": "Preços transparentes em USD",
+      "speed": "Core Web Vitals 90+",
+      "source": "O código-fonte é seu"
+    }
+  },
+  "metrics": {
+    "clients": "Clientes satisfeitos",
+    "projects": "Projetos concluídos",
+    "uptime": "Disponibilidade",
+    "languages": "Idiomas suportados"
+  },
+  "services": {
+    "eyebrow": "Pacotes de serviços",
+    "title": "Escolha um pacote. Conheça o preço.",
+    "subtitle": "Todos os pacotes incluem SSL, design responsivo, bases de SEO e apoio pós-lançamento. Precisa de algo diferente? O estimador calcula o preço em segundos.",
+    "startingAt": "A partir de",
+    "delivery": "Prazo de entrega",
+    "mostPopular": "Mais popular",
+    "cta": "Escolher este pacote",
+    "includes": "O que está incluído",
+    "customNote": "Não sabe qual escolher? Experimente o estimador de custos ou marque uma consulta gratuita de 45 minutos."
+  },
+  "process": {
+    "eyebrow": "Como trabalhamos",
+    "title": "Um caminho claro da ideia ao lançamento",
+    "subtitle": "Cinco passos previsíveis, demos semanais e sem surpresas no âmbito ou no orçamento.",
+    "stepLabel": "Passo {number}",
+    "steps": {
+      "discovery": {
+        "title": "Descoberta e Consultoria",
+        "description": "Conhecemos os seus objetivos, público e restrições e acordamos o âmbito, o prazo e um orçamento fixo em USD."
+      },
+      "design": {
+        "title": "Design UI/UX e Protótipos",
+        "description": "Wireframes e protótipos interativos que pode rever em qualquer dispositivo antes de escrevermos código de produção."
+      },
+      "development": {
+        "title": "Desenvolvimento Full-Stack",
+        "description": "Código Next.js e Node.js tipado e testado, com um CMS sob o seu controlo, em iterações curtas com demos semanais."
+      },
+      "qa": {
+        "title": "Testes de Qualidade e Revisões",
+        "description": "Testes em vários browsers e dispositivos, auditorias de desempenho e acessibilidade e as rondas de revisão do seu pacote."
+      },
+      "launch": {
+        "title": "Lançamento e Apoio Contínuo",
+        "description": "Implementação segura, analítica, formação e garantia de manutenção para o seu site continuar rápido e online."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Tecnologia e qualidade",
+    "title": "Stack moderna. Padrões mensuráveis.",
+    "subtitle": "Usamos tecnologias abertas e comprovadas para que o seu site carregue depressa, seja fácil de manter e nunca fique preso a nós.",
+    "guarantees": {
+      "ssl": {
+        "title": "Segurança SSL / HTTPS",
+        "description": "Cifrado por defeito, com cabeçalhos reforçados e autenticação segura."
+      },
+      "speed": {
+        "title": "Core Web Vitals 90+",
+        "description": "Imagens otimizadas, cache na edge e JavaScript leve para pontuações Lighthouse de topo."
+      },
+      "seo": {
+        "title": "Arquitetura pronta para SEO",
+        "description": "Marcação semântica, sitemaps, dados estruturados e metadados localizados integrados."
+      },
+      "responsive": {
+        "title": "Responsivo mobile-first",
+        "description": "Pensado primeiro para telemóveis e refinado para tablets, portáteis e ecrãs grandes."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portefólio",
+    "title": "Demos ao vivo que pode explorar",
+    "subtitle": "Explore projetos concluídos por setor, pré-visualize-os em desktop, tablet e telemóvel e peça um projeto semelhante.",
+    "searchPlaceholder": "Pesquisar projetos, tecnologias ou etiquetas…",
+    "searchLabel": "Pesquisar projetos",
+    "filterLabel": "Filtrar por setor",
+    "sortLabel": "Ordenar por",
+    "sort": {
+      "newest": "Mais recentes",
+      "featured": "Em destaque",
+      "priceAsc": "Preço: do mais baixo ao mais alto"
+    },
+    "results": "{count, plural, =0 {Nenhum projeto encontrado} one {# projeto} other {# projetos}}",
+    "demo": "DEMO",
+    "caseStudy": "Estudo de caso",
+    "referencePrice": "Preço de referência",
+    "bookmark": "Guardar projeto",
+    "bookmarked": "Guardado",
+    "inquire": "Perguntar sobre este projeto",
+    "empty": "Nenhum projeto corresponde à sua pesquisa. Experimente outra palavra-chave ou categoria.",
+    "clearFilters": "Limpar filtros",
+    "viewAllProjects": "Ver todos os projetos",
+    "categories": {
+      "all": "Todos",
+      "property": "Imobiliário",
+      "fnb": "Restauração",
+      "education": "Educação",
+      "corporate": "Corporativo",
+      "ecommerce": "Comércio eletrónico",
+      "logistics-saas": "Logística / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Pré-visualização ao vivo",
+    "viewports": "Tamanho da pré-visualização",
+    "desktop": "Desktop",
+    "tablet": "Tablet",
+    "mobile": "Telemóvel",
+    "requestSimilar": "Pedir Projeto Semelhante",
+    "openNewTab": "Abrir num novo separador",
+    "close": "Fechar pré-visualização",
+    "backToProject": "Voltar ao estudo de caso",
+    "loadingDemo": "A carregar demo…",
+    "frameTitle": "Demo ao vivo de {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Portefólio",
+    "demo": "DEMO",
+    "screenshots": "Capturas de ecrã",
+    "overview": "Visão geral",
+    "clientChallenge": "Desafio do cliente",
+    "technicalSolution": "Solução técnica",
+    "keyFeatures": "Funcionalidades principais",
+    "results": "Resultados alcançados",
+    "performance": "Desempenho",
+    "performanceNote": "Resumo Lighthouse e Core Web Vitals medido em dispositivo móvel no lançamento.",
+    "scores": {
+      "performance": "Desempenho",
+      "accessibility": "Acessibilidade",
+      "bestPractices": "Boas práticas",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Desktop",
+    "mobileView": "Telemóvel",
+    "startingPrice": "Preço inicial do pacote",
+    "priceNote": "Preço de referência em USD. O orçamento final depende do âmbito.",
+    "requestSimilar": "Pedir Projeto Semelhante",
+    "bookConsultation": "Marcar consulta",
+    "deliverables": "Entregáveis incluídos",
+    "deliverable": {
+      "ssl": "Certificado SSL e HTTPS",
+      "responsive": "Design responsivo",
+      "sourceCode": "Código-fonte completo",
+      "support": "30 dias de apoio gratuito"
+    },
+    "trust": {
+      "ownership": "100% de propriedade do código",
+      "payments": "Pagamentos em USD por marcos",
+      "warranty": "Garantia pós-lançamento"
+    },
+    "specs": {
+      "title": "Detalhes do projeto",
+      "lastUpdate": "Última atualização",
+      "techStack": "Tecnologias",
+      "highResolution": "Alta resolução",
+      "browsers": "Browsers compatíveis",
+      "responsive": "Layout responsivo",
+      "delivery": "Prazo de entrega estimado",
+      "category": "Categoria",
+      "client": "Cliente",
+      "tags": "Etiquetas"
+    },
+    "relatedProjects": "Mais projetos como este",
+    "notFound": "Não foi possível encontrar este projeto."
+  },
+  "estimator": {
+    "eyebrow": "Estimativa de custos",
+    "title": "Estime o seu projeto em segundos",
+    "subtitle": "Escolha o que precisa e veja de imediato um intervalo de preço em USD e o prazo. Sem registo.",
+    "step": {
+      "type": "Tipo de website",
+      "pages": "Número de páginas",
+      "addons": "Funcionalidades extra",
+      "priority": "Prioridade de entrega"
+    },
+    "types": {
+      "LANDING_PAGE": "Landing Page",
+      "COMPANY_PROFILE": "Perfil de Empresa",
+      "ECOMMERCE": "Comércio Eletrónico",
+      "CUSTOM_WEB_APP": "Aplicação Web à Medida"
+    },
+    "pagesValue": "{count, plural, one {# página} other {# páginas}}",
+    "pagesMax": "{count}+ páginas",
+    "pagesHint": "Arraste para definir o número aproximado de páginas ou ecrãs únicos.",
+    "addons": {
+      "i18n": "Multilingue (i18n)",
+      "payment": "Gateway de pagamentos",
+      "booking": "Sistema de reservas",
+      "cms": "CMS de administração à medida",
+      "seo": "SEO avançado",
+      "api": "Integração de API",
+      "chat": "Chat ao vivo"
+    },
+    "priority": {
+      "standard": "Standard",
+      "standardNote": "Agendamento normal, melhor custo-benefício.",
+      "express": "Express",
+      "expressNote": "Equipa prioritária e entrega mais rápida (+30% de custo, cerca de 40% mais rápido)."
+    },
+    "summary": "A sua estimativa",
+    "priceRange": "Preço estimado",
+    "timeline": "Prazo estimado",
+    "timelineValue": "{min}–{max} dias",
+    "breakdown": "Detalhe",
+    "basePackage": "Pacote base",
+    "extraPages": "Páginas adicionais",
+    "addonsTotal": "Extras",
+    "expressSurcharge": "Suplemento express",
+    "lock": "Fixar Estimativa e Pedir Orçamento",
+    "disclaimer": "Esta é uma estimativa não vinculativa em USD. Confirmamos um orçamento fixo após uma breve conversa de descoberta.",
+    "pagesIncluded": "{count, plural, one {# página está incluída} other {# páginas estão incluídas}} no pacote base.",
+    "included": "Incluído"
+  },
+  "quote": {
+    "eyebrow": "Pedir orçamento",
+    "title": "Fale-nos do seu projeto",
+    "subtitle": "Partilhe alguns detalhes e responderemos num dia útil (hora de Díli) com os próximos passos e um orçamento fixo.",
+    "fields": {
+      "fullName": "Nome completo",
+      "email": "Email",
+      "phone": "Telefone / WhatsApp",
+      "company": "Nome da empresa",
+      "serviceType": "Tipo de serviço",
+      "budget": "Orçamento pretendido (USD)",
+      "launchDate": "Data de lançamento pretendida",
+      "references": "URLs de referência de design",
+      "brief": "Descrição do projeto",
+      "attachment": "Documento de apoio"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "voce@empresa.com",
+      "phone": "+670 7700 0000",
+      "company": "A sua empresa",
+      "budget": "ex.: 2500",
+      "references": "Um URL por linha — sites de que gosta",
+      "brief": "O que está a criar, para quem e como será o sucesso?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG ou JPG — até 10 MB.",
+    "attachmentChoose": "Escolher ficheiro",
+    "attachmentRemove": "Remover ficheiro",
+    "estimateAttached": "A sua estimativa está anexada: {range}, cerca de {days} dias.",
+    "submit": "Enviar pedido",
+    "submitting": "A enviar…",
+    "successTitle": "Pedido recebido — obrigado!",
+    "successMessage": "Guardámos a sua descrição e responderemos num dia útil (hora de Díli). Referência: {reference}.",
+    "newRequest": "Enviar outro pedido",
+    "error": "Ocorreu um erro ao enviar o seu pedido. Tente novamente ou contacte-nos pelo WhatsApp.",
+    "projectRef": "Projeto de referência: {name}",
+    "selectPlaceholder": "Selecione um serviço"
+  },
+  "booking": {
+    "eyebrow": "Consulta gratuita",
+    "title": "Marque uma consulta de 45 minutos",
+    "subtitle": "Escolha o horário que lhe convém. Todos os horários são em hora de Díli (TLT, UTC+9), de segunda a sexta, das 09:00 às 17:00.",
+    "selectDate": "1. Escolha a data",
+    "selectTime": "2. Escolha a hora",
+    "yourDetails": "3. Os seus dados",
+    "timezoneNote": "Horas apresentadas em hora de Díli (TLT, UTC+9).",
+    "yourLocalTime": "A sua hora local: {time}",
+    "platform": "Plataforma da reunião",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "Chamada WhatsApp"
+    },
+    "topic": "Sobre o que gostaria de falar?",
+    "topicPlaceholder": "Uma breve descrição do projeto ou das suas dúvidas",
+    "noSlots": "Não há horários livres neste dia. Escolha outra data.",
+    "slotTaken": "Esse horário acabou de ser reservado por outra pessoa. Escolha outra hora.",
+    "weekendClosed": "Fechado (fim de semana)",
+    "confirm": "Confirmar reserva",
+    "confirming": "A reservar…",
+    "confirmedTitle": "Reserva confirmada!",
+    "confirmedMessage": "A sua consulta está confirmada para {when}. O convite de calendário está pronto para descarregar.",
+    "downloadIcs": "Adicionar ao calendário (.ics)",
+    "bookAnother": "Marcar outro horário",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Mês seguinte",
+    "error": "Não foi possível concluir a sua reserva. Tente novamente.",
+    "selectDatePrompt": "Selecione uma data para ver os horários disponíveis.",
+    "meetingNote": "A nossa equipa contactá-lo-á com os detalhes da reunião antes da chamada."
+  },
+  "chat": {
+    "title": "Fale com a VoraDev",
+    "subtitle": "Normalmente respondemos em poucas horas (hora de Díli).",
+    "greeting": "Olá! 👋 Como podemos ajudar?",
+    "quickQuestions": "Perguntas rápidas",
+    "faq": {
+      "pricing": "Quanto custa um website?",
+      "timeline": "Quanto tempo demora um projeto?",
+      "source": "Fico com o código-fonte?",
+      "support": "O apoio após o lançamento está incluído?"
+    },
+    "faqAnswers": {
+      "pricing": "As landing pages começam em $499, os sites institucionais em $1,250, as lojas online em $3,200 e as aplicações web à medida em $6,500. Use o estimador para um intervalo imediato.",
+      "timeline": "Landing pages demoram cerca de 1 semana, sites institucionais 2–4 semanas, lojas 4–6 semanas e aplicações à medida 6–12 semanas, consoante o âmbito.",
+      "source": "Sim. Recebe o código-fonte completo e é o único proprietário assim que o último marco for pago.",
+      "support": "Todos os pacotes incluem apoio pós-lançamento e oferecemos planos de manutenção para atualizações contínuas."
+    },
+    "placeholder": "Escreva a sua mensagem…",
+    "namePlaceholder": "O seu nome",
+    "emailPlaceholder": "Email (para podermos responder)",
+    "send": "Enviar mensagem",
+    "sent": "Mensagem enviada. Responderemos por email o mais depressa possível.",
+    "error": "Não foi possível enviar a mensagem. Tente novamente.",
+    "open": "Abrir chat ao vivo",
+    "close": "Fechar chat",
+    "whatsappButton": "Falar no WhatsApp",
+    "whatsappGreeting": "Olá VoraDev! Estou a visitar {page} e gostaria de saber mais sobre os vossos serviços de desenvolvimento web.",
+    "floatingLabel": "Opções de contacto",
+    "team": "Equipa VoraDev",
+    "you": "Você"
+  },
+  "testimonials": {
+    "eyebrow": "Testemunhos",
+    "title": "Escolhida por equipas que entregam",
+    "subtitle": "Avaliações verificadas de clientes para quem trabalhámos.",
+    "verified": "Cliente verificado",
+    "project": "Projeto: {name}",
+    "rating": "{rating} de 5 estrelas",
+    "previous": "Avaliação anterior",
+    "next": "Avaliação seguinte"
+  },
+  "clients": {
+    "title": "Escolhida por negócios em crescimento e construída com tecnologias que conhece",
+    "clientsLabel": "Clientes",
+    "techLabel": "Tecnologia"
+  },
+  "blog": {
+    "eyebrow": "Blogue",
+    "title": "Ideias para criar melhores websites",
+    "subtitle": "Guias práticos sobre web design, SEO e transformação digital.",
+    "all": "Todos os artigos",
+    "categories": {
+      "web-design": "Web Design",
+      "seo": "SEO",
+      "tech-insights": "Perspetivas Tecnológicas",
+      "digital-transformation": "Transformação Digital"
+    },
+    "readingTime": "{minutes, plural, one {# min de leitura} other {# min de leitura}}",
+    "publishedOn": "Publicado a {date}",
+    "by": "Por {author}",
+    "tableOfContents": "Nesta página",
+    "relatedPosts": "Artigos relacionados",
+    "shareArticle": "Partilhar este artigo",
+    "noPosts": "Ainda não há artigos nesta categoria.",
+    "backToBlog": "Voltar ao blogue",
+    "notFound": "Não foi possível encontrar este artigo.",
+    "shareOn": "Partilhar no {network}",
+    "copyLink": "Copiar ligação"
+  },
+  "faq": {
+    "eyebrow": "Perguntas frequentes",
+    "title": "Perguntas frequentes",
+    "subtitle": "Tudo o que precisa de saber sobre preços, propriedade, pagamentos e apoio.",
+    "searchPlaceholder": "Pesquisar perguntas…",
+    "searchLabel": "Pesquisar nas perguntas frequentes",
+    "noResults": "Nenhuma pergunta corresponde à sua pesquisa.",
+    "stillQuestions": "Ainda tem dúvidas?",
+    "stillQuestionsText": "Marque uma consulta gratuita e responderemos ao vivo.",
+    "groups": {
+      "pricing": "Preços e alojamento",
+      "ownership": "Código-fonte e propriedade",
+      "payments": "Pagamentos",
+      "revisions": "Revisões",
+      "support": "Apoio e manutenção"
+    }
+  },
+  "cta": {
+    "title": "Tem uma ideia? Vamos construí-la.",
+    "subtitle": "Marque uma consulta gratuita ou calcule o preço do seu projeto em segundos com o estimador de custos.",
+    "primary": "Marcar Consulta",
+    "secondary": "Estimar o Meu Projeto"
+  },
+  "footer": {
+    "tagline": "Websites e aplicações web que carregam depressa, ficam bem posicionados e convertem.",
+    "company": "Empresa",
+    "services": "Serviços",
+    "resources": "Recursos",
+    "contact": "Contacto",
+    "rights": "© {year} VoraDev. Todos os direitos reservados.",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de serviço",
+    "timezone": "Horário: seg–sex, 09:00–17:00 TLT (UTC+9)",
+    "currency": "Todos os preços em USD"
+  },
+  "validation": {
+    "required": "Este campo é obrigatório",
+    "email": "Introduza um endereço de email válido",
+    "minLength": "Deve ter pelo menos {min} caracteres",
+    "maxLength": "Deve ter no máximo {max} caracteres",
+    "phone": "Introduza um número de telefone ou WhatsApp válido",
+    "url": "Introduza URLs válidos, um por linha",
+    "budget": "Introduza um orçamento entre {min} e {max} USD",
+    "date": "Escolha uma data válida",
+    "dateFuture": "Escolha uma data futura",
+    "fileType": "Apenas são permitidos ficheiros PDF, DOCX, PNG ou JPG",
+    "fileSize": "O ficheiro deve ter {max} MB ou menos",
+    "slot": "Escolha uma data e uma hora"
+  },
+  "errors": {
+    "generic": "Ocorreu um erro. Tente novamente.",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundText": "A página que procura não existe ou foi movida.",
+    "goHome": "Ir para a página inicial",
+    "tooManyRequests": "Demasiados pedidos. Aguarde um momento e tente novamente."
+  }
+}

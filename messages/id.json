@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "siteTitle": "VoraDev — Website & Aplikasi Web yang Siap Berkembang",
+    "siteDescription": "VoraDev merancang dan membangun website cepat dan ramah SEO, toko online, serta aplikasi web kustom. Harga USD transparan, demo langsung, dan tim di Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Pelajari lebih lanjut",
+    "readMore": "Baca selengkapnya",
+    "viewAll": "Lihat semua",
+    "backToTop": "Kembali ke atas",
+    "loading": "Memuat…",
+    "submit": "Kirim",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "send": "Kirim",
+    "search": "Cari",
+    "from": "Mulai dari",
+    "perProject": "per proyek",
+    "days": "{count} hari",
+    "weeks": "{count} minggu",
+    "daysRange": "{min}–{max} hari",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "toggleTheme": "Ganti mode terang / gelap",
+    "language": "Bahasa",
+    "skipToContent": "Lompat ke konten",
+    "required": "Wajib",
+    "optional": "Opsional",
+    "yes": "Ya",
+    "no": "Tidak",
+    "share": "Bagikan",
+    "copied": "Tautan disalin"
+  },
+  "nav": {
+    "home": "Beranda",
+    "services": "Layanan",
+    "portfolio": "Portofolio",
+    "process": "Proses",
+    "estimator": "Estimasi Biaya",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "contact": "Kontak",
+    "bookConsultation": "Jadwalkan Konsultasi",
+    "getQuote": "Minta Penawaran",
+    "primary": "Navigasi utama"
+  },
+  "hero": {
+    "eyebrow": "Agensi pengembangan web · Dili, Timor-Leste",
+    "title": "Kami membangun <hl>produk digital</hl> yang siap berkembang.",
+    "subtitle": "Website, toko online, dan aplikasi web yang cepat, aman, dan ramah SEO — dirancang, dibangun, dan didukung oleh satu tim senior, dengan harga USD yang transparan sejak hari pertama.",
+    "ctaPrimary": "Jadwalkan Konsultasi",
+    "ctaSecondary": "Jelajahi Demo Langsung",
+    "badges": {
+      "pricing": "Harga USD transparan",
+      "speed": "Core Web Vitals 90+",
+      "source": "Kode sumber milik Anda"
+    }
+  },
+  "metrics": {
+    "clients": "Klien puas",
+    "projects": "Proyek selesai",
+    "uptime": "Uptime",
+    "languages": "Bahasa didukung"
+  },
+  "services": {
+    "eyebrow": "Paket layanan",
+    "title": "Pilih paket. Ketahui harganya.",
+    "subtitle": "Setiap paket sudah termasuk SSL, desain responsif, dasar SEO, dan dukungan pasca-peluncuran. Butuh yang berbeda? Estimator akan menghitung harganya dalam hitungan detik.",
+    "startingAt": "Mulai dari",
+    "delivery": "Pengerjaan",
+    "mostPopular": "Paling populer",
+    "cta": "Pilih paket ini",
+    "includes": "Yang termasuk",
+    "customNote": "Belum yakin mana yang cocok? Coba estimator biaya atau jadwalkan konsultasi gratis 45 menit."
+  },
+  "process": {
+    "eyebrow": "Cara kami bekerja",
+    "title": "Jalur jelas dari ide hingga peluncuran",
+    "subtitle": "Lima langkah yang terprediksi, demo mingguan, dan tanpa kejutan soal ruang lingkup maupun anggaran.",
+    "stepLabel": "Langkah {number}",
+    "steps": {
+      "discovery": {
+        "title": "Discovery & Konsultasi",
+        "description": "Kami memahami tujuan, audiens, dan batasan Anda, lalu menyepakati ruang lingkup, jadwal, dan penawaran tetap dalam USD."
+      },
+      "design": {
+        "title": "Desain UI/UX & Prototipe",
+        "description": "Wireframe dan prototipe interaktif yang bisa Anda tinjau di perangkat apa pun sebelum satu baris kode produksi ditulis."
+      },
+      "development": {
+        "title": "Pengembangan Full-Stack",
+        "description": "Kode Next.js dan Node.js yang bertipe dan teruji, dengan CMS yang Anda kendalikan, dibangun dalam iterasi singkat dengan demo mingguan."
+      },
+      "qa": {
+        "title": "Pengujian QA & Revisi",
+        "description": "Pengujian lintas browser dan perangkat, audit performa dan aksesibilitas, serta putaran revisi sesuai paket Anda."
+      },
+      "launch": {
+        "title": "Peluncuran & Dukungan Berkelanjutan",
+        "description": "Deployment aman, analitik, pelatihan, dan garansi pemeliharaan agar situs Anda tetap cepat dan online."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Teknologi & kualitas",
+    "title": "Stack modern. Standar terukur.",
+    "subtitle": "Kami memakai teknologi terbuka yang teruji agar situs Anda cepat dimuat, mudah dirawat, dan tidak terkunci pada kami.",
+    "guarantees": {
+      "ssl": {
+        "title": "Keamanan SSL / HTTPS",
+        "description": "Terenkripsi secara default dengan header yang diperkuat dan autentikasi aman."
+      },
+      "speed": {
+        "title": "Core Web Vitals 90+",
+        "description": "Gambar teroptimasi, edge caching, dan JavaScript ramping untuk skor Lighthouse tinggi."
+      },
+      "seo": {
+        "title": "Arsitektur siap SEO",
+        "description": "Markup semantik, sitemap, data terstruktur, dan metadata terlokalisasi sudah tertanam."
+      },
+      "responsive": {
+        "title": "Responsif mobile-first",
+        "description": "Dirancang untuk ponsel terlebih dahulu, lalu disempurnakan untuk tablet, laptop, dan layar besar."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portofolio",
+    "title": "Demo langsung yang bisa Anda jelajahi",
+    "subtitle": "Telusuri proyek selesai berdasarkan industri, pratinjau di desktop, tablet, dan ponsel, lalu minta proyek serupa.",
+    "searchPlaceholder": "Cari proyek, teknologi, atau tag…",
+    "searchLabel": "Cari proyek",
+    "filterLabel": "Filter berdasarkan industri",
+    "sortLabel": "Urutkan",
+    "sort": {
+      "newest": "Terbaru",
+      "featured": "Unggulan",
+      "priceAsc": "Harga: rendah ke tinggi"
+    },
+    "results": "{count, plural, =0 {Proyek tidak ditemukan} other {# proyek}}",
+    "demo": "DEMO",
+    "caseStudy": "Studi kasus",
+    "referencePrice": "Harga referensi",
+    "bookmark": "Simpan proyek",
+    "bookmarked": "Tersimpan",
+    "inquire": "Tanya tentang proyek ini",
+    "empty": "Tidak ada proyek yang cocok dengan pencarian Anda. Coba kata kunci atau kategori lain.",
+    "clearFilters": "Hapus filter",
+    "viewAllProjects": "Lihat semua proyek",
+    "categories": {
+      "all": "Semua",
+      "property": "Properti",
+      "fnb": "F&B",
+      "education": "Pendidikan",
+      "corporate": "Korporat",
+      "ecommerce": "E-Commerce",
+      "logistics-saas": "Logistik / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Pratinjau langsung",
+    "viewports": "Ukuran pratinjau",
+    "desktop": "Desktop",
+    "tablet": "Tablet",
+    "mobile": "Ponsel",
+    "requestSimilar": "Minta Proyek Serupa",
+    "openNewTab": "Buka di tab baru",
+    "close": "Tutup pratinjau",
+    "backToProject": "Kembali ke studi kasus",
+    "loadingDemo": "Memuat demo…",
+    "frameTitle": "Demo langsung {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Portofolio",
+    "demo": "DEMO",
+    "screenshots": "Tangkapan layar",
+    "overview": "Ikhtisar",
+    "clientChallenge": "Tantangan klien",
+    "technicalSolution": "Solusi teknis",
+    "keyFeatures": "Fitur utama",
+    "results": "Hasil yang dicapai",
+    "performance": "Performa",
+    "performanceNote": "Ringkasan Lighthouse dan Core Web Vitals yang diukur di perangkat seluler saat peluncuran.",
+    "scores": {
+      "performance": "Performa",
+      "accessibility": "Aksesibilitas",
+      "bestPractices": "Praktik terbaik",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Desktop",
+    "mobileView": "Ponsel",
+    "startingPrice": "Harga paket mulai dari",
+    "priceNote": "Harga referensi dalam USD. Penawaran akhir bergantung pada ruang lingkup.",
+    "requestSimilar": "Minta Proyek Serupa",
+    "bookConsultation": "Jadwalkan konsultasi",
+    "deliverables": "Deliverable yang termasuk",
+    "deliverable": {
+      "ssl": "Sertifikat SSL & HTTPS",
+      "responsive": "Desain responsif",
+      "sourceCode": "Kode sumber lengkap",
+      "support": "Dukungan gratis 30 hari"
+    },
+    "trust": {
+      "ownership": "Kepemilikan kode 100%",
+      "payments": "Pembayaran USD per tahap",
+      "warranty": "Garansi pasca-peluncuran"
+    },
+    "specs": {
+      "title": "Detail proyek",
+      "lastUpdate": "Pembaruan terakhir",
+      "techStack": "Teknologi",
+      "highResolution": "Resolusi tinggi",
+      "browsers": "Browser yang kompatibel",
+      "responsive": "Tata letak responsif",
+      "delivery": "Estimasi pengerjaan",
+      "category": "Kategori",
+      "client": "Klien",
+      "tags": "Tag"
+    },
+    "relatedProjects": "Proyek serupa lainnya",
+    "notFound": "Proyek ini tidak ditemukan."
+  },
+  "estimator": {
+    "eyebrow": "Estimasi biaya",
+    "title": "Perkirakan proyek Anda dalam hitungan detik",
+    "subtitle": "Pilih kebutuhan Anda dan lihat rentang harga USD serta jadwal secara instan. Tanpa perlu mendaftar.",
+    "step": {
+      "type": "Jenis website",
+      "pages": "Jumlah halaman",
+      "addons": "Fitur tambahan",
+      "priority": "Prioritas pengerjaan"
+    },
+    "types": {
+      "LANDING_PAGE": "Landing Page",
+      "COMPANY_PROFILE": "Profil Perusahaan",
+      "ECOMMERCE": "E-Commerce",
+      "CUSTOM_WEB_APP": "Aplikasi Web Kustom"
+    },
+    "pagesValue": "{count} halaman",
+    "pagesMax": "{count}+ halaman",
+    "pagesHint": "Geser untuk menentukan perkiraan jumlah halaman atau layar unik.",
+    "addons": {
+      "i18n": "Multi-bahasa (i18n)",
+      "payment": "Payment gateway",
+      "booking": "Sistem reservasi",
+      "cms": "CMS admin kustom",
+      "seo": "SEO lanjutan",
+      "api": "Integrasi API",
+      "chat": "Live chat"
+    },
+    "priority": {
+      "standard": "Standar",
+      "standardNote": "Penjadwalan normal, nilai terbaik.",
+      "express": "Ekspres",
+      "expressNote": "Tim prioritas dan pengerjaan lebih cepat (+30% biaya, sekitar 40% lebih cepat)."
+    },
+    "summary": "Estimasi Anda",
+    "priceRange": "Perkiraan harga",
+    "timeline": "Perkiraan jadwal",
+    "timelineValue": "{min}–{max} hari",
+    "breakdown": "Rincian",
+    "basePackage": "Paket dasar",
+    "extraPages": "Halaman tambahan",
+    "addonsTotal": "Fitur tambahan",
+    "expressSurcharge": "Biaya ekspres",
+    "lock": "Kunci Estimasi & Minta Penawaran",
+    "disclaimer": "Ini adalah estimasi tidak mengikat dalam USD. Kami mengonfirmasi penawaran tetap setelah sesi discovery singkat.",
+    "pagesIncluded": "{count} halaman sudah termasuk dalam paket dasar.",
+    "included": "Termasuk"
+  },
+  "quote": {
+    "eyebrow": "Minta penawaran",
+    "title": "Ceritakan proyek Anda",
+    "subtitle": "Bagikan beberapa detail dan kami akan membalas dalam satu hari kerja (waktu Dili) dengan langkah berikutnya dan penawaran tetap.",
+    "fields": {
+      "fullName": "Nama lengkap",
+      "email": "Email",
+      "phone": "Telepon / WhatsApp",
+      "company": "Nama perusahaan",
+      "serviceType": "Jenis layanan",
+      "budget": "Target anggaran (USD)",
+      "launchDate": "Target tanggal peluncuran",
+      "references": "URL referensi desain",
+      "brief": "Deskripsi proyek",
+      "attachment": "Dokumen pendukung"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "anda@perusahaan.com",
+      "phone": "+670 7700 0000",
+      "company": "Perusahaan Anda",
+      "budget": "mis. 2500",
+      "references": "Satu URL per baris — situs yang Anda sukai",
+      "brief": "Apa yang Anda bangun, untuk siapa, dan seperti apa kesuksesannya?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG, atau JPG — maksimal 10 MB.",
+    "attachmentChoose": "Pilih file",
+    "attachmentRemove": "Hapus file",
+    "estimateAttached": "Estimasi Anda terlampir: {range}, sekitar {days} hari.",
+    "submit": "Kirim permintaan",
+    "submitting": "Mengirim…",
+    "successTitle": "Permintaan diterima — terima kasih!",
+    "successMessage": "Kami telah menyimpan deskripsi Anda dan akan membalas dalam satu hari kerja (waktu Dili). Referensi: {reference}.",
+    "newRequest": "Kirim permintaan lain",
+    "error": "Terjadi kesalahan saat mengirim permintaan Anda. Silakan coba lagi atau hubungi kami melalui WhatsApp.",
+    "projectRef": "Proyek referensi: {name}",
+    "selectPlaceholder": "Pilih layanan"
+  },
+  "booking": {
+    "eyebrow": "Konsultasi gratis",
+    "title": "Jadwalkan konsultasi 45 menit",
+    "subtitle": "Pilih waktu yang sesuai. Semua slot dalam waktu Dili (TLT, UTC+9), Senin sampai Jumat, 09:00–17:00.",
+    "selectDate": "1. Pilih tanggal",
+    "selectTime": "2. Pilih waktu",
+    "yourDetails": "3. Data Anda",
+    "timezoneNote": "Waktu ditampilkan dalam waktu Dili (TLT, UTC+9).",
+    "yourLocalTime": "Waktu lokal Anda: {time}",
+    "platform": "Platform pertemuan",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "Panggilan WhatsApp"
+    },
+    "topic": "Apa yang ingin Anda diskusikan?",
+    "topicPlaceholder": "Deskripsi singkat proyek atau pertanyaan Anda",
+    "noSlots": "Tidak ada slot kosong pada hari ini. Silakan pilih tanggal lain.",
+    "slotTaken": "Slot tersebut baru saja dipesan orang lain. Silakan pilih waktu lain.",
+    "weekendClosed": "Tutup (akhir pekan)",
+    "confirm": "Konfirmasi pemesanan",
+    "confirming": "Memesan…",
+    "confirmedTitle": "Pemesanan berhasil!",
+    "confirmedMessage": "Konsultasi Anda dikonfirmasi pada {when}. Undangan kalender siap diunduh.",
+    "downloadIcs": "Tambahkan ke kalender (.ics)",
+    "bookAnother": "Pesan waktu lain",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "error": "Kami tidak dapat menyelesaikan pemesanan Anda. Silakan coba lagi.",
+    "selectDatePrompt": "Pilih tanggal untuk melihat waktu yang tersedia.",
+    "meetingNote": "Tim kami akan menghubungi Anda dengan detail pertemuan sebelum panggilan."
+  },
+  "chat": {
+    "title": "Chat dengan VoraDev",
+    "subtitle": "Kami biasanya membalas dalam beberapa jam (waktu Dili).",
+    "greeting": "Halo! 👋 Ada yang bisa kami bantu?",
+    "quickQuestions": "Pertanyaan cepat",
+    "faq": {
+      "pricing": "Berapa biaya membuat website?",
+      "timeline": "Berapa lama satu proyek dikerjakan?",
+      "source": "Apakah saya memiliki kode sumbernya?",
+      "support": "Apakah dukungan setelah peluncuran termasuk?"
+    },
+    "faqAnswers": {
+      "pricing": "Landing page mulai dari $499, situs perusahaan $1,250, e-commerce $3,200, dan aplikasi web kustom $6,500. Gunakan estimator biaya untuk rentang harga instan.",
+      "timeline": "Landing page sekitar 1 minggu, situs perusahaan 2–4 minggu, toko online 4–6 minggu, dan aplikasi kustom 6–12 minggu, tergantung ruang lingkup.",
+      "source": "Ya. Anda menerima kode sumber lengkap dan memilikinya sepenuhnya setelah tahap pembayaran terakhir lunas.",
+      "support": "Setiap paket sudah termasuk dukungan pasca-peluncuran, dan kami menawarkan paket pemeliharaan untuk pembaruan berkelanjutan."
+    },
+    "placeholder": "Tulis pesan Anda…",
+    "namePlaceholder": "Nama Anda",
+    "emailPlaceholder": "Email (agar kami bisa membalas)",
+    "send": "Kirim pesan",
+    "sent": "Pesan terkirim. Kami akan membalas melalui email secepatnya.",
+    "error": "Pesan tidak dapat dikirim. Silakan coba lagi.",
+    "open": "Buka live chat",
+    "close": "Tutup chat",
+    "whatsappButton": "Chat via WhatsApp",
+    "whatsappGreeting": "Halo VoraDev! Saya sedang mengunjungi {page} dan ingin tahu lebih banyak tentang layanan pengembangan web Anda.",
+    "floatingLabel": "Opsi kontak",
+    "team": "Tim VoraDev",
+    "you": "Anda"
+  },
+  "testimonials": {
+    "eyebrow": "Testimoni",
+    "title": "Dipercaya tim yang mengirimkan hasil",
+    "subtitle": "Ulasan terverifikasi dari klien yang pernah kami bantu.",
+    "verified": "Klien terverifikasi",
+    "project": "Proyek: {name}",
+    "rating": "{rating} dari 5 bintang",
+    "previous": "Ulasan sebelumnya",
+    "next": "Ulasan berikutnya"
+  },
+  "clients": {
+    "title": "Dipercaya bisnis yang berkembang dan dibangun dengan teknologi yang Anda kenal",
+    "clientsLabel": "Klien",
+    "techLabel": "Teknologi"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Wawasan untuk membangun website yang lebih baik",
+    "subtitle": "Panduan praktis tentang desain web, SEO, dan transformasi digital.",
+    "all": "Semua artikel",
+    "categories": {
+      "web-design": "Desain Web",
+      "seo": "SEO",
+      "tech-insights": "Wawasan Teknologi",
+      "digital-transformation": "Transformasi Digital"
+    },
+    "readingTime": "{minutes} menit baca",
+    "publishedOn": "Dipublikasikan {date}",
+    "by": "Oleh {author}",
+    "tableOfContents": "Di halaman ini",
+    "relatedPosts": "Artikel terkait",
+    "shareArticle": "Bagikan artikel ini",
+    "noPosts": "Belum ada artikel di kategori ini.",
+    "backToBlog": "Kembali ke blog",
+    "notFound": "Artikel ini tidak ditemukan.",
+    "shareOn": "Bagikan di {network}",
+    "copyLink": "Salin tautan"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Pertanyaan yang sering diajukan",
+    "subtitle": "Semua yang perlu Anda ketahui tentang harga, kepemilikan, pembayaran, dan dukungan.",
+    "searchPlaceholder": "Cari pertanyaan…",
+    "searchLabel": "Cari FAQ",
+    "noResults": "Tidak ada pertanyaan yang cocok dengan pencarian Anda.",
+    "stillQuestions": "Masih ada pertanyaan?",
+    "stillQuestionsText": "Jadwalkan konsultasi gratis dan kami akan menjawabnya langsung.",
+    "groups": {
+      "pricing": "Harga & hosting",
+      "ownership": "Kode sumber & kepemilikan",
+      "payments": "Pembayaran",
+      "revisions": "Revisi",
+      "support": "Dukungan & pemeliharaan"
+    }
+  },
+  "cta": {
+    "title": "Punya ide? Mari kita wujudkan.",
+    "subtitle": "Jadwalkan konsultasi gratis atau hitung harga proyek Anda dalam hitungan detik dengan estimator biaya.",
+    "primary": "Jadwalkan Konsultasi",
+    "secondary": "Estimasi Proyek Saya"
+  },
+  "footer": {
+    "tagline": "Website dan aplikasi web yang cepat dimuat, berperingkat baik, dan menghasilkan konversi.",
+    "company": "Perusahaan",
+    "services": "Layanan",
+    "resources": "Sumber daya",
+    "contact": "Kontak",
+    "rights": "© {year} VoraDev. Semua hak dilindungi.",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan layanan",
+    "timezone": "Jam kerja: Sen–Jum, 09:00–17:00 TLT (UTC+9)",
+    "currency": "Semua harga dalam USD"
+  },
+  "validation": {
+    "required": "Kolom ini wajib diisi",
+    "email": "Masukkan alamat email yang valid",
+    "minLength": "Minimal {min} karakter",
+    "maxLength": "Maksimal {max} karakter",
+    "phone": "Masukkan nomor telepon atau WhatsApp yang valid",
+    "url": "Masukkan URL yang valid, satu per baris",
+    "budget": "Masukkan anggaran antara {min} dan {max} USD",
+    "date": "Pilih tanggal yang valid",
+    "dateFuture": "Pilih tanggal di masa depan",
+    "fileType": "Hanya file PDF, DOCX, PNG, atau JPG yang diizinkan",
+    "fileSize": "Ukuran file maksimal {max} MB",
+    "slot": "Silakan pilih tanggal dan waktu"
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Silakan coba lagi.",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundText": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "goHome": "Ke beranda",
+    "tooManyRequests": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi."
+  }
+}

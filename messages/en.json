@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "siteTitle": "VoraDev — Websites & Web Apps That Scale",
+    "siteDescription": "VoraDev designs and builds fast, SEO-ready websites, e-commerce stores and custom web applications. Transparent USD pricing, live demos and a team in Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "backToTop": "Back to top",
+    "loading": "Loading…",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "send": "Send",
+    "search": "Search",
+    "from": "From",
+    "perProject": "per project",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "weeks": "{count, plural, one {# week} other {# weeks}}",
+    "daysRange": "{min}–{max} days",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle light / dark mode",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "required": "Required",
+    "optional": "Optional",
+    "yes": "Yes",
+    "no": "No",
+    "share": "Share",
+    "copied": "Link copied"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "process": "Process",
+    "estimator": "Cost Estimator",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "bookConsultation": "Book a Consultation",
+    "getQuote": "Get a Quote",
+    "primary": "Primary navigation"
+  },
+  "hero": {
+    "eyebrow": "Web development agency · Dili, Timor-Leste",
+    "title": "We build <hl>digital products</hl> that scale.",
+    "subtitle": "Fast, secure and SEO-ready websites, online stores and custom web apps — designed, built and supported by one senior team, with transparent USD pricing from day one.",
+    "ctaPrimary": "Book a Consultation",
+    "ctaSecondary": "Explore Live Demos",
+    "badges": {
+      "pricing": "Transparent USD pricing",
+      "speed": "90+ Core Web Vitals",
+      "source": "You own the source code"
+    }
+  },
+  "metrics": {
+    "clients": "Happy clients",
+    "projects": "Projects completed",
+    "uptime": "Uptime",
+    "languages": "Languages supported"
+  },
+  "services": {
+    "eyebrow": "Service packages",
+    "title": "Pick a package. Know the price.",
+    "subtitle": "Every package ships with SSL, responsive design, SEO foundations and post-launch support. Need something different? The estimator will price it in seconds.",
+    "startingAt": "Starting at",
+    "delivery": "Delivery",
+    "mostPopular": "Most popular",
+    "cta": "Get this package",
+    "includes": "What's included",
+    "customNote": "Not sure which fits? Try the cost estimator or book a free 45-minute consultation."
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "A clear path from idea to launch",
+    "subtitle": "Five predictable steps, weekly demos and no surprises on scope or budget.",
+    "stepLabel": "Step {number}",
+    "steps": {
+      "discovery": {
+        "title": "Discovery & Consultation",
+        "description": "We learn your goals, audience and constraints, then agree on scope, timeline and a fixed USD quote."
+      },
+      "design": {
+        "title": "UI/UX Design & Prototyping",
+        "description": "Wireframes and clickable prototypes you can review on any device before a line of production code is written."
+      },
+      "development": {
+        "title": "Full-Stack Development",
+        "description": "Typed, tested Next.js and Node.js code with a CMS you control, built in short iterations with weekly demos."
+      },
+      "qa": {
+        "title": "QA Testing & Revisions",
+        "description": "Cross-browser and device testing, performance and accessibility audits, plus the revision rounds in your package."
+      },
+      "launch": {
+        "title": "Launch & Ongoing Support",
+        "description": "Secure deployment, analytics, training and a maintenance warranty so your site stays fast and online."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Technology & quality",
+    "title": "Modern stack. Measurable standards.",
+    "subtitle": "We use proven, open technologies so your site is quick to load, easy to maintain and never locked to us.",
+    "guarantees": {
+      "ssl": {
+        "title": "SSL / HTTPS security",
+        "description": "Encrypted by default with hardened headers and secure authentication."
+      },
+      "speed": {
+        "title": "90+ Core Web Vitals",
+        "description": "Optimised images, edge caching and lean JavaScript for top Lighthouse scores."
+      },
+      "seo": {
+        "title": "SEO-ready architecture",
+        "description": "Semantic markup, sitemaps, structured data and localised metadata built in."
+      },
+      "responsive": {
+        "title": "Mobile-first responsive",
+        "description": "Designed for phones first, polished on tablets, laptops and large screens."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Live demos you can click through",
+    "subtitle": "Browse completed projects by industry, preview them on desktop, tablet and mobile, then request a similar build.",
+    "searchPlaceholder": "Search projects, technologies or tags…",
+    "searchLabel": "Search projects",
+    "filterLabel": "Filter by industry",
+    "sortLabel": "Sort by",
+    "sort": {
+      "newest": "Newest",
+      "featured": "Featured",
+      "priceAsc": "Price: low to high"
+    },
+    "results": "{count, plural, =0 {No projects found} one {# project} other {# projects}}",
+    "demo": "DEMO",
+    "caseStudy": "Case study",
+    "referencePrice": "Reference price",
+    "bookmark": "Save project",
+    "bookmarked": "Saved",
+    "inquire": "Ask about this project",
+    "empty": "No projects match your search. Try another keyword or category.",
+    "clearFilters": "Clear filters",
+    "viewAllProjects": "View all projects",
+    "categories": {
+      "all": "All",
+      "property": "Property",
+      "fnb": "F&B",
+      "education": "Education",
+      "corporate": "Corporate",
+      "ecommerce": "E-Commerce",
+      "logistics-saas": "Logistics / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Live preview",
+    "viewports": "Preview size",
+    "desktop": "Desktop",
+    "tablet": "Tablet",
+    "mobile": "Mobile",
+    "requestSimilar": "Request Similar Build",
+    "openNewTab": "Open in new tab",
+    "close": "Close preview",
+    "backToProject": "Back to case study",
+    "loadingDemo": "Loading demo…",
+    "frameTitle": "Live demo of {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Portfolio",
+    "demo": "DEMO",
+    "screenshots": "Screenshots",
+    "overview": "Overview",
+    "clientChallenge": "Client challenge",
+    "technicalSolution": "Technical solution",
+    "keyFeatures": "Key features",
+    "results": "Achieved results",
+    "performance": "Performance",
+    "performanceNote": "Lighthouse and Core Web Vitals snapshot measured on mobile at launch.",
+    "scores": {
+      "performance": "Performance",
+      "accessibility": "Accessibility",
+      "bestPractices": "Best practices",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Desktop",
+    "mobileView": "Mobile",
+    "startingPrice": "Starting package price",
+    "priceNote": "Reference price in USD. Final quote depends on scope.",
+    "requestSimilar": "Request Similar Project",
+    "bookConsultation": "Book a consultation",
+    "deliverables": "Included deliverables",
+    "deliverable": {
+      "ssl": "SSL certificate & HTTPS",
+      "responsive": "Responsive design",
+      "sourceCode": "Full source code",
+      "support": "30 days free support"
+    },
+    "trust": {
+      "ownership": "100% code ownership",
+      "payments": "Milestone-based USD payments",
+      "warranty": "Post-launch warranty"
+    },
+    "specs": {
+      "title": "Project details",
+      "lastUpdate": "Last update",
+      "techStack": "Tech stack",
+      "highResolution": "High resolution",
+      "browsers": "Compatible browsers",
+      "responsive": "Responsive layout",
+      "delivery": "Delivery estimate",
+      "category": "Category",
+      "client": "Client",
+      "tags": "Tags"
+    },
+    "relatedProjects": "More projects like this",
+    "notFound": "This project could not be found."
+  },
+  "estimator": {
+    "eyebrow": "Cost estimator",
+    "title": "Estimate your project in seconds",
+    "subtitle": "Choose what you need and see an instant USD price range and timeline. No sign-up required.",
+    "step": {
+      "type": "Website type",
+      "pages": "Number of pages",
+      "addons": "Add-on features",
+      "priority": "Delivery priority"
+    },
+    "types": {
+      "LANDING_PAGE": "Landing Page",
+      "COMPANY_PROFILE": "Company Profile",
+      "ECOMMERCE": "E-Commerce",
+      "CUSTOM_WEB_APP": "Custom Web App"
+    },
+    "pagesValue": "{count, plural, one {# page} other {# pages}}",
+    "pagesMax": "{count}+ pages",
+    "pagesHint": "Drag to set the approximate number of unique pages or screens.",
+    "addons": {
+      "i18n": "Multi-language (i18n)",
+      "payment": "Payment gateway",
+      "booking": "Booking system",
+      "cms": "Custom admin CMS",
+      "seo": "Advanced SEO",
+      "api": "API integration",
+      "chat": "Live chat"
+    },
+    "priority": {
+      "standard": "Standard",
+      "standardNote": "Normal scheduling, best value.",
+      "express": "Express",
+      "expressNote": "Priority team and faster delivery (+30% cost, about 40% faster)."
+    },
+    "summary": "Your estimate",
+    "priceRange": "Estimated price",
+    "timeline": "Estimated timeline",
+    "timelineValue": "{min}–{max} days",
+    "breakdown": "Breakdown",
+    "basePackage": "Base package",
+    "extraPages": "Additional pages",
+    "addonsTotal": "Add-ons",
+    "expressSurcharge": "Express surcharge",
+    "lock": "Lock Estimate & Request Quote",
+    "disclaimer": "This is a non-binding estimate in USD. We confirm a fixed quote after a short discovery call.",
+    "pagesIncluded": "{count, plural, one {# page is} other {# pages are}} included in the base package.",
+    "included": "Included"
+  },
+  "quote": {
+    "eyebrow": "Request a quote",
+    "title": "Tell us about your project",
+    "subtitle": "Share a few details and we will reply within one business day (Dili time) with next steps and a fixed quote.",
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone / WhatsApp",
+      "company": "Company name",
+      "serviceType": "Service type",
+      "budget": "Target budget (USD)",
+      "launchDate": "Target launch date",
+      "references": "Design reference URLs",
+      "brief": "Project brief",
+      "attachment": "Supporting document"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "you@company.com",
+      "phone": "+670 7700 0000",
+      "company": "Your company",
+      "budget": "e.g. 2500",
+      "references": "One URL per line — sites you like",
+      "brief": "What are you building, who is it for, and what does success look like?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG or JPG — up to 10 MB.",
+    "attachmentChoose": "Choose a file",
+    "attachmentRemove": "Remove file",
+    "estimateAttached": "Your estimate is attached: {range}, about {days} days.",
+    "submit": "Send request",
+    "submitting": "Sending…",
+    "successTitle": "Request received — thank you!",
+    "successMessage": "We have saved your brief and will reply within one business day (Dili time). Reference: {reference}.",
+    "newRequest": "Send another request",
+    "error": "Something went wrong while sending your request. Please try again or contact us on WhatsApp.",
+    "projectRef": "Reference project: {name}",
+    "selectPlaceholder": "Select a service"
+  },
+  "booking": {
+    "eyebrow": "Free consultation",
+    "title": "Book a 45-minute consultation",
+    "subtitle": "Pick a time that suits you. All slots are in Dili time (TLT, UTC+9), Monday to Friday, 09:00–17:00.",
+    "selectDate": "1. Choose a date",
+    "selectTime": "2. Choose a time",
+    "yourDetails": "3. Your details",
+    "timezoneNote": "Times shown in Dili time (TLT, UTC+9).",
+    "yourLocalTime": "Your local time: {time}",
+    "platform": "Meeting platform",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "WhatsApp Call"
+    },
+    "topic": "What would you like to discuss?",
+    "topicPlaceholder": "A short description of your project or questions",
+    "noSlots": "No free slots on this day. Please choose another date.",
+    "slotTaken": "That slot was just booked by someone else. Please pick another time.",
+    "weekendClosed": "Closed (weekend)",
+    "confirm": "Confirm booking",
+    "confirming": "Booking…",
+    "confirmedTitle": "You're booked!",
+    "confirmedMessage": "Your consultation is confirmed for {when}. A calendar invite is ready to download.",
+    "downloadIcs": "Add to calendar (.ics)",
+    "bookAnother": "Book another time",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "error": "We could not complete your booking. Please try again.",
+    "selectDatePrompt": "Select a date to see available times.",
+    "meetingNote": "Our team will contact you with the meeting details before the call."
+  },
+  "chat": {
+    "title": "Chat with VoraDev",
+    "subtitle": "We usually reply within a few hours (Dili time).",
+    "greeting": "Hi! 👋 How can we help you today?",
+    "quickQuestions": "Quick questions",
+    "faq": {
+      "pricing": "How much does a website cost?",
+      "timeline": "How long does a project take?",
+      "source": "Do I own the source code?",
+      "support": "Is support included after launch?"
+    },
+    "faqAnswers": {
+      "pricing": "Landing pages start at $499, company sites at $1,250, e-commerce at $3,200 and custom web apps at $6,500. Use the cost estimator for an instant range.",
+      "timeline": "Landing pages take about 1 week, company sites 2–4 weeks, stores 4–6 weeks and custom apps 6–12 weeks, depending on scope.",
+      "source": "Yes. You receive the full source code and own it outright once the final milestone is paid.",
+      "support": "Every package includes post-launch support, and we offer maintenance plans for ongoing updates."
+    },
+    "placeholder": "Type your message…",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "Email (so we can reply)",
+    "send": "Send message",
+    "sent": "Message sent. We'll reply by email as soon as possible.",
+    "error": "Message could not be sent. Please try again.",
+    "open": "Open live chat",
+    "close": "Close chat",
+    "whatsappButton": "Chat on WhatsApp",
+    "whatsappGreeting": "Hello VoraDev! I'm visiting {page} and would like to know more about your web development services.",
+    "floatingLabel": "Contact options",
+    "team": "VoraDev team",
+    "you": "You"
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "Trusted by teams that ship",
+    "subtitle": "Verified reviews from clients we have built for.",
+    "verified": "Verified client",
+    "project": "Project: {name}",
+    "rating": "{rating} out of 5 stars",
+    "previous": "Previous review",
+    "next": "Next review"
+  },
+  "clients": {
+    "title": "Trusted by growing businesses and built with technologies you know",
+    "clientsLabel": "Clients",
+    "techLabel": "Technology"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Insights for building better websites",
+    "subtitle": "Practical guides on web design, SEO and digital transformation.",
+    "all": "All articles",
+    "categories": {
+      "web-design": "Web Design",
+      "seo": "SEO",
+      "tech-insights": "Tech Insights",
+      "digital-transformation": "Digital Transformation"
+    },
+    "readingTime": "{minutes, plural, one {# min read} other {# min read}}",
+    "publishedOn": "Published {date}",
+    "by": "By {author}",
+    "tableOfContents": "On this page",
+    "relatedPosts": "Related articles",
+    "shareArticle": "Share this article",
+    "noPosts": "No articles in this category yet.",
+    "backToBlog": "Back to blog",
+    "notFound": "This article could not be found.",
+    "shareOn": "Share on {network}",
+    "copyLink": "Copy link"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "subtitle": "Everything you need to know about pricing, ownership, payments and support.",
+    "searchPlaceholder": "Search questions…",
+    "searchLabel": "Search FAQ",
+    "noResults": "No questions match your search.",
+    "stillQuestions": "Still have questions?",
+    "stillQuestionsText": "Book a free consultation and we will answer them live.",
+    "groups": {
+      "pricing": "Pricing & hosting",
+      "ownership": "Source code & ownership",
+      "payments": "Payments",
+      "revisions": "Revisions",
+      "support": "Support & maintenance"
+    }
+  },
+  "cta": {
+    "title": "Have an idea? Let's build it.",
+    "subtitle": "Book a free consultation or price your project in seconds with the cost estimator.",
+    "primary": "Book a Consultation",
+    "secondary": "Estimate My Project"
+  },
+  "footer": {
+    "tagline": "Websites and web applications that load fast, rank well and convert.",
+    "company": "Company",
+    "services": "Services",
+    "resources": "Resources",
+    "contact": "Contact",
+    "rights": "© {year} VoraDev. All rights reserved.",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "timezone": "Office hours: Mon–Fri, 09:00–17:00 TLT (UTC+9)",
+    "currency": "All prices in USD"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "minLength": "Must be at least {min} characters",
+    "maxLength": "Must be at most {max} characters",
+    "phone": "Enter a valid phone or WhatsApp number",
+    "url": "Enter valid URLs, one per line",
+    "budget": "Enter a budget between {min} and {max} USD",
+    "date": "Choose a valid date",
+    "dateFuture": "Choose a date in the future",
+    "fileType": "Only PDF, DOCX, PNG or JPG files are allowed",
+    "fileSize": "File must be {max} MB or smaller",
+    "slot": "Please choose a date and time"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you are looking for does not exist or has moved.",
+    "goHome": "Go to homepage",
+    "tooManyRequests": "Too many requests. Please wait a moment and try again."
+  }
+}
