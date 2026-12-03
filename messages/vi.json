@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "siteTitle": "Vora Labs — Website & ứng dụng web phát triển cùng bạn",
+    "siteDescription": "Vora Labs thiết kế và xây dựng website nhanh, chuẩn SEO, cửa hàng thương mại điện tử và ứng dụng web tùy chỉnh. Báo giá USD minh bạch, bản demo trực tiếp và đội ngũ tại Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Tìm hiểu thêm",
+    "readMore": "Đọc tiếp",
+    "viewAll": "Xem tất cả",
+    "backToTop": "Lên đầu trang",
+    "loading": "Đang tải…",
+    "submit": "Gửi",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "send": "Gửi",
+    "search": "Tìm kiếm",
+    "from": "Từ",
+    "perProject": "mỗi dự án",
+    "days": "{count, plural, other {# ngày}}",
+    "weeks": "{count, plural, other {# tuần}}",
+    "daysRange": "{min}–{max} ngày",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "toggleTheme": "Chuyển chế độ sáng / tối",
+    "language": "Ngôn ngữ",
+    "skipToContent": "Chuyển đến nội dung",
+    "required": "Bắt buộc",
+    "optional": "Tùy chọn",
+    "yes": "Có",
+    "no": "Không",
+    "share": "Chia sẻ",
+    "copied": "Đã sao chép liên kết"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "services": "Dịch vụ",
+    "portfolio": "Dự án",
+    "process": "Quy trình",
+    "estimator": "Ước tính chi phí",
+    "blog": "Blog",
+    "faq": "Hỏi đáp",
+    "hosting": "Hosting",
+    "domainsHosting": "Tên miền & Hosting",
+    "contact": "Liên hệ",
+    "bookConsultation": "Đặt lịch tư vấn",
+    "getQuote": "Nhận báo giá",
+    "primary": "Điều hướng chính"
+  },
+  "hero": {
+    "eyebrow": "Công ty phát triển web · Dili, Timor-Leste",
+    "title": "Chúng tôi xây dựng <hl>sản phẩm số</hl> có thể phát triển cùng bạn.",
+    "subtitle": "Website nhanh, bảo mật và chuẩn SEO, cửa hàng trực tuyến và ứng dụng web tùy chỉnh — được thiết kế, xây dựng và hỗ trợ bởi một đội ngũ chuyên gia, với báo giá USD minh bạch ngay từ đầu.",
+    "ctaPrimary": "Đặt lịch tư vấn",
+    "ctaSecondary": "Xem bản demo trực tiếp",
+    "badges": {
+      "pricing": "Báo giá USD minh bạch",
+      "speed": "Core Web Vitals trên 90",
+      "source": "Bạn sở hữu mã nguồn"
+    }
+  },
+  "metrics": {
+    "clients": "Khách hàng hài lòng",
+    "projects": "Dự án hoàn thành",
+    "uptime": "Thời gian hoạt động",
+    "languages": "Ngôn ngữ hỗ trợ"
+  },
+  "services": {
+    "eyebrow": "Gói dịch vụ",
+    "title": "Chọn gói phù hợp. Biết ngay chi phí.",
+    "subtitle": "Mọi gói đều bao gồm SSL, thiết kế responsive, nền tảng SEO và hỗ trợ sau khi ra mắt. Cần giải pháp khác? Công cụ ước tính sẽ báo giá chỉ trong vài giây.",
+    "startingAt": "Chỉ từ",
+    "delivery": "Thời gian bàn giao",
+    "mostPopular": "Phổ biến nhất",
+    "cta": "Chọn gói này",
+    "includes": "Gói bao gồm",
+    "customNote": "Chưa chắc gói nào phù hợp? Hãy thử công cụ ước tính chi phí hoặc đặt buổi tư vấn miễn phí 45 phút."
+  },
+  "process": {
+    "eyebrow": "Cách chúng tôi làm việc",
+    "title": "Lộ trình rõ ràng từ ý tưởng đến ngày ra mắt",
+    "subtitle": "Năm bước rõ ràng, demo hằng tuần và không có bất ngờ về phạm vi hay ngân sách.",
+    "stepLabel": "Bước {number}",
+    "steps": {
+      "discovery": {
+        "title": "Khảo sát & tư vấn",
+        "description": "Chúng tôi tìm hiểu mục tiêu, đối tượng khách hàng và các giới hạn của bạn, sau đó thống nhất phạm vi, tiến độ và báo giá USD cố định."
+      },
+      "design": {
+        "title": "Thiết kế UI/UX & làm prototype",
+        "description": "Wireframe và prototype có thể bấm thử để bạn xem trên mọi thiết bị trước khi viết dòng mã chính thức đầu tiên."
+      },
+      "development": {
+        "title": "Lập trình Full-Stack",
+        "description": "Mã Next.js và Node.js có kiểu dữ liệu chặt chẽ, được kiểm thử, cùng hệ thống CMS do bạn kiểm soát, phát triển theo từng vòng ngắn với demo hằng tuần."
+      },
+      "qa": {
+        "title": "Kiểm thử QA & chỉnh sửa",
+        "description": "Kiểm thử trên nhiều trình duyệt và thiết bị, đánh giá hiệu năng và khả năng truy cập, cùng các vòng chỉnh sửa có trong gói của bạn."
+      },
+      "launch": {
+        "title": "Ra mắt & hỗ trợ dài hạn",
+        "description": "Triển khai an toàn, phân tích dữ liệu, hướng dẫn sử dụng và bảo hành bảo trì để website của bạn luôn nhanh và hoạt động ổn định."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Công nghệ & chất lượng",
+    "title": "Công nghệ hiện đại. Tiêu chuẩn đo lường được.",
+    "subtitle": "Chúng tôi sử dụng các công nghệ mở, đã được kiểm chứng để website của bạn tải nhanh, dễ bảo trì và không bao giờ bị phụ thuộc vào chúng tôi.",
+    "guarantees": {
+      "ssl": {
+        "title": "Bảo mật SSL / HTTPS",
+        "description": "Mã hóa mặc định, tiêu đề bảo mật được gia cố và xác thực an toàn."
+      },
+      "speed": {
+        "title": "Core Web Vitals trên 90",
+        "description": "Hình ảnh được tối ưu, cache tại biên và JavaScript gọn nhẹ để đạt điểm Lighthouse cao."
+      },
+      "seo": {
+        "title": "Kiến trúc chuẩn SEO",
+        "description": "Mã ngữ nghĩa, sơ đồ trang web, dữ liệu có cấu trúc và metadata theo ngôn ngữ được tích hợp sẵn."
+      },
+      "responsive": {
+        "title": "Responsive ưu tiên di động",
+        "description": "Thiết kế ưu tiên điện thoại, hoàn thiện trên máy tính bảng, laptop và màn hình lớn."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Dự án",
+    "title": "Bản demo trực tiếp để bạn trải nghiệm",
+    "subtitle": "Duyệt các dự án đã hoàn thành theo ngành, xem trước trên máy tính, máy tính bảng và điện thoại, rồi yêu cầu một sản phẩm tương tự.",
+    "searchPlaceholder": "Tìm dự án, công nghệ hoặc thẻ…",
+    "searchLabel": "Tìm dự án",
+    "filterLabel": "Lọc theo ngành",
+    "sortLabel": "Sắp xếp theo",
+    "sort": {
+      "newest": "Mới nhất",
+      "featured": "Nổi bật",
+      "priceAsc": "Giá: thấp đến cao"
+    },
+    "results": "{count, plural, =0 {Không tìm thấy dự án nào} other {# dự án}}",
+    "demo": "DEMO",
+    "caseStudy": "Case study",
+    "referencePrice": "Giá tham khảo",
+    "bookmark": "Lưu dự án",
+    "bookmarked": "Đã lưu",
+    "inquire": "Hỏi về dự án này",
+    "empty": "Không có dự án nào khớp với tìm kiếm của bạn. Hãy thử từ khóa hoặc danh mục khác.",
+    "clearFilters": "Xóa bộ lọc",
+    "viewAllProjects": "Xem tất cả dự án",
+    "categories": {
+      "all": "Tất cả",
+      "property": "Bất động sản",
+      "fnb": "F&B",
+      "education": "Giáo dục",
+      "corporate": "Doanh nghiệp",
+      "ecommerce": "Thương mại điện tử",
+      "logistics-saas": "Logistics / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Xem trước trực tiếp",
+    "viewports": "Kích thước xem trước",
+    "desktop": "Máy tính",
+    "tablet": "Máy tính bảng",
+    "mobile": "Điện thoại",
+    "requestSimilar": "Yêu cầu dự án tương tự",
+    "openNewTab": "Mở trong tab mới",
+    "close": "Đóng xem trước",
+    "backToProject": "Quay lại case study",
+    "loadingDemo": "Đang tải bản demo…",
+    "frameTitle": "Bản demo trực tiếp của {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Dự án",
+    "demo": "DEMO",
+    "screenshots": "Ảnh chụp màn hình",
+    "overview": "Tổng quan",
+    "clientChallenge": "Thách thức của khách hàng",
+    "technicalSolution": "Giải pháp kỹ thuật",
+    "keyFeatures": "Tính năng chính",
+    "results": "Kết quả đạt được",
+    "performance": "Hiệu năng",
+    "performanceNote": "Số liệu Lighthouse và Core Web Vitals đo trên thiết bị di động tại thời điểm ra mắt.",
+    "scores": {
+      "performance": "Hiệu năng",
+      "accessibility": "Khả năng truy cập",
+      "bestPractices": "Thực hành tốt nhất",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Máy tính",
+    "mobileView": "Điện thoại",
+    "startingPrice": "Giá gói khởi điểm",
+    "priceNote": "Giá tham khảo bằng USD. Báo giá cuối cùng tùy thuộc vào phạm vi dự án.",
+    "requestSimilar": "Yêu cầu dự án tương tự",
+    "bookConsultation": "Đặt lịch tư vấn",
+    "deliverables": "Hạng mục bàn giao",
+    "deliverable": {
+      "ssl": "Chứng chỉ SSL & HTTPS",
+      "responsive": "Thiết kế responsive",
+      "sourceCode": "Toàn bộ mã nguồn",
+      "support": "Hỗ trợ miễn phí 30 ngày"
+    },
+    "trust": {
+      "ownership": "Sở hữu 100% mã nguồn",
+      "payments": "Thanh toán USD theo giai đoạn",
+      "warranty": "Bảo hành sau ra mắt"
+    },
+    "specs": {
+      "title": "Chi tiết dự án",
+      "lastUpdate": "Cập nhật gần nhất",
+      "techStack": "Công nghệ sử dụng",
+      "highResolution": "Độ phân giải cao",
+      "browsers": "Trình duyệt tương thích",
+      "responsive": "Bố cục responsive",
+      "delivery": "Thời gian bàn giao dự kiến",
+      "category": "Danh mục",
+      "client": "Khách hàng",
+      "tags": "Thẻ"
+    },
+    "relatedProjects": "Các dự án tương tự",
+    "notFound": "Không tìm thấy dự án này."
+  },
+  "estimator": {
+    "eyebrow": "Ước tính chi phí",
+    "title": "Ước tính dự án của bạn trong vài giây",
+    "subtitle": "Chọn những gì bạn cần và xem ngay khoảng giá USD cùng tiến độ dự kiến. Không cần đăng ký.",
+    "step": {
+      "type": "Loại website",
+      "pages": "Số lượng trang",
+      "addons": "Tính năng bổ sung",
+      "priority": "Mức ưu tiên bàn giao"
+    },
+    "types": {
+      "LANDING_PAGE": "Landing Page",
+      "COMPANY_PROFILE": "Website giới thiệu công ty",
+      "ECOMMERCE": "Thương mại điện tử",
+      "CUSTOM_WEB_APP": "Ứng dụng web tùy chỉnh"
+    },
+    "pagesValue": "{count, plural, other {# trang}}",
+    "pagesMax": "{count}+ trang",
+    "pagesHint": "Kéo để chọn số trang hoặc màn hình riêng biệt gần đúng.",
+    "addons": {
+      "i18n": "Đa ngôn ngữ (i18n)",
+      "payment": "Cổng thanh toán",
+      "booking": "Hệ thống đặt lịch",
+      "cms": "CMS quản trị tùy chỉnh",
+      "seo": "SEO nâng cao",
+      "api": "Tích hợp API",
+      "chat": "Chat trực tuyến"
+    },
+    "priority": {
+      "standard": "Tiêu chuẩn",
+      "standardNote": "Lịch thực hiện thông thường, tiết kiệm nhất.",
+      "express": "Nhanh",
+      "expressNote": "Đội ngũ ưu tiên và bàn giao nhanh hơn (+30% chi phí, nhanh hơn khoảng 40%)."
+    },
+    "summary": "Ước tính của bạn",
+    "priceRange": "Giá ước tính",
+    "timeline": "Tiến độ ước tính",
+    "timelineValue": "{min}–{max} ngày",
+    "breakdown": "Chi tiết",
+    "basePackage": "Gói cơ bản",
+    "extraPages": "Trang bổ sung",
+    "addonsTotal": "Tính năng bổ sung",
+    "expressSurcharge": "Phụ phí làm nhanh",
+    "lock": "Chốt ước tính & yêu cầu báo giá",
+    "disclaimer": "Đây là ước tính không ràng buộc bằng USD. Chúng tôi sẽ xác nhận báo giá cố định sau một cuộc trao đổi ngắn.",
+    "pagesIncluded": "{count, plural, other {# trang}} đã bao gồm trong gói cơ bản.",
+    "included": "Đã bao gồm"
+  },
+  "quote": {
+    "eyebrow": "Yêu cầu báo giá",
+    "title": "Hãy cho chúng tôi biết về dự án của bạn",
+    "subtitle": "Chia sẻ vài thông tin và chúng tôi sẽ phản hồi trong vòng một ngày làm việc (giờ Dili) với các bước tiếp theo và báo giá cố định.",
+    "fields": {
+      "fullName": "Họ và tên",
+      "email": "Email",
+      "phone": "Điện thoại / WhatsApp",
+      "company": "Tên công ty",
+      "serviceType": "Loại dịch vụ",
+      "budget": "Ngân sách dự kiến (USD)",
+      "launchDate": "Ngày ra mắt mong muốn",
+      "references": "URL tham khảo thiết kế",
+      "brief": "Mô tả dự án",
+      "attachment": "Tài liệu đính kèm"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "you@company.com",
+      "phone": "+670 7700 0000",
+      "company": "Công ty của bạn",
+      "budget": "VD: 2500",
+      "references": "Mỗi dòng một URL — các website bạn yêu thích",
+      "brief": "Bạn đang xây dựng gì, dành cho ai và thế nào là thành công?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG hoặc JPG — tối đa 10 MB.",
+    "attachmentChoose": "Chọn tệp",
+    "attachmentRemove": "Xóa tệp",
+    "estimateAttached": "Ước tính của bạn đã được đính kèm: {range}, khoảng {days} ngày.",
+    "submit": "Gửi yêu cầu",
+    "submitting": "Đang gửi…",
+    "successTitle": "Đã nhận yêu cầu — cảm ơn bạn!",
+    "successMessage": "Chúng tôi đã lưu thông tin dự án của bạn và sẽ phản hồi trong vòng một ngày làm việc (giờ Dili). Mã tham chiếu: {reference}.",
+    "newRequest": "Gửi yêu cầu khác",
+    "error": "Đã xảy ra lỗi khi gửi yêu cầu của bạn. Vui lòng thử lại hoặc liên hệ với chúng tôi qua WhatsApp.",
+    "projectRef": "Dự án tham khảo: {name}",
+    "selectPlaceholder": "Chọn một dịch vụ"
+  },
+  "booking": {
+    "eyebrow": "Tư vấn miễn phí",
+    "title": "Đặt lịch tư vấn 45 phút",
+    "subtitle": "Chọn thời gian phù hợp với bạn. Tất cả khung giờ theo giờ Dili (TLT, UTC+9), từ thứ Hai đến thứ Sáu, 09:00–17:00.",
+    "selectDate": "1. Chọn ngày",
+    "selectTime": "2. Chọn giờ",
+    "yourDetails": "3. Thông tin của bạn",
+    "timezoneNote": "Thời gian hiển thị theo giờ Dili (TLT, UTC+9).",
+    "yourLocalTime": "Giờ địa phương của bạn: {time}",
+    "platform": "Nền tảng họp",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "Cuộc gọi WhatsApp"
+    },
+    "topic": "Bạn muốn trao đổi về nội dung gì?",
+    "topicPlaceholder": "Mô tả ngắn về dự án hoặc các câu hỏi của bạn",
+    "noSlots": "Ngày này không còn khung giờ trống. Vui lòng chọn ngày khác.",
+    "slotTaken": "Khung giờ này vừa có người khác đặt. Vui lòng chọn giờ khác.",
+    "weekendClosed": "Nghỉ (cuối tuần)",
+    "confirm": "Xác nhận đặt lịch",
+    "confirming": "Đang đặt lịch…",
+    "confirmedTitle": "Bạn đã đặt lịch thành công!",
+    "confirmedMessage": "Buổi tư vấn của bạn đã được xác nhận vào {when}. Lời mời lịch đã sẵn sàng để tải xuống.",
+    "downloadIcs": "Thêm vào lịch (.ics)",
+    "bookAnother": "Đặt thời gian khác",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "error": "Chúng tôi không thể hoàn tất việc đặt lịch của bạn. Vui lòng thử lại.",
+    "selectDatePrompt": "Chọn một ngày để xem các khung giờ còn trống.",
+    "meetingNote": "Đội ngũ của chúng tôi sẽ liên hệ với bạn về thông tin cuộc họp trước buổi tư vấn."
+  },
+  "chat": {
+    "title": "Trò chuyện với Vora Labs",
+    "subtitle": "Chúng tôi thường phản hồi trong vòng vài giờ (giờ Dili).",
+    "greeting": "Xin chào! 👋 Chúng tôi có thể giúp gì cho bạn hôm nay?",
+    "quickQuestions": "Câu hỏi nhanh",
+    "faq": {
+      "pricing": "Làm website tốn bao nhiêu?",
+      "timeline": "Một dự án mất bao lâu?",
+      "source": "Tôi có sở hữu mã nguồn không?",
+      "support": "Sau khi ra mắt có được hỗ trợ không?"
+    },
+    "faqAnswers": {
+      "pricing": "Landing page từ $499, website công ty từ $1,250, thương mại điện tử từ $3,200 và ứng dụng web tùy chỉnh từ $6,500. Hãy dùng công cụ ước tính chi phí để xem ngay khoảng giá.",
+      "timeline": "Landing page mất khoảng 1 tuần, website công ty 2–4 tuần, cửa hàng trực tuyến 4–6 tuần và ứng dụng tùy chỉnh 6–12 tuần, tùy theo phạm vi.",
+      "source": "Có. Bạn nhận toàn bộ mã nguồn và sở hữu hoàn toàn sau khi thanh toán giai đoạn cuối.",
+      "support": "Mọi gói đều bao gồm hỗ trợ sau khi ra mắt, và chúng tôi có các gói bảo trì để cập nhật lâu dài."
+    },
+    "placeholder": "Nhập tin nhắn của bạn…",
+    "namePlaceholder": "Tên của bạn",
+    "emailPlaceholder": "Email (để chúng tôi phản hồi)",
+    "send": "Gửi tin nhắn",
+    "sent": "Đã gửi tin nhắn. Chúng tôi sẽ phản hồi qua email sớm nhất có thể.",
+    "error": "Không thể gửi tin nhắn. Vui lòng thử lại.",
+    "open": "Mở chat trực tuyến",
+    "close": "Đóng chat",
+    "whatsappButton": "Chat qua WhatsApp",
+    "whatsappGreeting": "Xin chào Vora Labs! Tôi đang xem trang {page} và muốn tìm hiểu thêm về dịch vụ phát triển web của quý vị.",
+    "floatingLabel": "Tùy chọn liên hệ",
+    "team": "Đội ngũ Vora Labs",
+    "you": "Bạn"
+  },
+  "testimonials": {
+    "eyebrow": "Đánh giá",
+    "title": "Được tin tưởng bởi những đội ngũ luôn hoàn thành dự án",
+    "subtitle": "Đánh giá đã xác minh từ những khách hàng chúng tôi đã thực hiện dự án.",
+    "verified": "Khách hàng đã xác minh",
+    "project": "Dự án: {name}",
+    "rating": "{rating} trên 5 sao",
+    "previous": "Đánh giá trước",
+    "next": "Đánh giá tiếp theo"
+  },
+  "clients": {
+    "title": "Được các doanh nghiệp đang phát triển tin tưởng và xây dựng bằng những công nghệ bạn quen thuộc",
+    "clientsLabel": "Khách hàng",
+    "techLabel": "Công nghệ"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Góc nhìn để xây dựng website tốt hơn",
+    "subtitle": "Hướng dẫn thực tế về thiết kế web, SEO và chuyển đổi số.",
+    "all": "Tất cả bài viết",
+    "categories": {
+      "web-design": "Thiết kế web",
+      "seo": "SEO",
+      "tech-insights": "Góc nhìn công nghệ",
+      "digital-transformation": "Chuyển đổi số"
+    },
+    "readingTime": "{minutes, plural, other {# phút đọc}}",
+    "publishedOn": "Đăng ngày {date}",
+    "by": "Tác giả: {author}",
+    "tableOfContents": "Trong trang này",
+    "relatedPosts": "Bài viết liên quan",
+    "shareArticle": "Chia sẻ bài viết này",
+    "noPosts": "Chưa có bài viết nào trong danh mục này.",
+    "backToBlog": "Quay lại blog",
+    "notFound": "Không tìm thấy bài viết này.",
+    "shareOn": "Chia sẻ trên {network}",
+    "copyLink": "Sao chép liên kết"
+  },
+  "faq": {
+    "eyebrow": "Hỏi đáp",
+    "title": "Câu hỏi thường gặp",
+    "subtitle": "Mọi điều bạn cần biết về giá cả, quyền sở hữu, thanh toán và hỗ trợ.",
+    "searchPlaceholder": "Tìm câu hỏi…",
+    "searchLabel": "Tìm trong hỏi đáp",
+    "noResults": "Không có câu hỏi nào khớp với tìm kiếm của bạn.",
+    "stillQuestions": "Vẫn còn thắc mắc?",
+    "stillQuestionsText": "Hãy đặt buổi tư vấn miễn phí và chúng tôi sẽ giải đáp trực tiếp.",
+    "groups": {
+      "pricing": "Giá cả & hosting",
+      "ownership": "Mã nguồn & quyền sở hữu",
+      "payments": "Thanh toán",
+      "revisions": "Chỉnh sửa",
+      "support": "Hỗ trợ & bảo trì"
+    }
+  },
+  "domains": {
+    "eyebrow": "Tên miền & hosting",
+    "title": "Tên miền, hosting và website từ một đội ngũ",
+    "subtitle": "Vorakai, Lda. còn đăng ký tên miền và cung cấp dịch vụ web hosting. Sở hữu tên miền, lưu trữ website chúng tôi xây dựng cho bạn và thiết lập email chuyên nghiệp, tất cả tại một nơi.",
+    "searchCta": "Tìm tên miền",
+    "talkCta": "Hỏi đội ngũ của chúng tôi",
+    "storeNote": "Đơn hàng được hoàn tất trên cửa hàng chính thức của chúng tôi, domains.vorakai.com, nơi hiển thị giá và tình trạng tên miền hiện tại.",
+    "viewOnStore": "Xem trên cửa hàng",
+    "opensNewTab": "(mở trong tab mới)",
+    "alsoAvailable": "Cửa hàng còn có: Microsoft 365, bảo mật và sao lưu website, công cụ SEO và email marketing.",
+    "products": {
+      "registration": {
+        "name": "Đăng ký tên miền",
+        "text": "Tìm và đăng ký tên cho thương hiệu hoặc doanh nghiệp của bạn."
+      },
+      "transfer": {
+        "name": "Chuyển tên miền",
+        "text": "Chuyển tên miền bạn đang sở hữu về Vorakai và quản lý cùng các dịch vụ khác của bạn."
+      },
+      "hosting": {
+        "name": "Web hosting",
+        "text": "Hosting với bảng điều khiển cPanel cho website doanh nghiệp và email."
+      },
+      "wordpress": {
+        "name": "WordPress hosting",
+        "text": "Hosting được tối ưu cho WordPress, dành cho blog, website công ty và cửa hàng trực tuyến."
+      },
+      "email": {
+        "name": "Email chuyên nghiệp",
+        "text": "Địa chỉ email trên tên miền riêng của bạn, ví dụ you@yourcompany.com."
+      },
+      "ssl": {
+        "name": "Chứng chỉ SSL",
+        "text": "Hiển thị biểu tượng ổ khóa và bảo vệ dữ liệu khách truy cập bằng HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "Máy chủ ảo riêng cho các ứng dụng tùy chỉnh cần nhiều quyền kiểm soát và sức mạnh hơn."
+      },
+      "builder": {
+        "name": "Trình tạo website",
+        "text": "Tự xây dựng một website đơn giản với trình chỉnh sửa có hướng dẫn."
+      }
+    },
+    "whyTitle": "Vì sao nên chọn chúng tôi?",
+    "whyOne": {
+      "title": "Một đối tác duy nhất",
+      "text": "Website, tên miền, hosting và email của bạn đều do cùng một đội ngũ xử lý, nên không có việc nào bị bỏ sót giữa các nhà cung cấp."
+    },
+    "whyTwo": {
+      "title": "Thiết lập cùng website của bạn",
+      "text": "Đang xây dựng website với Vora Labs? Hãy nhờ chúng tôi trỏ tên miền, kết nối hosting và bật HTTPS."
+    },
+    "whyThree": {
+      "title": "Đội ngũ tại chỗ, ở Timor-Leste",
+      "text": "Vorakai, Lda. có trụ sở tại Dili, hỗ trợ theo đúng múi giờ của bạn."
+    },
+    "ctaTitle": "Cần tên miền cho website mới của bạn?",
+    "ctaText": "Hãy tìm tên miền ngay bây giờ, hoặc đặt buổi tư vấn miễn phí để chúng tôi giúp bạn chọn giải pháp phù hợp.",
+    "teaserTitle": "Cần tên miền hoặc hosting?",
+    "teaserText": "Vorakai, Lda. còn đăng ký tên miền và cung cấp hosting, email chuyên nghiệp và SSL. Hãy có nền tảng cho website của bạn từ cùng một đội ngũ.",
+    "teaserExplore": "Khám phá tên miền & hosting",
+    "menu": {
+      "domains": {
+        "title": "Tên miền",
+        "text": "Đăng ký hoặc chuyển tên miền của bạn."
+      },
+      "hosting": {
+        "title": "Web hosting",
+        "text": "Hosting và trình tạo website cho website và cửa hàng."
+      },
+      "email": {
+        "title": "Email & bảo mật",
+        "text": "Email chuyên nghiệp và chứng chỉ SSL."
+      },
+      "servers": {
+        "title": "Máy chủ",
+        "text": "VPS cho ứng dụng tùy chỉnh và nhiều quyền kiểm soát hơn."
+      }
+    }
+  },
+  "cta": {
+    "title": "Có ý tưởng? Hãy cùng biến nó thành hiện thực.",
+    "subtitle": "Đặt buổi tư vấn miễn phí hoặc báo giá dự án của bạn trong vài giây với công cụ ước tính chi phí.",
+    "primary": "Đặt lịch tư vấn",
+    "secondary": "Ước tính dự án của tôi"
+  },
+  "footer": {
+    "operator": "VoraLabs được vận hành bởi {company}",
+    "addressLabel": "Địa chỉ",
+    "company": "Công ty",
+    "services": "Dịch vụ",
+    "resources": "Tài nguyên",
+    "contact": "Liên hệ",
+    "rights": "© {year} Vora Labs. Bảo lưu mọi quyền.",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản dịch vụ",
+    "timezone": "Giờ làm việc: Thứ Hai–Thứ Sáu, 09:00–17:00 TLT (UTC+9)",
+    "currency": "Tất cả giá bằng USD",
+    "weAccept": "Chúng tôi chấp nhận"
+  },
+  "validation": {
+    "required": "Vui lòng điền trường này",
+    "email": "Nhập địa chỉ email hợp lệ",
+    "minLength": "Tối thiểu {min} ký tự",
+    "maxLength": "Tối đa {max} ký tự",
+    "phone": "Nhập số điện thoại hoặc WhatsApp hợp lệ",
+    "url": "Nhập URL hợp lệ, mỗi dòng một URL",
+    "budget": "Nhập ngân sách từ {min} đến {max} USD",
+    "date": "Chọn ngày hợp lệ",
+    "dateFuture": "Chọn ngày trong tương lai",
+    "fileType": "Chỉ chấp nhận tệp PDF, DOCX, PNG hoặc JPG",
+    "fileSize": "Dung lượng tệp tối đa {max} MB",
+    "slot": "Vui lòng chọn ngày và giờ"
+  },
+  "errors": {
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "notFoundTitle": "Không tìm thấy trang",
+    "notFoundText": "Trang bạn đang tìm không tồn tại hoặc đã được chuyển đi.",
+    "goHome": "Về trang chủ",
+    "tooManyRequests": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại."
+  }
+}

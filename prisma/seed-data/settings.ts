@@ -24,7 +24,7 @@ export const siteSettings = {
     { key: "clients", value: 120, suffix: "+", label: l("Happy clients", "Kliente kontente", "Clientes satisfeitos", "Klien puas", "满意客户", "만족한 고객") },
     { key: "projects", value: 250, suffix: "+", label: l("Projects completed", "Projetu remata", "Projetos concluídos", "Proyek selesai", "完成项目", "완료된 프로젝트") },
     { key: "uptime", value: 99.9, suffix: "%", label: l("Uptime", "Disponibilidade", "Disponibilidade", "Uptime", "正常运行时间", "가동률") },
-    { key: "languages", value: 6, suffix: "", label: l("Languages supported", "Lian ne'ebé apoia", "Idiomas suportados", "Bahasa didukung", "支持语言", "지원 언어") },
+    { key: "languages", value: 13, suffix: "", label: l("Languages supported", "Lian ne'ebé apoia", "Idiomas suportados", "Bahasa didukung", "支持语言", "지원 언어") },
   ],
   socialLinks: {},
 } as const;

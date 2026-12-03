@@ -49,7 +49,7 @@ Delapan demo bawaan adalah **situs tiruan responsif yang dirender server** dari 
 | Nexora Group — Corporate & Client Portal | `/demo/nexora-corporate-web-app` | `content` |
 | Lorosa'e Academy — Online School | `/demo/lorosae-academy-online-school` | `content` |
 
-Alamat produksi: `https://labs.vorakai.com/demo/<slug>`. Isi demo berbahasa Inggris (bingkai situs di sekitarnya dan viewer tersedia dalam 6 bahasa).
+Alamat produksi: `https://labs.vorakai.com/demo/<slug>`. Isi demo berbahasa Inggris (bingkai situs di sekitarnya dan viewer tersedia dalam 13 bahasa).
 
 ---
 
@@ -323,7 +323,7 @@ Lalu Demo URL = `/live/vektra`. Catatan: validasi Demo URL di CMS saat ini hanya
 |---|---|
 | `./deploy/smoke-test.sh [URL]` | Kesehatan DB, 6 halaman beranda, halaman utama, robots/sitemap/ikon, **untuk tiap proyek:** studi kasus, viewer, demo bawaan (200, `X-Frame-Options`, `noindex`, meta viewport), serta gerbang keamanan (admin/CSV/unggahan/lampiran harus ditolak tanpa login) |
 | `npm run test:unit` | 16 pemeriksaan logika: harga estimator, slot Dili, ICS, sniffing unggahan, validasi, **konfigurasi demo** |
-| `npm run i18n:check` | Konsistensi 6 bahasa |
+| `npm run i18n:check` | Konsistensi 13 bahasa |
 | `npx tsc --noEmit` | Tipe |
 
 Saran jadwal: jalankan `smoke-test.sh` **setiap selesai `update.sh`** dan lewat cron/pemantau (mis. tiap jam dengan notifikasi bila gagal).
@@ -346,7 +346,7 @@ Buka `https://labs.vorakai.com/en/portfolio/<slug>/preview`:
 | **Request Similar Build** | Formulir kuota terbuka dengan "Reference project: …" terisi; setelah dikirim, lead di CMS menampilkan proyek rujukan |
 | **Kembali ke studi kasus / ×** | Kembali ke halaman studi kasus |
 | Indikator memuat | "Loading demo…" hilang setelah demo tampil (jika tidak: lihat [bagian 7](#7-pemecahan-masalah)) |
-| Mode gelap & 6 bahasa | Bilah viewer ikut berubah; isi demo tetap (tema sendiri, bahasa Inggris) |
+| Mode gelap & 13 bahasa | Bilah viewer ikut berubah; isi demo tetap (tema sendiri, bahasa Inggris) |
 | Ponsel sungguhan | Buka viewer dan demo langsung dari HP lewat HTTPS publik |
 
 ### 6.3 Uji responsif langsung pada demo

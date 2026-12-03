@@ -27,7 +27,7 @@ export default async function SeoPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-14">
       <div>
-        <PageHeader title="SEO & analytics" description="Global metadata, tracking IDs, contact details and per-page overrides. Sitemap (/sitemap.xml) and robots.txt are generated automatically from published content in all six languages." />
+        <PageHeader title="SEO & analytics" description="Global metadata, tracking IDs, contact details and per-page overrides. Sitemap (/sitemap.xml) and robots.txt are generated automatically from published content in every supported language." />
 
         <AdminForm action={saveSiteSettings} submitLabel="Save site settings">
           <Section title="Global metadata" description="Used when a page has no override. Titles combine as the template, where %s is the page title.">

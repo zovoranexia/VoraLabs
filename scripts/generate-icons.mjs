@@ -83,7 +83,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width
 <text x="208" y="118" font-size="30" letter-spacing="8" fill="#FFFFFF">VORA</text><text x="208" y="158" font-size="30" letter-spacing="8" fill="${SKY}">LABS</text>
 <text x="80" y="340" font-size="78" font-weight="800" letter-spacing="-2" fill="#FFFFFF">Websites &amp; web apps</text>
 <text x="80" y="430" font-size="78" font-weight="800" letter-spacing="-2" fill="${SKY}">that scale.</text>
-<text x="80" y="520" font-size="28" font-weight="500" fill="#CBD5E1">Transparent USD pricing · Live demos · 6 languages</text></g></svg>`;
+<text x="80" y="520" font-size="28" font-weight="500" fill="#CBD5E1">Transparent USD pricing · Live demos · 13 languages</text></g></svg>`;
 out("public/brand/og-default.svg", og);
 out("public/brand/og-default.png", await sharp(Buffer.from(og), { density: 144 }).resize(1200, 630).png().toBuffer());
 console.log("✔ Brand assets generated.");

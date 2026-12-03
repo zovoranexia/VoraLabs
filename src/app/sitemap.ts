@@ -19,7 +19,7 @@ const STATIC_PAGES = [
 
 const url = (locale: string, path: string) => `${SITE_URL}/${locale}${path}`;
 
-/** One entry per page per language, each carrying hreflang alternates for all six languages (+ x-default). */
+/** One entry per page per language, each carrying hreflang alternates for every supported language (+ x-default). */
 function entriesFor(path: string, lastModified: Date, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]): MetadataRoute.Sitemap {
   const languages = { ...Object.fromEntries(LOCALES.map((l) => [LANGUAGES[l].htmlLang, url(l, path)])), "x-default": url("en", path) };
   return LOCALES.map((locale) => ({ url: url(locale, path), lastModified, changeFrequency, priority, alternates: { languages } }));

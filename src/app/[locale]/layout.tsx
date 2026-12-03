@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Sans_Khmer, Noto_Sans_Lao, Noto_Sans_Myanmar, Noto_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -13,6 +13,16 @@ import { localeAlternates } from "@/lib/page-seo";
 import { getSiteSettings, localizedOr } from "@/lib/settings";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-jakarta", display: "swap" });
+
+// Scripts Plus Jakarta Sans does not cover. `preload: false` keeps them off the critical path: the browser only
+// downloads a file when a page actually contains characters of that script (unicode-range).
+// (next/font needs literal options — no spreading shared objects.)
+const notoThai = Noto_Sans_Thai({ subsets: ["thai"], variable: "--font-noto-thai", display: "swap", preload: false });
+// Noto Sans Myanmar is not a variable font on Google Fonts, so the weights the site uses must be listed.
+const notoMyanmar = Noto_Sans_Myanmar({ subsets: ["myanmar"], weight: ["400", "600", "800"], variable: "--font-noto-myanmar", display: "swap", preload: false });
+const notoKhmer = Noto_Sans_Khmer({ subsets: ["khmer"], variable: "--font-noto-khmer", display: "swap", preload: false });
+const notoLao = Noto_Sans_Lao({ subsets: ["lao"], variable: "--font-noto-lao", display: "swap", preload: false });
+const fontVariables = [jakarta, notoThai, notoMyanmar, notoKhmer, notoLao].map((f) => f.variable).join(" ");
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -72,7 +82,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const ga4 = !gtm && settings.ga4MeasurementId && GA4_RE.test(settings.ga4MeasurementId) ? settings.ga4MeasurementId : null;
 
   return (
-    <html lang={lang.htmlLang} dir={lang.dir} className={jakarta.variable} suppressHydrationWarning>
+    <html lang={lang.htmlLang} dir={lang.dir} className={fontVariables} suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         {gtm && (
           <noscript>

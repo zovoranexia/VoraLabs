@@ -54,7 +54,15 @@ const source = flatten(load(DEFAULT_LOCALE));
 const sourceKeys = Object.keys(source);
 const errors: string[] = [];
 
-for (const locale of LOCALES) {
+// Optional: `tsx scripts/check-i18n.ts th km` checks only those locales (handy while translating one language).
+const only = process.argv.slice(2);
+const toCheck = only.length > 0 ? LOCALES.filter((l) => only.includes(l)) : LOCALES;
+if (only.length > 0 && toCheck.length !== only.length) {
+  console.error(`Unknown locale(s): ${only.filter((o) => !(LOCALES as readonly string[]).includes(o)).join(", ")}`);
+  process.exit(1);
+}
+
+for (const locale of toCheck) {
   const messages = flatten(load(locale));
   const keys = new Set(Object.keys(messages));
 
@@ -86,4 +94,4 @@ if (errors.length > 0) {
   console.error(`\n✖ i18n check failed with ${errors.length} problem(s).`);
   process.exit(1);
 }
-console.log(`✔ i18n OK — ${LOCALES.length} locales × ${sourceKeys.length} keys, ICU syntax and placeholders match.`);
+console.log(`✔ i18n OK — ${toCheck.length} locales × ${sourceKeys.length} keys, ICU syntax and placeholders match.`);

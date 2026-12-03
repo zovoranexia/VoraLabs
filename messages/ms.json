@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "siteTitle": "Vora Labs — Laman Web & Aplikasi Web yang Berskala",
+    "siteDescription": "Vora Labs mereka dan membina laman web yang pantas dan sedia SEO, kedai e-dagang serta aplikasi web tersuai. Harga USD yang telus, demo langsung dan pasukan di Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Ketahui lebih lanjut",
+    "readMore": "Baca lagi",
+    "viewAll": "Lihat semua",
+    "backToTop": "Kembali ke atas",
+    "loading": "Memuatkan…",
+    "submit": "Hantar",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "back": "Kembali",
+    "next": "Seterusnya",
+    "send": "Hantar",
+    "search": "Cari",
+    "from": "Dari",
+    "perProject": "setiap projek",
+    "days": "{count, plural, other {# hari}}",
+    "weeks": "{count, plural, other {# minggu}}",
+    "daysRange": "{min}–{max} hari",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "toggleTheme": "Tukar mod cerah / gelap",
+    "language": "Bahasa",
+    "skipToContent": "Langkau ke kandungan",
+    "required": "Wajib",
+    "optional": "Pilihan",
+    "yes": "Ya",
+    "no": "Tidak",
+    "share": "Kongsi",
+    "copied": "Pautan disalin"
+  },
+  "nav": {
+    "home": "Utama",
+    "services": "Perkhidmatan",
+    "portfolio": "Portfolio",
+    "process": "Proses",
+    "estimator": "Anggaran Kos",
+    "blog": "Blog",
+    "faq": "Soalan Lazim",
+    "hosting": "Pengehosan",
+    "domainsHosting": "Domain & Pengehosan",
+    "contact": "Hubungi",
+    "bookConsultation": "Tempah Konsultasi",
+    "getQuote": "Dapatkan Sebut Harga",
+    "primary": "Navigasi utama"
+  },
+  "hero": {
+    "eyebrow": "Agensi pembangunan web · Dili, Timor-Leste",
+    "title": "Kami membina <hl>produk digital</hl> yang berskala.",
+    "subtitle": "Laman web, kedai dalam talian dan aplikasi web tersuai yang pantas, selamat dan sedia SEO — direka, dibina dan disokong oleh satu pasukan berpengalaman, dengan harga USD yang telus sejak hari pertama.",
+    "ctaPrimary": "Tempah Konsultasi",
+    "ctaSecondary": "Terokai Demo Langsung",
+    "badges": {
+      "pricing": "Harga USD yang telus",
+      "speed": "Core Web Vitals 90+",
+      "source": "Anda memiliki kod sumber"
+    }
+  },
+  "metrics": {
+    "clients": "Pelanggan berpuas hati",
+    "projects": "Projek siap",
+    "uptime": "Masa operasi",
+    "languages": "Bahasa disokong"
+  },
+  "services": {
+    "eyebrow": "Pakej perkhidmatan",
+    "title": "Pilih pakej. Ketahui harganya.",
+    "subtitle": "Setiap pakej disertakan SSL, reka bentuk responsif, asas SEO dan sokongan selepas pelancaran. Perlukan sesuatu yang berbeza? Penganggar kami akan menghitung harganya dalam beberapa saat.",
+    "startingAt": "Bermula dari",
+    "delivery": "Penghantaran",
+    "mostPopular": "Paling popular",
+    "cta": "Dapatkan pakej ini",
+    "includes": "Apa yang disertakan",
+    "customNote": "Tidak pasti yang mana sesuai? Cuba penganggar kos atau tempah konsultasi percuma selama 45 minit."
+  },
+  "process": {
+    "eyebrow": "Cara kami bekerja",
+    "title": "Laluan yang jelas dari idea hingga pelancaran",
+    "subtitle": "Lima langkah yang boleh diramal, demo mingguan dan tiada kejutan pada skop atau bajet.",
+    "stepLabel": "Langkah {number}",
+    "steps": {
+      "discovery": {
+        "title": "Penerokaan & Konsultasi",
+        "description": "Kami memahami matlamat, khalayak dan kekangan anda, kemudian bersetuju tentang skop, garis masa dan sebut harga USD yang tetap."
+      },
+      "design": {
+        "title": "Reka Bentuk UI/UX & Prototaip",
+        "description": "Rangka wayar dan prototaip boleh klik yang dapat anda semak pada mana-mana peranti sebelum sebaris kod pengeluaran pun ditulis."
+      },
+      "development": {
+        "title": "Pembangunan Full-Stack",
+        "description": "Kod Next.js dan Node.js yang bertaip dan teruji dengan CMS yang anda kawal, dibina dalam lelaran pendek dengan demo mingguan."
+      },
+      "qa": {
+        "title": "Ujian QA & Semakan",
+        "description": "Ujian merentas pelayar dan peranti, audit prestasi dan kebolehcapaian, serta pusingan semakan yang termasuk dalam pakej anda."
+      },
+      "launch": {
+        "title": "Pelancaran & Sokongan Berterusan",
+        "description": "Penempatan yang selamat, analitik, latihan dan waranti penyelenggaraan supaya laman web anda kekal pantas dan dalam talian."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Teknologi & kualiti",
+    "title": "Teknologi moden. Piawaian yang boleh diukur.",
+    "subtitle": "Kami menggunakan teknologi terbuka yang terbukti supaya laman web anda cepat dimuatkan, mudah diselenggara dan tidak pernah terikat dengan kami.",
+    "guarantees": {
+      "ssl": {
+        "title": "Keselamatan SSL / HTTPS",
+        "description": "Disulitkan secara lalai dengan pengepala yang dikukuhkan dan pengesahan yang selamat."
+      },
+      "speed": {
+        "title": "Core Web Vitals 90+",
+        "description": "Imej yang dioptimumkan, caching di tepi dan JavaScript yang ringkas untuk skor Lighthouse yang cemerlang."
+      },
+      "seo": {
+        "title": "Seni bina sedia SEO",
+        "description": "Penanda semantik, peta laman, data berstruktur dan metadata setempat disertakan."
+      },
+      "responsive": {
+        "title": "Responsif mengutamakan mudah alih",
+        "description": "Direka untuk telefon terlebih dahulu, dimurnikan untuk tablet, komputer riba dan skrin besar."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Demo langsung yang boleh anda layari",
+    "subtitle": "Layari projek siap mengikut industri, pratonton pada desktop, tablet dan mudah alih, kemudian minta binaan yang serupa.",
+    "searchPlaceholder": "Cari projek, teknologi atau teg…",
+    "searchLabel": "Cari projek",
+    "filterLabel": "Tapis mengikut industri",
+    "sortLabel": "Isih mengikut",
+    "sort": {
+      "newest": "Terbaharu",
+      "featured": "Pilihan",
+      "priceAsc": "Harga: rendah ke tinggi"
+    },
+    "results": "{count, plural, =0 {Tiada projek ditemui} other {# projek}}",
+    "demo": "DEMO",
+    "caseStudy": "Kajian kes",
+    "referencePrice": "Harga rujukan",
+    "bookmark": "Simpan projek",
+    "bookmarked": "Disimpan",
+    "inquire": "Tanya tentang projek ini",
+    "empty": "Tiada projek sepadan dengan carian anda. Cuba kata kunci atau kategori lain.",
+    "clearFilters": "Kosongkan tapisan",
+    "viewAllProjects": "Lihat semua projek",
+    "categories": {
+      "all": "Semua",
+      "property": "Hartanah",
+      "fnb": "F&B",
+      "education": "Pendidikan",
+      "corporate": "Korporat",
+      "ecommerce": "E-Dagang",
+      "logistics-saas": "Logistik / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Pratonton langsung",
+    "viewports": "Saiz pratonton",
+    "desktop": "Desktop",
+    "tablet": "Tablet",
+    "mobile": "Mudah alih",
+    "requestSimilar": "Minta Binaan Serupa",
+    "openNewTab": "Buka dalam tab baharu",
+    "close": "Tutup pratonton",
+    "backToProject": "Kembali ke kajian kes",
+    "loadingDemo": "Memuatkan demo…",
+    "frameTitle": "Demo langsung {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Portfolio",
+    "demo": "DEMO",
+    "screenshots": "Tangkapan skrin",
+    "overview": "Gambaran keseluruhan",
+    "clientChallenge": "Cabaran pelanggan",
+    "technicalSolution": "Penyelesaian teknikal",
+    "keyFeatures": "Ciri utama",
+    "results": "Hasil dicapai",
+    "performance": "Prestasi",
+    "performanceNote": "Gambaran Lighthouse dan Core Web Vitals yang diukur pada peranti mudah alih semasa pelancaran.",
+    "scores": {
+      "performance": "Prestasi",
+      "accessibility": "Kebolehcapaian",
+      "bestPractices": "Amalan terbaik",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Desktop",
+    "mobileView": "Mudah alih",
+    "startingPrice": "Harga pakej permulaan",
+    "priceNote": "Harga rujukan dalam USD. Sebut harga akhir bergantung pada skop.",
+    "requestSimilar": "Minta Projek Serupa",
+    "bookConsultation": "Tempah konsultasi",
+    "deliverables": "Hasil kerja disertakan",
+    "deliverable": {
+      "ssl": "Sijil SSL & HTTPS",
+      "responsive": "Reka bentuk responsif",
+      "sourceCode": "Kod sumber penuh",
+      "support": "Sokongan percuma 30 hari"
+    },
+    "trust": {
+      "ownership": "100% pemilikan kod",
+      "payments": "Bayaran USD berasaskan pencapaian",
+      "warranty": "Waranti selepas pelancaran"
+    },
+    "specs": {
+      "title": "Butiran projek",
+      "lastUpdate": "Kemas kini terakhir",
+      "techStack": "Tindanan teknologi",
+      "highResolution": "Resolusi tinggi",
+      "browsers": "Pelayar serasi",
+      "responsive": "Susun atur responsif",
+      "delivery": "Anggaran penghantaran",
+      "category": "Kategori",
+      "client": "Pelanggan",
+      "tags": "Teg"
+    },
+    "relatedProjects": "Lebih banyak projek seperti ini",
+    "notFound": "Projek ini tidak ditemui."
+  },
+  "estimator": {
+    "eyebrow": "Anggaran kos",
+    "title": "Anggar projek anda dalam beberapa saat",
+    "subtitle": "Pilih apa yang anda perlukan dan lihat julat harga USD serta garis masa serta-merta. Tidak perlu mendaftar.",
+    "step": {
+      "type": "Jenis laman web",
+      "pages": "Bilangan halaman",
+      "addons": "Ciri tambahan",
+      "priority": "Keutamaan penghantaran"
+    },
+    "types": {
+      "LANDING_PAGE": "Halaman Pendaratan",
+      "COMPANY_PROFILE": "Profil Syarikat",
+      "ECOMMERCE": "E-Dagang",
+      "CUSTOM_WEB_APP": "Aplikasi Web Tersuai"
+    },
+    "pagesValue": "{count, plural, other {# halaman}}",
+    "pagesMax": "{count}+ halaman",
+    "pagesHint": "Seret untuk menetapkan anggaran bilangan halaman atau skrin yang unik.",
+    "addons": {
+      "i18n": "Berbilang bahasa (i18n)",
+      "payment": "Get laluan pembayaran",
+      "booking": "Sistem tempahan",
+      "cms": "CMS pentadbir tersuai",
+      "seo": "SEO lanjutan",
+      "api": "Integrasi API",
+      "chat": "Sembang langsung"
+    },
+    "priority": {
+      "standard": "Standard",
+      "standardNote": "Penjadualan biasa, nilai terbaik.",
+      "express": "Ekspres",
+      "expressNote": "Pasukan keutamaan dan penghantaran lebih pantas (+30% kos, kira-kira 40% lebih pantas)."
+    },
+    "summary": "Anggaran anda",
+    "priceRange": "Harga dianggarkan",
+    "timeline": "Garis masa dianggarkan",
+    "timelineValue": "{min}–{max} hari",
+    "breakdown": "Pecahan",
+    "basePackage": "Pakej asas",
+    "extraPages": "Halaman tambahan",
+    "addonsTotal": "Tambahan",
+    "expressSurcharge": "Surcaj ekspres",
+    "lock": "Kunci Anggaran & Minta Sebut Harga",
+    "disclaimer": "Ini ialah anggaran dalam USD yang tidak mengikat. Kami akan mengesahkan sebut harga tetap selepas panggilan penerokaan ringkas.",
+    "pagesIncluded": "{count, plural, other {# halaman}} disertakan dalam pakej asas.",
+    "included": "Disertakan"
+  },
+  "quote": {
+    "eyebrow": "Minta sebut harga",
+    "title": "Ceritakan tentang projek anda",
+    "subtitle": "Kongsikan beberapa butiran dan kami akan membalas dalam satu hari bekerja (waktu Dili) dengan langkah seterusnya dan sebut harga tetap.",
+    "fields": {
+      "fullName": "Nama penuh",
+      "email": "E-mel",
+      "phone": "Telefon / WhatsApp",
+      "company": "Nama syarikat",
+      "serviceType": "Jenis perkhidmatan",
+      "budget": "Sasaran bajet (USD)",
+      "launchDate": "Sasaran tarikh pelancaran",
+      "references": "URL rujukan reka bentuk",
+      "brief": "Ringkasan projek",
+      "attachment": "Dokumen sokongan"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "anda@syarikat.com",
+      "phone": "+670 7700 0000",
+      "company": "Syarikat anda",
+      "budget": "cth. 2500",
+      "references": "Satu URL setiap baris — laman web yang anda suka",
+      "brief": "Apa yang anda bina, untuk siapa, dan bagaimana rupa kejayaan bagi anda?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG atau JPG — sehingga 10 MB.",
+    "attachmentChoose": "Pilih fail",
+    "attachmentRemove": "Buang fail",
+    "estimateAttached": "Anggaran anda dilampirkan: {range}, kira-kira {days} hari.",
+    "submit": "Hantar permintaan",
+    "submitting": "Menghantar…",
+    "successTitle": "Permintaan diterima — terima kasih!",
+    "successMessage": "Kami telah menyimpan ringkasan anda dan akan membalas dalam satu hari bekerja (waktu Dili). Rujukan: {reference}.",
+    "newRequest": "Hantar permintaan lain",
+    "error": "Terdapat masalah semasa menghantar permintaan anda. Sila cuba lagi atau hubungi kami melalui WhatsApp.",
+    "projectRef": "Projek rujukan: {name}",
+    "selectPlaceholder": "Pilih perkhidmatan"
+  },
+  "booking": {
+    "eyebrow": "Konsultasi percuma",
+    "title": "Tempah konsultasi 45 minit",
+    "subtitle": "Pilih masa yang sesuai untuk anda. Semua slot mengikut waktu Dili (TLT, UTC+9), Isnin hingga Jumaat, 09:00–17:00.",
+    "selectDate": "1. Pilih tarikh",
+    "selectTime": "2. Pilih masa",
+    "yourDetails": "3. Butiran anda",
+    "timezoneNote": "Masa dipaparkan mengikut waktu Dili (TLT, UTC+9).",
+    "yourLocalTime": "Waktu tempatan anda: {time}",
+    "platform": "Platform mesyuarat",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "Panggilan WhatsApp"
+    },
+    "topic": "Apa yang ingin anda bincangkan?",
+    "topicPlaceholder": "Penerangan ringkas tentang projek atau soalan anda",
+    "noSlots": "Tiada slot kosong pada hari ini. Sila pilih tarikh lain.",
+    "slotTaken": "Slot itu baru sahaja ditempah oleh orang lain. Sila pilih masa lain.",
+    "weekendClosed": "Tutup (hujung minggu)",
+    "confirm": "Sahkan tempahan",
+    "confirming": "Menempah…",
+    "confirmedTitle": "Tempahan anda berjaya!",
+    "confirmedMessage": "Konsultasi anda disahkan pada {when}. Jemputan kalendar sedia untuk dimuat turun.",
+    "downloadIcs": "Tambah ke kalendar (.ics)",
+    "bookAnother": "Tempah masa lain",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan seterusnya",
+    "error": "Kami tidak dapat melengkapkan tempahan anda. Sila cuba lagi.",
+    "selectDatePrompt": "Pilih tarikh untuk melihat masa yang tersedia.",
+    "meetingNote": "Pasukan kami akan menghubungi anda dengan butiran mesyuarat sebelum panggilan."
+  },
+  "chat": {
+    "title": "Sembang dengan Vora Labs",
+    "subtitle": "Kami biasanya membalas dalam masa beberapa jam (waktu Dili).",
+    "greeting": "Hai! 👋 Bagaimana kami boleh membantu anda hari ini?",
+    "quickQuestions": "Soalan pantas",
+    "faq": {
+      "pricing": "Berapakah kos sebuah laman web?",
+      "timeline": "Berapa lama sesebuah projek mengambil masa?",
+      "source": "Adakah saya memiliki kod sumber?",
+      "support": "Adakah sokongan disertakan selepas pelancaran?"
+    },
+    "faqAnswers": {
+      "pricing": "Halaman pendaratan bermula dari $499, laman web syarikat $1,250, e-dagang $3,200 dan aplikasi web tersuai $6,500. Gunakan penganggar kos untuk mendapatkan julat harga serta-merta.",
+      "timeline": "Halaman pendaratan mengambil masa kira-kira 1 minggu, laman web syarikat 2–4 minggu, kedai dalam talian 4–6 minggu dan aplikasi tersuai 6–12 minggu, bergantung pada skop.",
+      "source": "Ya. Anda menerima kod sumber penuh dan memilikinya sepenuhnya sebaik sahaja pembayaran pencapaian terakhir dijelaskan.",
+      "support": "Setiap pakej termasuk sokongan selepas pelancaran, dan kami menawarkan pelan penyelenggaraan untuk kemas kini berterusan."
+    },
+    "placeholder": "Taip mesej anda…",
+    "namePlaceholder": "Nama anda",
+    "emailPlaceholder": "E-mel (supaya kami boleh membalas)",
+    "send": "Hantar mesej",
+    "sent": "Mesej dihantar. Kami akan membalas melalui e-mel secepat mungkin.",
+    "error": "Mesej tidak dapat dihantar. Sila cuba lagi.",
+    "open": "Buka sembang langsung",
+    "close": "Tutup sembang",
+    "whatsappButton": "Sembang di WhatsApp",
+    "whatsappGreeting": "Helo Vora Labs! Saya sedang melawati {page} dan ingin mengetahui lebih lanjut tentang perkhidmatan pembangunan web anda.",
+    "floatingLabel": "Pilihan perhubungan",
+    "team": "Pasukan Vora Labs",
+    "you": "Anda"
+  },
+  "testimonials": {
+    "eyebrow": "Testimoni",
+    "title": "Dipercayai pasukan yang menghantar hasil",
+    "subtitle": "Ulasan yang disahkan daripada pelanggan yang pernah kami bina untuk.",
+    "verified": "Pelanggan disahkan",
+    "project": "Projek: {name}",
+    "rating": "{rating} daripada 5 bintang",
+    "previous": "Ulasan sebelumnya",
+    "next": "Ulasan seterusnya"
+  },
+  "clients": {
+    "title": "Dipercayai perniagaan yang sedang berkembang dan dibina dengan teknologi yang anda kenali",
+    "clientsLabel": "Pelanggan",
+    "techLabel": "Teknologi"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Wawasan untuk membina laman web yang lebih baik",
+    "subtitle": "Panduan praktikal tentang reka bentuk web, SEO dan transformasi digital.",
+    "all": "Semua artikel",
+    "categories": {
+      "web-design": "Reka Bentuk Web",
+      "seo": "SEO",
+      "tech-insights": "Wawasan Teknologi",
+      "digital-transformation": "Transformasi Digital"
+    },
+    "readingTime": "{minutes, plural, other {# min bacaan}}",
+    "publishedOn": "Diterbitkan pada {date}",
+    "by": "Oleh {author}",
+    "tableOfContents": "Dalam halaman ini",
+    "relatedPosts": "Artikel berkaitan",
+    "shareArticle": "Kongsi artikel ini",
+    "noPosts": "Belum ada artikel dalam kategori ini.",
+    "backToBlog": "Kembali ke blog",
+    "notFound": "Artikel ini tidak ditemui.",
+    "shareOn": "Kongsi di {network}",
+    "copyLink": "Salin pautan"
+  },
+  "faq": {
+    "eyebrow": "Soalan Lazim",
+    "title": "Soalan yang kerap ditanya",
+    "subtitle": "Semua yang perlu anda ketahui tentang harga, pemilikan, pembayaran dan sokongan.",
+    "searchPlaceholder": "Cari soalan…",
+    "searchLabel": "Cari Soalan Lazim",
+    "noResults": "Tiada soalan sepadan dengan carian anda.",
+    "stillQuestions": "Masih ada soalan?",
+    "stillQuestionsText": "Tempah konsultasi percuma dan kami akan menjawabnya secara langsung.",
+    "groups": {
+      "pricing": "Harga & pengehosan",
+      "ownership": "Kod sumber & pemilikan",
+      "payments": "Pembayaran",
+      "revisions": "Semakan",
+      "support": "Sokongan & penyelenggaraan"
+    }
+  },
+  "domains": {
+    "eyebrow": "Domain & pengehosan",
+    "title": "Domain, pengehosan dan laman web daripada satu pasukan",
+    "subtitle": "Vorakai, Lda. turut mendaftarkan nama domain dan menyediakan pengehosan web. Dapatkan domain anda, hos laman web yang kami bina untuk anda dan sediakan e-mel profesional, semuanya di satu tempat.",
+    "searchCta": "Cari domain",
+    "talkCta": "Tanya pasukan kami",
+    "storeNote": "Pesanan diselesaikan di kedai rasmi kami, domains.vorakai.com, yang memaparkan harga dan ketersediaan semasa.",
+    "viewOnStore": "Lihat di kedai",
+    "opensNewTab": "(dibuka dalam tab baharu)",
+    "alsoAvailable": "Turut ada di kedai: Microsoft 365, keselamatan dan sandaran laman web, alat SEO serta pemasaran e-mel.",
+    "products": {
+      "registration": {
+        "name": "Pendaftaran domain",
+        "text": "Cari dan daftarkan nama untuk jenama atau perniagaan anda."
+      },
+      "transfer": {
+        "name": "Pemindahan domain",
+        "text": "Pindahkan domain yang sudah anda miliki ke Vorakai dan uruskannya bersama perkhidmatan anda yang lain."
+      },
+      "hosting": {
+        "name": "Pengehosan web",
+        "text": "Pengehosan dengan panel kawalan cPanel untuk laman web perniagaan dan e-mel."
+      },
+      "wordpress": {
+        "name": "Pengehosan WordPress",
+        "text": "Pengehosan yang disediakan untuk WordPress, bagi blog, laman web syarikat dan kedai dalam talian."
+      },
+      "email": {
+        "name": "E-mel profesional",
+        "text": "Alamat e-mel pada domain anda sendiri, seperti anda@syarikatanda.com."
+      },
+      "ssl": {
+        "name": "Sijil SSL",
+        "text": "Paparkan ikon mangga dan lindungi data pelawat dengan HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "Pelayan peribadi maya untuk aplikasi tersuai yang memerlukan lebih kawalan dan kuasa."
+      },
+      "builder": {
+        "name": "Pembina laman web",
+        "text": "Bina laman web ringkas sendiri dengan editor berpandu."
+      }
+    },
+    "whyTitle": "Mengapa dapatkan daripada kami?",
+    "whyOne": {
+      "title": "Satu rakan kongsi",
+      "text": "Laman web, domain, pengehosan dan e-mel anda diuruskan oleh pasukan yang sama, jadi tiada yang terlepas antara pembekal."
+    },
+    "whyTwo": {
+      "title": "Disediakan bersama laman web anda",
+      "text": "Membina laman web bersama Vora Labs? Minta kami menghalakan domain anda, menyambungkan pengehosan dan mengaktifkan HTTPS."
+    },
+    "whyThree": {
+      "title": "Setempat, di Timor-Leste",
+      "text": "Vorakai, Lda. berpangkalan di Dili, dengan sokongan dalam zon waktu anda."
+    },
+    "ctaTitle": "Perlukan domain untuk laman web baharu anda?",
+    "ctaText": "Cari nama itu sekarang, atau tempah konsultasi percuma dan kami akan membantu anda memilih persediaan yang sesuai.",
+    "teaserTitle": "Perlukan nama domain atau pengehosan?",
+    "teaserText": "Vorakai, Lda. turut mendaftarkan domain dan menyediakan pengehosan, e-mel profesional dan SSL. Dapatkan asas laman web anda daripada pasukan yang sama.",
+    "teaserExplore": "Terokai domain & pengehosan",
+    "menu": {
+      "domains": {
+        "title": "Domain",
+        "text": "Daftar atau pindahkan nama domain anda."
+      },
+      "hosting": {
+        "title": "Pengehosan web",
+        "text": "Pengehosan dan pembina untuk laman web dan kedai."
+      },
+      "email": {
+        "title": "E-mel & keselamatan",
+        "text": "E-mel profesional dan sijil SSL."
+      },
+      "servers": {
+        "title": "Pelayan",
+        "text": "VPS untuk aplikasi tersuai dan lebih kawalan."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ada idea? Mari kita bina.",
+    "subtitle": "Tempah konsultasi percuma atau kira harga projek anda dalam beberapa saat dengan penganggar kos.",
+    "primary": "Tempah Konsultasi",
+    "secondary": "Anggar Projek Saya"
+  },
+  "footer": {
+    "operator": "VoraLabs dikendalikan oleh {company}",
+    "addressLabel": "Alamat",
+    "company": "Syarikat",
+    "services": "Perkhidmatan",
+    "resources": "Sumber",
+    "contact": "Hubungi",
+    "rights": "© {year} Vora Labs. Hak cipta terpelihara.",
+    "privacy": "Dasar privasi",
+    "terms": "Terma perkhidmatan",
+    "timezone": "Waktu pejabat: Isn–Jum, 09:00–17:00 TLT (UTC+9)",
+    "currency": "Semua harga dalam USD",
+    "weAccept": "Kami terima"
+  },
+  "validation": {
+    "required": "Medan ini wajib diisi",
+    "email": "Masukkan alamat e-mel yang sah",
+    "minLength": "Mestilah sekurang-kurangnya {min} aksara",
+    "maxLength": "Mestilah tidak melebihi {max} aksara",
+    "phone": "Masukkan nombor telefon atau WhatsApp yang sah",
+    "url": "Masukkan URL yang sah, satu setiap baris",
+    "budget": "Masukkan bajet antara {min} dan {max} USD",
+    "date": "Pilih tarikh yang sah",
+    "dateFuture": "Pilih tarikh pada masa hadapan",
+    "fileType": "Hanya fail PDF, DOCX, PNG atau JPG dibenarkan",
+    "fileSize": "Fail mestilah {max} MB atau lebih kecil",
+    "slot": "Sila pilih tarikh dan masa"
+  },
+  "errors": {
+    "generic": "Sesuatu telah berlaku. Sila cuba lagi.",
+    "notFoundTitle": "Halaman tidak ditemui",
+    "notFoundText": "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
+    "goHome": "Ke halaman utama",
+    "tooManyRequests": "Terlalu banyak permintaan. Sila tunggu sebentar dan cuba lagi."
+  }
+}

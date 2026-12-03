@@ -10,7 +10,7 @@ set -u
 
 BASE="${1:-http://127.0.0.1:3000}"
 BASE="${BASE%/}"
-LOCALES=(en tet pt id zh ko)
+LOCALES=(en tet pt id ms fil vi th my km lo zh ko)
 pass=0; fail=0; warn=0
 
 ok()   { printf '  \033[32m✔\033[0m %s\n' "$1"; pass=$((pass + 1)); }

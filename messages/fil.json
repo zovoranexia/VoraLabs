@@ -1,0 +1,558 @@
+{
+  "meta": {
+    "siteTitle": "Vora Labs — Mga Website at Web App na Lumalago Kasabay ng Negosyo Mo",
+    "siteDescription": "Dinidisenyo at binubuo ng Vora Labs ang mabibilis at SEO-ready na website, e-commerce store at custom na web application. Transparent na presyo sa USD, mga live demo at isang team sa Timor-Leste."
+  },
+  "common": {
+    "learnMore": "Alamin pa",
+    "readMore": "Basahin pa",
+    "viewAll": "Tingnan lahat",
+    "backToTop": "Bumalik sa itaas",
+    "loading": "Naglo-load…",
+    "submit": "Isumite",
+    "cancel": "Kanselahin",
+    "close": "Isara",
+    "back": "Bumalik",
+    "next": "Susunod",
+    "send": "Ipadala",
+    "search": "Maghanap",
+    "from": "Mula",
+    "perProject": "kada proyekto",
+    "days": "{count, plural, one {# araw} other {# araw}}",
+    "weeks": "{count, plural, one {# linggo} other {# linggo}}",
+    "daysRange": "{min}–{max} araw",
+    "openMenu": "Buksan ang menu",
+    "closeMenu": "Isara ang menu",
+    "toggleTheme": "Palitan ang light / dark mode",
+    "language": "Wika",
+    "skipToContent": "Dumiretso sa nilalaman",
+    "required": "Kinakailangan",
+    "optional": "Opsyonal",
+    "yes": "Oo",
+    "no": "Hindi",
+    "share": "I-share",
+    "copied": "Nakopya ang link"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Mga Serbisyo",
+    "portfolio": "Portfolio",
+    "process": "Proseso",
+    "estimator": "Cost Estimator",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "hosting": "Hosting",
+    "domainsHosting": "Domain at Hosting",
+    "contact": "Makipag-ugnayan",
+    "bookConsultation": "Mag-book ng Konsultasyon",
+    "getQuote": "Humingi ng Quote",
+    "primary": "Pangunahing nabigasyon"
+  },
+  "hero": {
+    "eyebrow": "Ahensya sa web development · Dili, Timor-Leste",
+    "title": "Bumubuo kami ng <hl>mga digital na produkto</hl> na lumalago.",
+    "subtitle": "Mabilis, ligtas at SEO-ready na mga website, online store at custom na web app — dinisenyo, binuo at sinusuportahan ng iisang senior team, na may transparent na presyo sa USD mula pa sa unang araw.",
+    "ctaPrimary": "Mag-book ng Konsultasyon",
+    "ctaSecondary": "Subukan ang mga Live Demo",
+    "badges": {
+      "pricing": "Transparent na presyo sa USD",
+      "speed": "90+ Core Web Vitals",
+      "source": "Ikaw ang may-ari ng source code"
+    }
+  },
+  "metrics": {
+    "clients": "Masasayang kliyente",
+    "projects": "Natapos na proyekto",
+    "uptime": "Uptime",
+    "languages": "Mga wikang sinusuportahan"
+  },
+  "services": {
+    "eyebrow": "Mga package ng serbisyo",
+    "title": "Pumili ng package. Alamin ang presyo.",
+    "subtitle": "Kasama sa bawat package ang SSL, responsive na disenyo, mga pundasyon ng SEO at suporta pagkatapos ng launch. May ibang kailangan? Mapepresyuhan ito ng estimator sa loob ng ilang segundo.",
+    "startingAt": "Nagsisimula sa",
+    "delivery": "Delivery",
+    "mostPopular": "Pinakapopular",
+    "cta": "Kunin ang package na ito",
+    "includes": "Kasama sa package",
+    "customNote": "Hindi sigurado kung alin ang bagay sa iyo? Subukan ang cost estimator o mag-book ng libreng 45-minutong konsultasyon."
+  },
+  "process": {
+    "eyebrow": "Paano kami magtrabaho",
+    "title": "Malinaw na daan mula ideya hanggang launch",
+    "subtitle": "Limang malinaw na hakbang, lingguhang demo at walang sorpresa sa saklaw o badyet.",
+    "stepLabel": "Hakbang {number}",
+    "steps": {
+      "discovery": {
+        "title": "Discovery at Konsultasyon",
+        "description": "Alamin namin ang iyong mga layunin, audience at limitasyon, saka kami magkakasundo sa saklaw, timeline at nakapirming quote sa USD."
+      },
+      "design": {
+        "title": "UI/UX Design at Prototyping",
+        "description": "Mga wireframe at clickable na prototype na maaari mong suriin sa anumang device bago pa isulat ang unang linya ng production code."
+      },
+      "development": {
+        "title": "Full-Stack Development",
+        "description": "Typed at nasubukang Next.js at Node.js code na may CMS na ikaw ang may kontrol, binuo sa maiikling iteration na may lingguhang demo."
+      },
+      "qa": {
+        "title": "QA Testing at mga Rebisyon",
+        "description": "Cross-browser at device testing, mga audit sa performance at accessibility, pati ang mga round ng rebisyon na kasama sa iyong package."
+      },
+      "launch": {
+        "title": "Launch at Tuloy-tuloy na Suporta",
+        "description": "Ligtas na deployment, analytics, training at warranty sa maintenance para manatiling mabilis at online ang iyong site."
+      }
+    }
+  },
+  "techStack": {
+    "eyebrow": "Teknolohiya at kalidad",
+    "title": "Makabagong stack. Masusukat na pamantayan.",
+    "subtitle": "Gumagamit kami ng subok at open na teknolohiya para mabilis mag-load ang site mo, madaling i-maintain at hindi nakatali sa amin.",
+    "guarantees": {
+      "ssl": {
+        "title": "Seguridad ng SSL / HTTPS",
+        "description": "Naka-encrypt bilang default, may pinatibay na headers at ligtas na authentication."
+      },
+      "speed": {
+        "title": "90+ Core Web Vitals",
+        "description": "Optimized na mga larawan, edge caching at magaang JavaScript para sa matataas na Lighthouse score."
+      },
+      "seo": {
+        "title": "SEO-ready na arkitektura",
+        "description": "Semantic markup, mga sitemap, structured data at localized na metadata, kasama na mula umpisa."
+      },
+      "responsive": {
+        "title": "Mobile-first at responsive",
+        "description": "Idinisenyo muna para sa mga telepono, pinakinis para sa tablet, laptop at malalaking screen."
+      }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio",
+    "title": "Mga live demo na maaari mong i-click",
+    "subtitle": "Mag-browse ng mga natapos na proyekto ayon sa industriya, i-preview sa desktop, tablet at mobile, saka humiling ng katulad na proyekto.",
+    "searchPlaceholder": "Maghanap ng proyekto, teknolohiya o tag…",
+    "searchLabel": "Maghanap ng mga proyekto",
+    "filterLabel": "I-filter ayon sa industriya",
+    "sortLabel": "Ayusin ayon sa",
+    "sort": {
+      "newest": "Pinakabago",
+      "featured": "Itinatampok",
+      "priceAsc": "Presyo: mababa hanggang mataas"
+    },
+    "results": "{count, plural, =0 {Walang nahanap na proyekto} one {# proyekto} other {# proyekto}}",
+    "demo": "DEMO",
+    "caseStudy": "Case study",
+    "referencePrice": "Presyong sanggunian",
+    "bookmark": "I-save ang proyekto",
+    "bookmarked": "Nai-save",
+    "inquire": "Magtanong tungkol sa proyektong ito",
+    "empty": "Walang proyektong tumutugma sa iyong paghahanap. Subukan ang ibang keyword o kategorya.",
+    "clearFilters": "I-clear ang mga filter",
+    "viewAllProjects": "Tingnan ang lahat ng proyekto",
+    "categories": {
+      "all": "Lahat",
+      "property": "Real Estate",
+      "fnb": "F&B",
+      "education": "Edukasyon",
+      "corporate": "Korporasyon",
+      "ecommerce": "E-Commerce",
+      "logistics-saas": "Logistics / SaaS"
+    }
+  },
+  "preview": {
+    "title": "Live preview",
+    "viewports": "Laki ng preview",
+    "desktop": "Desktop",
+    "tablet": "Tablet",
+    "mobile": "Mobile",
+    "requestSimilar": "Humiling ng Katulad na Proyekto",
+    "openNewTab": "Buksan sa bagong tab",
+    "close": "Isara ang preview",
+    "backToProject": "Bumalik sa case study",
+    "loadingDemo": "Nilo-load ang demo…",
+    "frameTitle": "Live demo ng {project}"
+  },
+  "caseStudy": {
+    "breadcrumbPortfolio": "Portfolio",
+    "demo": "DEMO",
+    "screenshots": "Mga screenshot",
+    "overview": "Pangkalahatang-ideya",
+    "clientChallenge": "Hamon ng kliyente",
+    "technicalSolution": "Teknikal na solusyon",
+    "keyFeatures": "Mahahalagang feature",
+    "results": "Mga nakamit na resulta",
+    "performance": "Performance",
+    "performanceNote": "Snapshot ng Lighthouse at Core Web Vitals na sinukat sa mobile noong launch.",
+    "scores": {
+      "performance": "Performance",
+      "accessibility": "Accessibility",
+      "bestPractices": "Best practices",
+      "seo": "SEO"
+    },
+    "vitals": {
+      "lcp": "Largest Contentful Paint",
+      "cls": "Cumulative Layout Shift",
+      "inp": "Interaction to Next Paint"
+    },
+    "desktopView": "Desktop",
+    "mobileView": "Mobile",
+    "startingPrice": "Panimulang presyo ng package",
+    "priceNote": "Presyong sanggunian sa USD. Nakabatay sa saklaw ang pinal na quote.",
+    "requestSimilar": "Humiling ng Katulad na Proyekto",
+    "bookConsultation": "Mag-book ng konsultasyon",
+    "deliverables": "Mga kasamang deliverable",
+    "deliverable": {
+      "ssl": "SSL certificate at HTTPS",
+      "responsive": "Responsive na disenyo",
+      "sourceCode": "Buong source code",
+      "support": "30 araw na libreng suporta"
+    },
+    "trust": {
+      "ownership": "100% pagmamay-ari ng code",
+      "payments": "Bayad sa USD kada milestone",
+      "warranty": "Warranty pagkatapos ng launch"
+    },
+    "specs": {
+      "title": "Detalye ng proyekto",
+      "lastUpdate": "Huling update",
+      "techStack": "Tech stack",
+      "highResolution": "Mataas na resolusyon",
+      "browsers": "Mga compatible na browser",
+      "responsive": "Responsive na layout",
+      "delivery": "Tinatayang delivery",
+      "category": "Kategorya",
+      "client": "Kliyente",
+      "tags": "Mga tag"
+    },
+    "relatedProjects": "Iba pang katulad na proyekto",
+    "notFound": "Hindi mahanap ang proyektong ito."
+  },
+  "estimator": {
+    "eyebrow": "Cost estimator",
+    "title": "Tantyahin ang proyekto mo sa loob ng ilang segundo",
+    "subtitle": "Piliin ang kailangan mo at agad na makita ang saklaw ng presyo sa USD at timeline. Hindi kailangang mag-sign up.",
+    "step": {
+      "type": "Uri ng website",
+      "pages": "Bilang ng pahina",
+      "addons": "Mga karagdagang feature",
+      "priority": "Prayoridad ng delivery"
+    },
+    "types": {
+      "LANDING_PAGE": "Landing Page",
+      "COMPANY_PROFILE": "Company Profile",
+      "ECOMMERCE": "E-Commerce",
+      "CUSTOM_WEB_APP": "Custom Web App"
+    },
+    "pagesValue": "{count, plural, one {# pahina} other {# pahina}}",
+    "pagesMax": "{count}+ pahina",
+    "pagesHint": "I-drag para itakda ang tinatayang bilang ng mga natatanging pahina o screen.",
+    "addons": {
+      "i18n": "Maraming wika (i18n)",
+      "payment": "Payment gateway",
+      "booking": "Sistema ng booking",
+      "cms": "Custom admin CMS",
+      "seo": "Advanced SEO",
+      "api": "API integration",
+      "chat": "Live chat"
+    },
+    "priority": {
+      "standard": "Standard",
+      "standardNote": "Karaniwang iskedyul, pinakamura.",
+      "express": "Express",
+      "expressNote": "Priority na team at mas mabilis na delivery (+30% gastos, mga 40% na mas mabilis)."
+    },
+    "summary": "Ang iyong estimate",
+    "priceRange": "Tinatayang presyo",
+    "timeline": "Tinatayang timeline",
+    "timelineValue": "{min}–{max} araw",
+    "breakdown": "Hati-hati ng gastos",
+    "basePackage": "Base package",
+    "extraPages": "Karagdagang pahina",
+    "addonsTotal": "Mga add-on",
+    "expressSurcharge": "Dagdag para sa express",
+    "lock": "I-lock ang Estimate at Humingi ng Quote",
+    "disclaimer": "Ito ay hindi bumubuklod na estimate sa USD. Kukumpirmahin namin ang nakapirming quote pagkatapos ng maikling discovery call.",
+    "pagesIncluded": "{count, plural, one {# pahina ang} other {# pahina ang}} kasama sa base package.",
+    "included": "Kasama"
+  },
+  "quote": {
+    "eyebrow": "Humingi ng quote",
+    "title": "Ikuwento sa amin ang proyekto mo",
+    "subtitle": "Magbahagi ng ilang detalye at sasagot kami sa loob ng isang araw ng trabaho (oras ng Dili) kasama ang mga susunod na hakbang at nakapirming quote.",
+    "fields": {
+      "fullName": "Buong pangalan",
+      "email": "Email",
+      "phone": "Telepono / WhatsApp",
+      "company": "Pangalan ng kumpanya",
+      "serviceType": "Uri ng serbisyo",
+      "budget": "Target na badyet (USD)",
+      "launchDate": "Target na petsa ng launch",
+      "references": "Mga URL ng design reference",
+      "brief": "Project brief",
+      "attachment": "Sumusuportang dokumento"
+    },
+    "placeholders": {
+      "fullName": "Maria da Silva",
+      "email": "ikaw@kumpanya.com",
+      "phone": "+670 7700 0000",
+      "company": "Ang iyong kumpanya",
+      "budget": "hal. 2500",
+      "references": "Isang URL bawat linya — mga site na gusto mo",
+      "brief": "Ano ang binubuo mo, para kanino ito, at ano ang itsura ng tagumpay?"
+    },
+    "attachmentHint": "PDF, DOCX, PNG o JPG — hanggang 10 MB.",
+    "attachmentChoose": "Pumili ng file",
+    "attachmentRemove": "Alisin ang file",
+    "estimateAttached": "Nakalakip ang iyong estimate: {range}, mga {days} araw.",
+    "submit": "Ipadala ang request",
+    "submitting": "Ipinapadala…",
+    "successTitle": "Natanggap na ang request — salamat!",
+    "successMessage": "Nai-save na namin ang iyong brief at sasagot kami sa loob ng isang araw ng trabaho (oras ng Dili). Reference: {reference}.",
+    "newRequest": "Magpadala ng isa pang request",
+    "error": "May nangyaring mali sa pagpapadala ng iyong request. Pakisubukang muli o makipag-ugnayan sa amin sa WhatsApp.",
+    "projectRef": "Proyektong sanggunian: {name}",
+    "selectPlaceholder": "Pumili ng serbisyo"
+  },
+  "booking": {
+    "eyebrow": "Libreng konsultasyon",
+    "title": "Mag-book ng 45-minutong konsultasyon",
+    "subtitle": "Pumili ng oras na bagay sa iyo. Lahat ng slot ay sa oras ng Dili (TLT, UTC+9), Lunes hanggang Biyernes, 09:00–17:00.",
+    "selectDate": "1. Pumili ng petsa",
+    "selectTime": "2. Pumili ng oras",
+    "yourDetails": "3. Ang iyong mga detalye",
+    "timezoneNote": "Ang mga oras ay nasa oras ng Dili (TLT, UTC+9).",
+    "yourLocalTime": "Iyong lokal na oras: {time}",
+    "platform": "Platform ng meeting",
+    "platforms": {
+      "GOOGLE_MEET": "Google Meet",
+      "ZOOM": "Zoom",
+      "WHATSAPP_CALL": "WhatsApp Call"
+    },
+    "topic": "Ano ang gusto mong pag-usapan?",
+    "topicPlaceholder": "Maikling paglalarawan ng iyong proyekto o mga tanong",
+    "noSlots": "Walang bakanteng slot sa araw na ito. Pumili ng ibang petsa.",
+    "slotTaken": "Kaka-book lang ng iba sa slot na iyon. Pumili ng ibang oras.",
+    "weekendClosed": "Sarado (weekend)",
+    "confirm": "Kumpirmahin ang booking",
+    "confirming": "Nagbu-book…",
+    "confirmedTitle": "Naka-book ka na!",
+    "confirmedMessage": "Kumpirmado na ang iyong konsultasyon sa {when}. Handa nang i-download ang calendar invite.",
+    "downloadIcs": "Idagdag sa calendar (.ics)",
+    "bookAnother": "Mag-book ng ibang oras",
+    "prevMonth": "Nakaraang buwan",
+    "nextMonth": "Susunod na buwan",
+    "error": "Hindi namin nakumpleto ang iyong booking. Pakisubukang muli.",
+    "selectDatePrompt": "Pumili ng petsa para makita ang mga bakanteng oras.",
+    "meetingNote": "Kokontakin ka ng aming team para sa mga detalye ng meeting bago ang tawag."
+  },
+  "chat": {
+    "title": "Makipag-chat sa Vora Labs",
+    "subtitle": "Karaniwan kaming sumasagot sa loob ng ilang oras (oras ng Dili).",
+    "greeting": "Kumusta! 👋 Paano ka namin matutulungan ngayon?",
+    "quickQuestions": "Mabilis na mga tanong",
+    "faq": {
+      "pricing": "Magkano ang isang website?",
+      "timeline": "Gaano katagal ang isang proyekto?",
+      "source": "Ako ba ang may-ari ng source code?",
+      "support": "Kasama ba ang suporta pagkatapos ng launch?"
+    },
+    "faqAnswers": {
+      "pricing": "Ang mga landing page ay nagsisimula sa $499, company site sa $1,250, e-commerce sa $3,200 at custom na web app sa $6,500. Gamitin ang cost estimator para sa agarang saklaw ng presyo.",
+      "timeline": "Ang landing page ay inaabot ng mga 1 linggo, company site 2–4 na linggo, store 4–6 na linggo at custom app 6–12 linggo, depende sa saklaw.",
+      "source": "Oo. Matatanggap mo ang buong source code at ikaw ang buong may-ari nito kapag nabayaran na ang huling milestone.",
+      "support": "May kasamang suporta pagkatapos ng launch ang bawat package, at nag-aalok din kami ng mga maintenance plan para sa tuloy-tuloy na mga update."
+    },
+    "placeholder": "I-type ang mensahe mo…",
+    "namePlaceholder": "Pangalan mo",
+    "emailPlaceholder": "Email (para makasagot kami)",
+    "send": "Ipadala ang mensahe",
+    "sent": "Naipadala na ang mensahe. Sasagot kami sa email sa lalong madaling panahon.",
+    "error": "Hindi naipadala ang mensahe. Pakisubukang muli.",
+    "open": "Buksan ang live chat",
+    "close": "Isara ang chat",
+    "whatsappButton": "Mag-chat sa WhatsApp",
+    "whatsappGreeting": "Kumusta, Vora Labs! Bumibisita ako sa {page} at gusto kong malaman pa ang tungkol sa inyong mga serbisyo sa web development.",
+    "floatingLabel": "Mga paraan ng pakikipag-ugnayan",
+    "team": "Team ng Vora Labs",
+    "you": "Ikaw"
+  },
+  "testimonials": {
+    "eyebrow": "Mga testimonial",
+    "title": "Pinagkakatiwalaan ng mga team na tumutupad",
+    "subtitle": "Mga na-verify na review mula sa mga kliyenteng pinaglingkuran namin.",
+    "verified": "Na-verify na kliyente",
+    "project": "Proyekto: {name}",
+    "rating": "{rating} sa 5 bituin",
+    "previous": "Nakaraang review",
+    "next": "Susunod na review"
+  },
+  "clients": {
+    "title": "Pinagkakatiwalaan ng mga lumalagong negosyo at binuo gamit ang mga teknolohiyang kilala mo",
+    "clientsLabel": "Mga kliyente",
+    "techLabel": "Teknolohiya"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Mga kaalaman para sa mas mahusay na website",
+    "subtitle": "Praktikal na gabay sa web design, SEO at digital transformation.",
+    "all": "Lahat ng artikulo",
+    "categories": {
+      "web-design": "Web Design",
+      "seo": "SEO",
+      "tech-insights": "Tech Insights",
+      "digital-transformation": "Digital Transformation"
+    },
+    "readingTime": "{minutes, plural, one {# min na basahin} other {# min na basahin}}",
+    "publishedOn": "Nailathala noong {date}",
+    "by": "Ni {author}",
+    "tableOfContents": "Sa pahinang ito",
+    "relatedPosts": "Mga kaugnay na artikulo",
+    "shareArticle": "I-share ang artikulong ito",
+    "noPosts": "Wala pang artikulo sa kategoryang ito.",
+    "backToBlog": "Bumalik sa blog",
+    "notFound": "Hindi mahanap ang artikulong ito.",
+    "shareOn": "I-share sa {network}",
+    "copyLink": "Kopyahin ang link"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Mga madalas itanong",
+    "subtitle": "Lahat ng kailangan mong malaman tungkol sa presyo, pagmamay-ari, bayad at suporta.",
+    "searchPlaceholder": "Maghanap ng tanong…",
+    "searchLabel": "Maghanap sa FAQ",
+    "noResults": "Walang tanong na tumutugma sa iyong paghahanap.",
+    "stillQuestions": "May mga tanong ka pa?",
+    "stillQuestionsText": "Mag-book ng libreng konsultasyon at sasagutin namin ang mga ito nang live.",
+    "groups": {
+      "pricing": "Presyo at hosting",
+      "ownership": "Source code at pagmamay-ari",
+      "payments": "Mga bayad",
+      "revisions": "Mga rebisyon",
+      "support": "Suporta at maintenance"
+    }
+  },
+  "domains": {
+    "eyebrow": "Domain at hosting",
+    "title": "Domain, hosting at website mula sa iisang team",
+    "subtitle": "Nagrerehistro rin ng mga domain name at nagbibigay ng web hosting ang Vorakai, Lda. Kunin ang iyong domain, i-host ang site na binuo namin para sa iyo at mag-set up ng propesyonal na email, lahat sa iisang lugar.",
+    "searchCta": "Maghanap ng domain",
+    "talkCta": "Kausapin ang team",
+    "storeNote": "Natatapos ang mga order sa aming opisyal na store, domains.vorakai.com, kung saan makikita ang kasalukuyang presyo at availability.",
+    "viewOnStore": "Tingnan sa store",
+    "opensNewTab": "(magbubukas sa bagong tab)",
+    "alsoAvailable": "Mayroon ding sa store: Microsoft 365, seguridad at backup ng website, mga SEO tool at email marketing.",
+    "products": {
+      "registration": {
+        "name": "Pagpaparehistro ng domain",
+        "text": "Maghanap at magrehistro ng pangalan para sa iyong brand o negosyo."
+      },
+      "transfer": {
+        "name": "Paglilipat ng domain",
+        "text": "Ilipat sa Vorakai ang domain na pagmamay-ari mo na at pamahalaan ito kasama ng iba mo pang serbisyo."
+      },
+      "hosting": {
+        "name": "Web hosting",
+        "text": "Hosting na may cPanel control panel para sa mga website ng negosyo at email."
+      },
+      "wordpress": {
+        "name": "WordPress hosting",
+        "text": "Hosting na handa para sa WordPress, para sa mga blog, company site at online store."
+      },
+      "email": {
+        "name": "Propesyonal na email",
+        "text": "Mga email address sa sarili mong domain, tulad ng ikaw@kumpanyamo.com."
+      },
+      "ssl": {
+        "name": "Mga SSL certificate",
+        "text": "Ipakita ang padlock at protektahan ang datos ng mga bisita gamit ang HTTPS."
+      },
+      "vps": {
+        "name": "VPS",
+        "text": "Isang virtual private server para sa mga custom app na nangangailangan ng mas maraming kontrol at lakas."
+      },
+      "builder": {
+        "name": "Website builder",
+        "text": "Bumuo ng simpleng website nang mag-isa gamit ang guided editor."
+      }
+    },
+    "whyTitle": "Bakit sa amin kunin ang mga ito?",
+    "whyOne": {
+      "title": "Isang katuwang",
+      "text": "Iisang team ang nag-aasikaso ng iyong website, domain, hosting at email, kaya walang nalalaglag sa pagitan ng mga vendor."
+    },
+    "whyTwo": {
+      "title": "Naka-set up kasabay ng site mo",
+      "text": "Gumagawa ng website kasama ang Vora Labs? Ipakonekta sa amin ang iyong domain, i-set up ang hosting at i-on ang HTTPS."
+    },
+    "whyThree": {
+      "title": "Lokal, sa Timor-Leste",
+      "text": "Nakabase sa Dili ang Vorakai, Lda., na may suporta sa iyong time zone."
+    },
+    "ctaTitle": "Kailangan mo ng domain para sa bago mong website?",
+    "ctaText": "Hanapin na ang pangalan ngayon, o mag-book ng libreng konsultasyon at tutulungan ka naming piliin ang tamang setup.",
+    "teaserTitle": "Kailangan mo ba ng domain name o hosting?",
+    "teaserText": "Nagrerehistro rin ng mga domain at nagbibigay ng hosting, propesyonal na email at SSL ang Vorakai, Lda. Kunin ang pundasyon ng iyong website mula sa iisang team.",
+    "teaserExplore": "Tuklasin ang domain at hosting",
+    "menu": {
+      "domains": {
+        "title": "Mga Domain",
+        "text": "Magrehistro o maglipat ng iyong domain name."
+      },
+      "hosting": {
+        "title": "Web hosting",
+        "text": "Hosting at builder para sa mga website at store."
+      },
+      "email": {
+        "title": "Email at seguridad",
+        "text": "Propesyonal na email at mga SSL certificate."
+      },
+      "servers": {
+        "title": "Mga Server",
+        "text": "VPS para sa mga custom app at mas malawak na kontrol."
+      }
+    }
+  },
+  "cta": {
+    "title": "May ideya ka? Buuin natin ito.",
+    "subtitle": "Mag-book ng libreng konsultasyon o presyuhan ang proyekto mo sa loob ng ilang segundo gamit ang cost estimator.",
+    "primary": "Mag-book ng Konsultasyon",
+    "secondary": "Tantyahin ang Proyekto Ko"
+  },
+  "footer": {
+    "operator": "Pinapatakbo ng {company} ang VoraLabs",
+    "addressLabel": "Address",
+    "company": "Kumpanya",
+    "services": "Mga Serbisyo",
+    "resources": "Mga Resource",
+    "contact": "Makipag-ugnayan",
+    "rights": "© {year} Vora Labs. Lahat ng karapatan ay nakalaan.",
+    "privacy": "Patakaran sa privacy",
+    "terms": "Mga tuntunin ng serbisyo",
+    "timezone": "Oras ng opisina: Lun–Biy, 09:00–17:00 TLT (UTC+9)",
+    "currency": "Lahat ng presyo ay nasa USD",
+    "weAccept": "Tinatanggap namin"
+  },
+  "validation": {
+    "required": "Kinakailangan ang field na ito",
+    "email": "Maglagay ng wastong email address",
+    "minLength": "Dapat ay hindi bababa sa {min} character",
+    "maxLength": "Dapat ay hindi hihigit sa {max} character",
+    "phone": "Maglagay ng wastong numero ng telepono o WhatsApp",
+    "url": "Maglagay ng wastong mga URL, isa bawat linya",
+    "budget": "Maglagay ng badyet na nasa pagitan ng {min} at {max} USD",
+    "date": "Pumili ng wastong petsa",
+    "dateFuture": "Pumili ng petsa sa hinaharap",
+    "fileType": "PDF, DOCX, PNG o JPG na file lamang ang pinapayagan",
+    "fileSize": "Dapat {max} MB o mas maliit ang file",
+    "slot": "Pumili ng petsa at oras"
+  },
+  "errors": {
+    "generic": "May nangyaring mali. Pakisubukang muli.",
+    "notFoundTitle": "Hindi mahanap ang pahina",
+    "notFoundText": "Ang pahinang hinahanap mo ay wala o nailipat na.",
+    "goHome": "Pumunta sa homepage",
+    "tooManyRequests": "Masyadong maraming request. Maghintay sandali at subukang muli."
+  }
+}

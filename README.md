@@ -34,7 +34,7 @@ The seed never overwrites an existing user's password, and refuses to use the de
 | `npm run build` / `start`| Production build (runs `prisma generate`) / serve                     |
 | `npm run typecheck`      | `tsc --noEmit`                                                        |
 | `npm run test:unit`      | Pure-logic checks: pricing, Dili slot rules, ICS output, upload sniffing, Zod schemas, TOC slugs |
-| `npm run i18n:check`     | Verifies all 6 dictionaries: same keys, valid ICU syntax, same `{placeholders}` |
+| `npm run i18n:check`     | Verifies all 13 dictionaries: same keys, valid ICU syntax, same `{placeholders}` (`tsx scripts/check-i18n.ts th` checks one locale) |
 | `npm run icons:generate` | Regenerates the Vora Labs logo lockups, favicon (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`), 192/512 px icons and the Open Graph image from one mark definition |
 | `npm run previews:generate` | Regenerates the SVG project mockups, blog covers and logos in `public/` |
 | `npm run db:migrate` / `db:deploy` / `db:seed` / `db:studio` | Prisma helpers                      |
@@ -74,7 +74,7 @@ Notes
 - Publishing from the CMS invalidates the public cache instantly (`revalidateTag("content")`); otherwise public data is cached for 5 minutes.
 - CMS images are uploaded as PNG / JPEG / WebP ≤ 5 MB (content-sniffed; SVG is rejected) to `media/…`, served publicly and immutably from `/api/files/media/…`. Visitor attachments (`uploads/…`) are only downloadable by signed-in staff.
 - **Analytics:** GA4 / GTM load only when an ID is saved. Add a consent mechanism and privacy policy wherever your visitors' laws require one.
-- **Sitemap & robots:** `/sitemap.xml` is generated per request from published projects and posts across all six locales (with hreflang alternates; no-index pages are omitted). `/robots.txt` blocks `/admin`, `/api/` and `/demo/`.
+- **Sitemap & robots:** `/sitemap.xml` is generated per request from published projects and posts across all 13 locales (with hreflang alternates; no-index pages are omitted). `/robots.txt` blocks `/admin`, `/api/` and `/demo/`.
 - Health check for orchestrators: `GET /api/health`.
 
 ## Docker
@@ -101,9 +101,9 @@ The brand is **Vora Labs** (name in [`src/config/site.ts`](src/config/site.ts), 
 
 - **Brand / currency / timezone** live in [`src/config/site.ts`](src/config/site.ts). Currency is USD everywhere (`formatUsd` in [`src/lib/currency.ts`](src/lib/currency.ts) → `$499`, `$1,250`).
 - **Timezone:** the database stores UTC; all scheduling, lead logs and CMS timestamps are shown in `Asia/Dili` (UTC+9, no DST) via [`src/lib/time.ts`](src/lib/time.ts). `next-intl` is configured with `timeZone: "Asia/Dili"`.
-- **Languages:** `en` (default), `tet`, `pt`, `id`, `zh`, `ko` — defined once in [`src/i18n/languages.ts`](src/i18n/languages.ts). URLs are always prefixed (`/en/...`); the choice is persisted in the `NEXT_LOCALE` cookie. Tetun has no CLDR data, so number/date formatting uses `pt-TL` conventions.
+- **Languages (13):** `en` (default), `tet` Tetun, `pt` Português, `id` Bahasa Indonesia, `ms` Bahasa Melayu, `fil` Filipino, `vi` Tiếng Việt, `th` ไทย, `my` မြန်မာ, `km` ខ្មែរ, `lo` ລາວ, `zh` 简体中文, `ko` 한국어 — defined once in [`src/i18n/languages.ts`](src/i18n/languages.ts). URLs are always prefixed (`/en/...`); the choice is persisted in the `NEXT_LOCALE` cookie. The navbar picker is a flag grid (flags: [flag-icons](https://github.com/lipis/flag-icons), MIT, in `public/flags/`). Tetun has no CLDR data, so number/date formatting uses `pt-TL` conventions; Thai, Burmese, Khmer and Lao pin the Gregorian calendar / Latin digits. Thai, Burmese, Khmer and Lao use Noto Sans fonts that load only when a page contains that script. The seven languages added after launch were machine-translated and should be reviewed by native speakers.
 - **UI strings** live in `messages/<locale>.json` (English is the typed source of truth).
-- **Database content** (projects, services, FAQs, posts…) stores localised text as JSON `{ en, tet?, pt?, id?, zh?, ko? }`; a missing translation falls back to English via `pickText()` in [`src/lib/content-types.ts`](src/lib/content-types.ts). Seeded short fields are translated into all six languages; long case-study and blog bodies are English until translated in the CMS.
+- **Database content** (projects, services, FAQs, posts…) stores localised text as JSON `{ en, tet?, pt?, id?, ms?, fil?, vi?, th?, my?, km?, lo?, zh?, ko? }`; a missing translation falls back to English via `pickText()` in [`src/lib/content-types.ts`](src/lib/content-types.ts). Seeded short fields are translated into the original six languages (en, tet, pt, id, zh, ko; the other seven fall back to English until translated in the CMS); long case-study and blog bodies are English until translated in the CMS.
 - **Double-booking** is prevented in the database: `Booking.slotKey` is `UNIQUE` while a booking is confirmed and set to `NULL` on cancellation.
 - `/admin`, `/api`, `/demo` (the standalone demo sites the preview viewer loads) and `/uploads` are excluded from locale routing (middleware matcher).
 

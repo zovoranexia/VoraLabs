@@ -59,7 +59,8 @@
   --color-success: var(--success);
 
   /* Latin: Plus Jakarta Sans (loaded by next/font). CJK falls through to platform fonts. */
-  --font-sans: var(--font-jakarta), "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans SC",
+  --font-sans: var(--font-jakarta), var(--font-noto-thai), var(--font-noto-myanmar), var(--font-noto-khmer),
+    var(--font-noto-lao), "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans SC",
     "PingFang SC", "Microsoft YaHei", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
@@ -79,6 +80,21 @@ body {
 html[lang="ko"] body {
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/*
+ * Thai, Lao, Khmer and Burmese have tall stacked marks (tone marks, subscripts) that get clipped by the tight
+ * line-heights used for Latin headings, and no spaces between words — give them room and let long runs wrap.
+ */
+html:is([lang="th"], [lang="lo"], [lang="km"], [lang="my"]) body {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+html:is([lang="th"], [lang="lo"], [lang="km"], [lang="my"]) :is(h1, h2, h3, h4) {
+  line-height: 1.4 !important;
+}
+html[lang="my"] body {
+  word-break: break-word;
 }
 
 *:focus-visible {
