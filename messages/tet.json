@@ -41,7 +41,7 @@
     "estimator": "Kalkula Kustu",
     "blog": "Blog",
     "faq": "Pergunta Barak",
-    "domains": "Domíniu",
+    "hosting": "Hosting",
     "domainsHosting": "Domíniu & Hosting",
     "contact": "Kontaktu",
     "bookConsultation": "Marka Konsultasaun",
@@ -494,7 +494,25 @@
     "ctaText": "Buka naran agora, ka marka konsultasaun grátis no ami sei ajuda ita hili konfigurasaun loos.",
     "teaserTitle": "Presiza naran domíniu ka hosting?",
     "teaserText": "Vorakai, Lda. mós rejistu domíniu no fornese hosting, email profisionál no SSL. Hetan fundasaun ba ita-nia website husi ekipa ida de'it.",
-    "teaserExplore": "Haree domíniu & hosting"
+    "teaserExplore": "Haree domíniu & hosting",
+    "menu": {
+      "domains": {
+        "title": "Domíniu",
+        "text": "Rejistu ka book ita-nia naran domíniu."
+      },
+      "hosting": {
+        "title": "Hosting web",
+        "text": "Hosting no harii website ba website no loja."
+      },
+      "email": {
+        "title": "Email & seguransa",
+        "text": "Email profisionál no sertifikadu SSL."
+      },
+      "servers": {
+        "title": "Servidór",
+        "text": "VPS ba aplikasaun espesiál ho kontrolu liu."
+      }
+    }
   },
   "cta": {
     "title": "Iha ideia ida? Ita harii hamutuk.",

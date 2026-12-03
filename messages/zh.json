@@ -41,7 +41,7 @@
     "estimator": "费用估算",
     "blog": "博客",
     "faq": "常见问题",
-    "domains": "域名与主机",
+    "hosting": "主机",
     "domainsHosting": "域名与主机",
     "contact": "联系我们",
     "bookConsultation": "预约咨询",
@@ -494,7 +494,25 @@
     "ctaText": "立即搜索名称，或预约免费咨询，我们帮您选择合适的方案。",
     "teaserTitle": "需要域名或主机吗？",
     "teaserText": "Vorakai, Lda. 同时提供域名注册、主机、专业企业邮箱和 SSL。从同一团队获得网站的全部基础。",
-    "teaserExplore": "了解域名与主机"
+    "teaserExplore": "了解域名与主机",
+    "menu": {
+      "domains": {
+        "title": "域名",
+        "text": "注册或转入您的域名。"
+      },
+      "hosting": {
+        "title": "网站主机",
+        "text": "适用于网站和网店的主机与建站工具。"
+      },
+      "email": {
+        "title": "邮箱与安全",
+        "text": "专业企业邮箱与 SSL 证书。"
+      },
+      "servers": {
+        "title": "服务器",
+        "text": "适合定制应用、控制权更高的 VPS。"
+      }
+    }
   },
   "cta": {
     "title": "有想法？让我们一起实现。",

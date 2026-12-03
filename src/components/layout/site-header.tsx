@@ -7,6 +7,7 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { buttonVariants } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { HostingMegaMenu, HostingMobileMenu } from "./hosting-menu";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -15,7 +16,7 @@ const NAV = [
   { key: "portfolio", href: "/portfolio" },
   { key: "process", href: "/#process" },
   { key: "estimator", href: "/estimator" },
-  { key: "domains", href: "/domains" },
+  { key: "hosting", href: "/domains" },
   { key: "blog", href: "/blog" },
   { key: "faq", href: "/faq" },
 ] as const;
@@ -53,6 +54,7 @@ export function SiteHeader() {
         <nav aria-label={t("primary")} className="hidden items-center gap-1 xl:flex">
           {NAV.map((item) => {
             const active = !item.href.includes("#") && pathname.startsWith(item.href);
+            if (item.key === "hosting") return <HostingMegaMenu key={item.key} active={active} />;
             return (
               <Link
                 key={item.key}
@@ -91,11 +93,15 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-menu" className="border-t border-border bg-background xl:hidden">
           <nav aria-label={t("primary")} className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
-            {NAV.map((item) => (
-              <Link key={item.key} href={item.href} className="rounded-xl px-4 py-3 text-base font-semibold hover:bg-surface-strong">
-                {t(item.key)}
-              </Link>
-            ))}
+            {NAV.map((item) =>
+              item.key === "hosting" ? (
+                <HostingMobileMenu key={item.key} />
+              ) : (
+                <Link key={item.key} href={item.href} className="rounded-xl px-4 py-3 text-base font-semibold hover:bg-surface-strong">
+                  {t(item.key)}
+                </Link>
+              ),
+            )}
             <div className="mt-2 flex items-center gap-3">
               <Link href="/booking" className={cn(buttonVariants({ variant: "primary" }), "flex-1")}>
                 {t("bookConsultation")}

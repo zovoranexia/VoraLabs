@@ -41,7 +41,7 @@
     "estimator": "Cost Estimator",
     "blog": "Blog",
     "faq": "FAQ",
-    "domains": "Domains",
+    "hosting": "Hosting",
     "domainsHosting": "Domains & Hosting",
     "contact": "Contact",
     "bookConsultation": "Book a Consultation",
@@ -494,7 +494,25 @@
     "ctaText": "Search for the name now, or book a free consultation and we will help you choose the right setup.",
     "teaserTitle": "Need a domain name or hosting?",
     "teaserText": "Vorakai, Lda. also registers domains and provides hosting, professional email and SSL. Get the foundations of your website from the same team.",
-    "teaserExplore": "Explore domains & hosting"
+    "teaserExplore": "Explore domains & hosting",
+    "menu": {
+      "domains": {
+        "title": "Domains",
+        "text": "Register or transfer your domain name."
+      },
+      "hosting": {
+        "title": "Web hosting",
+        "text": "Hosting and builders for websites and stores."
+      },
+      "email": {
+        "title": "Email & security",
+        "text": "Professional email and SSL certificates."
+      },
+      "servers": {
+        "title": "Servers",
+        "text": "VPS for custom apps and more control."
+      }
+    }
   },
   "cta": {
     "title": "Have an idea? Let's build it.",

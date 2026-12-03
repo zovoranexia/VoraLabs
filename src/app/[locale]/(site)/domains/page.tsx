@@ -1,12 +1,12 @@
-import { ArrowUpRight, CalendarCheck, Cpu, Globe, Layers, LayoutTemplate, Mail, Search, Server, ShieldCheck, ArrowRightLeft, Handshake, Rocket, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Handshake, MapPin, Rocket, Search } from "lucide-react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import type { ComponentType } from "react";
+import { PRODUCT_ICONS } from "@/components/domains/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { Container, SectionHeading } from "@/components/ui/section";
-import { DOMAIN_PRODUCTS, type DomainProductKey, domainsStoreUrl } from "@/config/domains";
+import { DOMAIN_PRODUCTS, domainsStoreUrl } from "@/config/domains";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/page-seo";
@@ -15,17 +15,6 @@ import { cn } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ locale: string }> };
-
-const ICONS: Record<DomainProductKey, ComponentType<{ className?: string }>> = {
-  registration: Globe,
-  transfer: ArrowRightLeft,
-  hosting: Server,
-  wordpress: Layers,
-  email: Mail,
-  ssl: ShieldCheck,
-  vps: Cpu,
-  builder: LayoutTemplate,
-};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -67,7 +56,7 @@ export default async function DomainsPage({ params }: Props) {
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {DOMAIN_PRODUCTS.map((p) => {
-            const Icon = ICONS[p.key];
+            const Icon = PRODUCT_ICONS[p.key];
             return (
               <li key={p.key} className="flex">
                 <a

@@ -41,7 +41,7 @@
     "estimator": "비용 견적",
     "blog": "블로그",
     "faq": "자주 묻는 질문",
-    "domains": "도메인",
+    "hosting": "호스팅",
     "domainsHosting": "도메인 및 호스팅",
     "contact": "문의하기",
     "bookConsultation": "상담 예약",
@@ -494,7 +494,25 @@
     "ctaText": "지금 이름을 검색하거나 무료 상담을 예약하세요. 알맞은 구성을 함께 찾아 드립니다.",
     "teaserTitle": "도메인 이름이나 호스팅이 필요하신가요?",
     "teaserText": "Vorakai, Lda.는 도메인 등록과 호스팅, 전문 이메일, SSL도 제공합니다. 웹사이트의 기반을 같은 팀에서 마련하세요.",
-    "teaserExplore": "도메인 및 호스팅 살펴보기"
+    "teaserExplore": "도메인 및 호스팅 살펴보기",
+    "menu": {
+      "domains": {
+        "title": "도메인",
+        "text": "도메인 이름을 등록하거나 이전하세요."
+      },
+      "hosting": {
+        "title": "웹 호스팅",
+        "text": "웹사이트와 쇼핑몰을 위한 호스팅과 빌더."
+      },
+      "email": {
+        "title": "이메일 및 보안",
+        "text": "전문 이메일과 SSL 인증서."
+      },
+      "servers": {
+        "title": "서버",
+        "text": "맞춤형 앱과 더 많은 제어를 위한 VPS."
+      }
+    }
   },
   "cta": {
     "title": "아이디어가 있으신가요? 함께 만들어 보세요.",

@@ -19,4 +19,14 @@ export const DOMAIN_PRODUCTS = [
 
 export type DomainProductKey = (typeof DOMAIN_PRODUCTS)[number]["key"];
 
+/** Mega-menu structure: `key` is the translation key under `domains.menu.<key>`; products reuse DOMAIN_PRODUCTS keys. */
+export const MENU_CATEGORIES = [
+  { key: "domains", products: ["registration", "transfer"] },
+  { key: "hosting", products: ["hosting", "wordpress", "builder"] },
+  { key: "email", products: ["email", "ssl"] },
+  { key: "servers", products: ["vps"] },
+] as const satisfies readonly { key: string; products: readonly DomainProductKey[] }[];
+
+export type MenuCategoryKey = (typeof MENU_CATEGORIES)[number]["key"];
+
 export const domainsStoreUrl = (path = "") => `${DOMAINS_STORE_URL}${path}`;

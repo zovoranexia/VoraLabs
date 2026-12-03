@@ -41,7 +41,7 @@
     "estimator": "Estimativa de Custos",
     "blog": "Blogue",
     "faq": "Perguntas Frequentes",
-    "domains": "Domínios",
+    "hosting": "Alojamento",
     "domainsHosting": "Domínios e alojamento",
     "contact": "Contacto",
     "bookConsultation": "Marcar Consulta",
@@ -494,7 +494,25 @@
     "ctaText": "Pesquise o nome agora ou marque uma consulta gratuita e ajudamos a escolher a configuração certa.",
     "teaserTitle": "Precisa de um nome de domínio ou alojamento?",
     "teaserText": "A Vorakai, Lda. também regista domínios e oferece alojamento, email profissional e SSL. Obtenha as bases do seu website com a mesma equipa.",
-    "teaserExplore": "Explorar domínios e alojamento"
+    "teaserExplore": "Explorar domínios e alojamento",
+    "menu": {
+      "domains": {
+        "title": "Domínios",
+        "text": "Registe ou transfira o seu nome de domínio."
+      },
+      "hosting": {
+        "title": "Alojamento web",
+        "text": "Alojamento e criador para websites e lojas."
+      },
+      "email": {
+        "title": "Email e segurança",
+        "text": "Email profissional e certificados SSL."
+      },
+      "servers": {
+        "title": "Servidores",
+        "text": "VPS para aplicações à medida e mais controlo."
+      }
+    }
   },
   "cta": {
     "title": "Tem uma ideia? Vamos construí-la.",

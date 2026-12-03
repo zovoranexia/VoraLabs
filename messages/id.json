@@ -41,7 +41,7 @@
     "estimator": "Estimasi Biaya",
     "blog": "Blog",
     "faq": "FAQ",
-    "domains": "Domain",
+    "hosting": "Hosting",
     "domainsHosting": "Domain & Hosting",
     "contact": "Kontak",
     "bookConsultation": "Jadwalkan Konsultasi",
@@ -494,7 +494,25 @@
     "ctaText": "Cari namanya sekarang, atau pesan konsultasi gratis dan kami bantu memilih pengaturan yang tepat.",
     "teaserTitle": "Butuh nama domain atau hosting?",
     "teaserText": "Vorakai, Lda. juga mendaftarkan domain dan menyediakan hosting, email profesional, dan SSL. Dapatkan fondasi website Anda dari tim yang sama.",
-    "teaserExplore": "Jelajahi domain & hosting"
+    "teaserExplore": "Jelajahi domain & hosting",
+    "menu": {
+      "domains": {
+        "title": "Domain",
+        "text": "Daftarkan atau transfer nama domain Anda."
+      },
+      "hosting": {
+        "title": "Hosting web",
+        "text": "Hosting dan pembuat website untuk situs dan toko."
+      },
+      "email": {
+        "title": "Email & keamanan",
+        "text": "Email profesional dan sertifikat SSL."
+      },
+      "servers": {
+        "title": "Server",
+        "text": "VPS untuk aplikasi khusus dan kontrol lebih."
+      }
+    }
   },
   "cta": {
     "title": "Punya ide? Mari kita wujudkan.",
