@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "VoraDev — Website no Aplikasaun Web ne'ebé Bele Kreske",
-    "siteDescription": "VoraDev dezeña no harii website lalais no prontu ba SEO, loja online no aplikasaun web tuir ita-nia presiza. Folin transparente iha USD, demo moris no ekipa iha Timor-Leste."
+    "siteTitle": "Vora Labs — Website no Aplikasaun Web ne'ebé Bele Kreske",
+    "siteDescription": "Vora Labs dezeña no harii website lalais no prontu ba SEO, loja online no aplikasaun web tuir ita-nia presiza. Folin transparente iha USD, demo moris no ekipa iha Timor-Leste."
   },
   "common": {
     "learnMore": "Hatene liu tan",
@@ -346,7 +346,7 @@
     "meetingNote": "Ami-nia ekipa sei kontaktu ita ho detallu enkontru molok xamada."
   },
   "chat": {
-    "title": "Koalia ho VoraDev",
+    "title": "Koalia ho Vora Labs",
     "subtitle": "Ami normalmente responde iha oras balu laran (oras Dili).",
     "greeting": "Olá! 👋 Ami bele ajuda ita iha saida?",
     "quickQuestions": "Pergunta lalais",
@@ -371,9 +371,9 @@
     "open": "Loke chat moris",
     "close": "Taka chat",
     "whatsappButton": "Koalia iha WhatsApp",
-    "whatsappGreeting": "Olá VoraDev! Ha'u haree {page} no hakarak hatene liu tan kona-ba ita-nia servisu dezenvolvimentu web.",
+    "whatsappGreeting": "Olá Vora Labs! Ha'u haree {page} no hakarak hatene liu tan kona-ba ita-nia servisu dezenvolvimentu web.",
     "floatingLabel": "Opsaun kontaktu",
-    "team": "Ekipa VoraDev",
+    "team": "Ekipa Vora Labs",
     "you": "Ita"
   },
   "testimonials": {
@@ -438,12 +438,13 @@
     "secondary": "Kalkula Ha'u-nia Projetu"
   },
   "footer": {
-    "tagline": "Website no aplikasaun web ne'ebé loke lalais, hetan pozisaun di'ak no fó rezultadu.",
+    "operator": "VoraLabs jere husi {company}",
+    "addressLabel": "Enderesu",
     "company": "Kompañia",
     "services": "Servisu",
     "resources": "Rekursu",
     "contact": "Kontaktu",
-    "rights": "© {year} VoraDev. Direitu hotu rezervadu.",
+    "rights": "© {year} Vora Labs. Direitu hotu rezervadu.",
     "privacy": "Politika privasidade",
     "terms": "Termu servisu",
     "timezone": "Oras servisu: Seg–Sex, 09:00–17:00 TLT (UTC+9)",

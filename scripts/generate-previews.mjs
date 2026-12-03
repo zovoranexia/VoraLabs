@@ -3,8 +3,7 @@
  *   public/projects/<slug>/{desktop,inner,mobile}.svg   website preview mockups (browser + phone)
  *   public/blog/<slug>.svg                              blog cover images
  *   public/logos/{clients,tech}/<slug>.svg              wordmarks for the logo marquee
- *   public/brand/og-default.svg                         default Open Graph image
- *
+ *  *
  * These are illustrative mockups of fictional client sites — replace them from the CMS with real
  * screenshots whenever you have them.   npm run previews:generate
  */
@@ -337,7 +336,7 @@ for (const c of covers) {
   s += rect(0, 0, 1200, 630, "url(#g)") + circle(1000, 140, 260, "#fff", 'opacity=".07"') + circle(1100, 520, 180, "#fff", 'opacity=".08"') + circle(860, 600, 90, c.a, 'opacity=".5"');
   s += rect(80, 90, 12 + c.label.length * 12, 38, "#fff", 19, 'opacity=".16"') + text(104, 116, c.label, 16, "#fff", 800, "start", 'letter-spacing="2"');
   c.title.forEach((t, i) => (s += text(80, 270 + i * 86, t, 74, "#fff", 800, "start", 'letter-spacing="-2"')));
-  s += rect(80, 470, 120, 6, c.a, 3) + text(80, 540, "VoraDev", 26, "#fff", 800) + `</svg>`;
+  s += rect(80, 470, 120, 6, c.a, 3) + text(80, 540, "Vora Labs", 26, "#fff", 800) + `</svg>`;
   write(`blog/${c.slug}.svg`, s);
 }
 
@@ -353,10 +352,4 @@ for (const [slug, [color, name]] of Object.entries(techColors)) {
   write(`logos/tech/${slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" width="240" height="72" role="img" aria-label="${esc(name)}">${circle(30, 36, 14, color)}${circle(30, 36, 6, "#fff", 'opacity=".9"')}${text(54, 46, name, 25, color, 800, "start", 'letter-spacing="-.4"')}</svg>`);
 }
 
-// ── default OG image (1200×630) ──────────────────────────────────────────────
-write(
-  "brand/og-default.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="VoraDev"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset="1" stop-color="#0B3B5B"/></linearGradient></defs>${rect(0, 0, 1200, 630, "url(#g)")}${circle(1020, 120, 280, "#0EA5E9", 'opacity=".18"')}${circle(1120, 560, 200, "#F97316", 'opacity=".18"')}${rect(80, 96, 56, 56, "#0EA5E9", 16)}${text(158, 138, "VoraDev", 40, "#fff", 800)}${text(80, 330, "Websites & web apps", 76, "#fff", 800, "start", 'letter-spacing="-2"')}${text(80, 416, "that scale.", 76, "#38BDF8", 800, "start", 'letter-spacing="-2"')}${text(80, 500, "Transparent USD pricing · Live demos · 6 languages", 28, "#CBD5E1", 500)}</svg>`
-);
-
-console.log(`✔ Generated previews for ${projects.length} projects, ${covers.length} blog covers, ${Object.keys(clientColors).length + Object.keys(techColors).length} logos.`);
+console.log(`✔ Generated previews for ${projects.length} projects, ${covers.length} blog covers, ${Object.keys(clientColors).length + Object.keys(techColors).length} logos (brand icons/OG: npm run icons:generate).`);

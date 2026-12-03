@@ -6,7 +6,7 @@ const BLOBS = ["var(--d-accent)", "var(--d-accent2)", "#F59E0B", "#10B981"];
 /**
  * Responsive mock of a fictional client website, rendered inside the Live Preview iframe.
  * Layout is driven by *viewport* width (iframe width), so the viewer's Tablet/Mobile toggles are real.
- * Colours come from the per-project palette via CSS variables, independent of the VoraDev light/dark theme.
+ * Colours come from the per-project palette via CSS variables, independent of the Vora Labs light/dark theme.
  */
 export function DemoSite({ config }: { config: DemoConfig }) {
   const { pal } = config;
@@ -25,7 +25,7 @@ export function DemoSite({ config }: { config: DemoConfig }) {
     <div style={vars} className="min-h-screen bg-[var(--d-bg)] text-[var(--d-ink)]">
       {config.kind === "dashboard" ? <Dashboard config={config} /> : <Site config={config} />}
       <p className="fixed bottom-3 right-3 z-50 rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
-        Demo site · built by VoraDev
+        Demo site · built by Vora Labs
       </p>
     </div>
   );

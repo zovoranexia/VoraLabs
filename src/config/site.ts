@@ -1,6 +1,12 @@
 /** Global, non-secret configuration. Anything brand-related lives here so it can be changed in one place. */
 
-export const SITE_NAME = "VoraDev";
+export const SITE_NAME = "Vora Labs";
+/** Operating company and registered address shown in the footer (the address can be overridden in the CMS: SEO & analytics → Contact). */
+export const COMPANY = {
+  legalName: "Vorakai, Lda.",
+  address: "The Hangar, Branditall Complex, Block F, Surik Mas, Fatu Meta, Bairo Pite, Dom Aleixo, Dili, Timor-Leste.",
+} as const;
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 /** Currency: every price, estimate and quote on the platform is USD. */

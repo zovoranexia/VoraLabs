@@ -42,14 +42,14 @@ async function seedAdmin() {
   }
 
   await prisma.user.create({
-    data: { email, name: "VoraDev Admin", role: "ADMIN", passwordHash: await hash(password, 12) },
+    data: { email, name: "Vora Labs Admin", role: "ADMIN", passwordHash: await hash(password, 12) },
   });
   await prisma.user.upsert({
     where: { email: "editor@voradev.example" },
     update: {},
     create: {
       email: "editor@voradev.example",
-      name: "VoraDev Editor",
+      name: "Vora Labs Editor",
       role: "EDITOR",
       passwordHash: await hash(process.env.SEED_EDITOR_PASSWORD ?? password, 12),
     },
@@ -234,7 +234,7 @@ async function seedSettings() {
 }
 
 async function main() {
-  console.log("Seeding VoraDev database…");
+  console.log("Seeding Vora Labs database…");
   await seedAdmin();
   await seedCategories();
   await seedProjects();

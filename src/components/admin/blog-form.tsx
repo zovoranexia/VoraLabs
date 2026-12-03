@@ -27,7 +27,7 @@ export function BlogForm({ post }: { post?: BlogPost }) {
       </Section>
       <Section title="Details">
         <div className="grid gap-5 sm:grid-cols-4">
-          <TextInput label="Author" name="authorName" defaultValue={p?.authorName ?? "VoraDev Team"} required />
+          <TextInput label="Author" name="authorName" defaultValue={p?.authorName ?? "Vora Labs Team"} required />
           <TextInput label="Author role" name="authorRole" defaultValue={p?.authorRole} />
           <TextInput label="Reading time (min)" name="readingMinutes" type="number" defaultValue={p?.readingMinutes} hint="Empty = calculated." />
           <TextInput label="Tags" name="tags" defaultValue={p?.tags.join(", ")} hint="Comma-separated" />

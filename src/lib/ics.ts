@@ -46,7 +46,7 @@ export function buildIcs(event: IcsEvent): string {
     `METHOD:${event.cancelled ? "CANCEL" : "PUBLISH"}`,
     `X-WR-TIMEZONE:${APP_TIMEZONE}`,
     "BEGIN:VEVENT",
-    `UID:${event.uid}@${SITE_NAME.toLowerCase()}`,
+    `UID:${event.uid}@${SITE_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
     `DTSTAMP:${utcStamp(new Date())}`,
     `DTSTART:${utcStamp(event.start)}`,
     `DTEND:${utcStamp(event.end)}`,

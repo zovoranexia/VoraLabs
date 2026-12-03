@@ -2,7 +2,7 @@
   "name": "voradev-website",
   "version": "0.1.0",
   "private": true,
-  "description": "VoraDev — web development agency & digital product showcase",
+  "description": "Vora Labs — web development agency & digital product showcase",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -14,6 +14,7 @@
     "i18n:check": "tsx scripts/check-i18n.ts",
     "test:unit": "tsx scripts/test-unit.ts",
     "previews:generate": "node scripts/generate-previews.mjs",
+    "icons:generate": "node scripts/generate-icons.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
@@ -53,6 +54,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "prisma": "^6.19.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "VoraDev — 확장 가능한 웹사이트 & 웹 애플리케이션",
-    "siteDescription": "VoraDev는 빠르고 SEO에 강한 웹사이트, 이커머스 스토어, 맞춤형 웹 애플리케이션을 설계하고 개발합니다. 투명한 USD 가격, 라이브 데모, 동티모르 기반 팀."
+    "siteTitle": "Vora Labs — 확장 가능한 웹사이트 & 웹 애플리케이션",
+    "siteDescription": "Vora Labs는 빠르고 SEO에 강한 웹사이트, 이커머스 스토어, 맞춤형 웹 애플리케이션을 설계하고 개발합니다. 투명한 USD 가격, 라이브 데모, 동티모르 기반 팀."
   },
   "common": {
     "learnMore": "자세히 보기",
@@ -346,7 +346,7 @@
     "meetingNote": "통화 전에 팀이 미팅 세부 정보를 안내해 드립니다."
   },
   "chat": {
-    "title": "VoraDev와 채팅",
+    "title": "Vora Labs와 채팅",
     "subtitle": "보통 몇 시간 내에 답변드립니다 (딜리 시간).",
     "greeting": "안녕하세요! 👋 무엇을 도와드릴까요?",
     "quickQuestions": "빠른 질문",
@@ -371,9 +371,9 @@
     "open": "실시간 채팅 열기",
     "close": "채팅 닫기",
     "whatsappButton": "WhatsApp으로 문의",
-    "whatsappGreeting": "안녕하세요 VoraDev! {page} 페이지를 보고 있는데, 웹 개발 서비스에 대해 더 알고 싶습니다.",
+    "whatsappGreeting": "안녕하세요 Vora Labs! {page} 페이지를 보고 있는데, 웹 개발 서비스에 대해 더 알고 싶습니다.",
     "floatingLabel": "문의 옵션",
-    "team": "VoraDev 팀",
+    "team": "Vora Labs 팀",
     "you": "나"
   },
   "testimonials": {
@@ -438,12 +438,13 @@
     "secondary": "내 프로젝트 견적 내기"
   },
   "footer": {
-    "tagline": "빠르게 로드되고, 검색 순위가 높으며, 전환율이 좋은 웹사이트와 웹 애플리케이션.",
+    "operator": "VoraLabs는 {company}에서 운영합니다.",
+    "addressLabel": "주소",
     "company": "회사",
     "services": "서비스",
     "resources": "리소스",
     "contact": "문의",
-    "rights": "© {year} VoraDev. All rights reserved.",
+    "rights": "© {year} Vora Labs. All rights reserved.",
     "privacy": "개인정보 처리방침",
     "terms": "서비스 약관",
     "timezone": "운영 시간: 월–금 09:00–17:00 TLT (UTC+9)",

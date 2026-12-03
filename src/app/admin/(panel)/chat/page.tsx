@@ -85,7 +85,7 @@ export default async function ChatInboxPage({ searchParams }: { searchParams: Pr
                   <li key={m.id} className={cn("flex flex-col", m.sender === "TEAM" ? "items-end" : "items-start")}>
                     <p className={cn("max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm", m.sender === "TEAM" ? "rounded-br-md bg-brand text-white" : "rounded-bl-md border border-border bg-card")}>{m.body}</p>
                     <span className="mt-1 text-[11px] text-muted">
-                      {m.sender === "TEAM" ? "VoraDev team" : "Visitor"} · {formatDili(m.createdAt)}
+                      {m.sender === "TEAM" ? "Vora Labs team" : "Visitor"} · {formatDili(m.createdAt)}
                     </span>
                   </li>
                 ))}

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "VoraDev — Websites e Aplicações Web que Escalam",
-    "siteDescription": "A VoraDev desenha e desenvolve websites rápidos e otimizados para SEO, lojas online e aplicações web à medida. Preços transparentes em USD, demos ao vivo e uma equipa em Timor-Leste."
+    "siteTitle": "Vora Labs — Websites e Aplicações Web que Escalam",
+    "siteDescription": "A Vora Labs desenha e desenvolve websites rápidos e otimizados para SEO, lojas online e aplicações web à medida. Preços transparentes em USD, demos ao vivo e uma equipa em Timor-Leste."
   },
   "common": {
     "learnMore": "Saber mais",
@@ -346,7 +346,7 @@
     "meetingNote": "A nossa equipa contactá-lo-á com os detalhes da reunião antes da chamada."
   },
   "chat": {
-    "title": "Fale com a VoraDev",
+    "title": "Fale com a Vora Labs",
     "subtitle": "Normalmente respondemos em poucas horas (hora de Díli).",
     "greeting": "Olá! 👋 Como podemos ajudar?",
     "quickQuestions": "Perguntas rápidas",
@@ -371,9 +371,9 @@
     "open": "Abrir chat ao vivo",
     "close": "Fechar chat",
     "whatsappButton": "Falar no WhatsApp",
-    "whatsappGreeting": "Olá VoraDev! Estou a visitar {page} e gostaria de saber mais sobre os vossos serviços de desenvolvimento web.",
+    "whatsappGreeting": "Olá Vora Labs! Estou a visitar {page} e gostaria de saber mais sobre os vossos serviços de desenvolvimento web.",
     "floatingLabel": "Opções de contacto",
-    "team": "Equipa VoraDev",
+    "team": "Equipa Vora Labs",
     "you": "Você"
   },
   "testimonials": {
@@ -438,12 +438,13 @@
     "secondary": "Estimar o Meu Projeto"
   },
   "footer": {
-    "tagline": "Websites e aplicações web que carregam depressa, ficam bem posicionados e convertem.",
+    "operator": "A VoraLabs é operada pela {company}",
+    "addressLabel": "Morada",
     "company": "Empresa",
     "services": "Serviços",
     "resources": "Recursos",
     "contact": "Contacto",
-    "rights": "© {year} VoraDev. Todos os direitos reservados.",
+    "rights": "© {year} Vora Labs. Todos os direitos reservados.",
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",
     "timezone": "Horário: seg–sex, 09:00–17:00 TLT (UTC+9)",

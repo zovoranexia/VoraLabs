@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "VoraDev — Website & Aplikasi Web yang Siap Berkembang",
-    "siteDescription": "VoraDev merancang dan membangun website cepat dan ramah SEO, toko online, serta aplikasi web kustom. Harga USD transparan, demo langsung, dan tim di Timor-Leste."
+    "siteTitle": "Vora Labs — Website & Aplikasi Web yang Siap Berkembang",
+    "siteDescription": "Vora Labs merancang dan membangun website cepat dan ramah SEO, toko online, serta aplikasi web kustom. Harga USD transparan, demo langsung, dan tim di Timor-Leste."
   },
   "common": {
     "learnMore": "Pelajari lebih lanjut",
@@ -346,7 +346,7 @@
     "meetingNote": "Tim kami akan menghubungi Anda dengan detail pertemuan sebelum panggilan."
   },
   "chat": {
-    "title": "Chat dengan VoraDev",
+    "title": "Chat dengan Vora Labs",
     "subtitle": "Kami biasanya membalas dalam beberapa jam (waktu Dili).",
     "greeting": "Halo! 👋 Ada yang bisa kami bantu?",
     "quickQuestions": "Pertanyaan cepat",
@@ -371,9 +371,9 @@
     "open": "Buka live chat",
     "close": "Tutup chat",
     "whatsappButton": "Chat via WhatsApp",
-    "whatsappGreeting": "Halo VoraDev! Saya sedang mengunjungi {page} dan ingin tahu lebih banyak tentang layanan pengembangan web Anda.",
+    "whatsappGreeting": "Halo Vora Labs! Saya sedang mengunjungi {page} dan ingin tahu lebih banyak tentang layanan pengembangan web Anda.",
     "floatingLabel": "Opsi kontak",
-    "team": "Tim VoraDev",
+    "team": "Tim Vora Labs",
     "you": "Anda"
   },
   "testimonials": {
@@ -438,12 +438,13 @@
     "secondary": "Estimasi Proyek Saya"
   },
   "footer": {
-    "tagline": "Website dan aplikasi web yang cepat dimuat, berperingkat baik, dan menghasilkan konversi.",
+    "operator": "VoraLabs dioperasikan oleh {company}",
+    "addressLabel": "Alamat",
     "company": "Perusahaan",
     "services": "Layanan",
     "resources": "Sumber daya",
     "contact": "Kontak",
-    "rights": "© {year} VoraDev. Semua hak dilindungi.",
+    "rights": "© {year} Vora Labs. Semua hak dilindungi.",
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan layanan",
     "timezone": "Jam kerja: Sen–Jum, 09:00–17:00 TLT (UTC+9)",

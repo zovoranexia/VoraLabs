@@ -1,6 +1,7 @@
 import { Clock, DollarSign, Mail } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { COMPANY } from "@/config/site";
 import { getContact } from "@/lib/settings";
 import { Container } from "@/components/ui/section";
 import { Logo } from "./logo";
@@ -31,7 +32,10 @@ export async function SiteFooter() {
       <Container className="grid gap-10 py-14 md:grid-cols-5">
         <div className="md:col-span-2">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm text-muted">{t("tagline")}</p>
+          <p className="mt-4 max-w-sm text-sm text-muted">{t("operator", { company: COMPANY.legalName })}</p>
+          <p className="mt-2 max-w-sm text-sm text-muted">
+            <span className="font-semibold text-foreground">{t("addressLabel")}:</span> {contact.address || COMPANY.address}
+          </p>
           <ul className="mt-5 space-y-2 text-sm text-muted">
             <li className="flex items-center gap-2">
               <Clock className="size-4 text-brand" aria-hidden /> {t("timezone")}

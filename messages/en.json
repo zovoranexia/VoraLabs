@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "VoraDev — Websites & Web Apps That Scale",
-    "siteDescription": "VoraDev designs and builds fast, SEO-ready websites, e-commerce stores and custom web applications. Transparent USD pricing, live demos and a team in Timor-Leste."
+    "siteTitle": "Vora Labs — Websites & Web Apps That Scale",
+    "siteDescription": "Vora Labs designs and builds fast, SEO-ready websites, e-commerce stores and custom web applications. Transparent USD pricing, live demos and a team in Timor-Leste."
   },
   "common": {
     "learnMore": "Learn more",
@@ -346,7 +346,7 @@
     "meetingNote": "Our team will contact you with the meeting details before the call."
   },
   "chat": {
-    "title": "Chat with VoraDev",
+    "title": "Chat with Vora Labs",
     "subtitle": "We usually reply within a few hours (Dili time).",
     "greeting": "Hi! 👋 How can we help you today?",
     "quickQuestions": "Quick questions",
@@ -371,9 +371,9 @@
     "open": "Open live chat",
     "close": "Close chat",
     "whatsappButton": "Chat on WhatsApp",
-    "whatsappGreeting": "Hello VoraDev! I'm visiting {page} and would like to know more about your web development services.",
+    "whatsappGreeting": "Hello Vora Labs! I'm visiting {page} and would like to know more about your web development services.",
     "floatingLabel": "Contact options",
-    "team": "VoraDev team",
+    "team": "Vora Labs team",
     "you": "You"
   },
   "testimonials": {
@@ -438,12 +438,13 @@
     "secondary": "Estimate My Project"
   },
   "footer": {
-    "tagline": "Websites and web applications that load fast, rank well and convert.",
+    "operator": "VoraLabs is operated by {company}",
+    "addressLabel": "Address",
     "company": "Company",
     "services": "Services",
     "resources": "Resources",
     "contact": "Contact",
-    "rights": "© {year} VoraDev. All rights reserved.",
+    "rights": "© {year} Vora Labs. All rights reserved.",
     "privacy": "Privacy policy",
     "terms": "Terms of service",
     "timezone": "Office hours: Mon–Fri, 09:00–17:00 TLT (UTC+9)",

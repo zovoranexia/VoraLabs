@@ -32,8 +32,8 @@ export default async function SeoPage() {
         <AdminForm action={saveSiteSettings} submitLabel="Save site settings">
           <Section title="Global metadata" description="Used when a page has no override. Titles combine as the template, where %s is the page title.">
             <div className="grid gap-5 sm:grid-cols-2">
-              <TextInput label="Site name" name="siteName" defaultValue={settings?.siteName ?? "VoraDev"} required />
-              <TextInput label="Title template" name="titleTemplate" defaultValue={settings?.titleTemplate ?? "%s | VoraDev"} required hint="Must contain %s" />
+              <TextInput label="Site name" name="siteName" defaultValue={settings?.siteName ?? "Vora Labs"} required />
+              <TextInput label="Title template" name="titleTemplate" defaultValue={settings?.titleTemplate ?? "%s | Vora Labs"} required hint="Must contain %s" />
             </div>
             <LocalizedField label="Default title (homepage)" name="defaultTitle" defaultValue={loc(settings?.defaultTitle)} />
             <LocalizedField label="Default meta description" name="defaultDescription" defaultValue={loc(settings?.defaultDescription)} multiline rows={3} hint="Aim for 140–160 characters." />

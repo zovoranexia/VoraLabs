@@ -1,4 +1,4 @@
-# VoraDev — Web agency & digital product showcase
+# Vora Labs — Web agency & digital product showcase
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL + Prisma 6 · next-intl · Auth.js
 
@@ -35,6 +35,7 @@ The seed never overwrites an existing user's password, and refuses to use the de
 | `npm run typecheck`      | `tsc --noEmit`                                                        |
 | `npm run test:unit`      | Pure-logic checks: pricing, Dili slot rules, ICS output, upload sniffing, Zod schemas, TOC slugs |
 | `npm run i18n:check`     | Verifies all 6 dictionaries: same keys, valid ICU syntax, same `{placeholders}` |
+| `npm run icons:generate` | Regenerates the Vora Labs logo lockups, favicon (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`), 192/512 px icons and the Open Graph image from one mark definition |
 | `npm run previews:generate` | Regenerates the SVG project mockups, blog covers and logos in `public/` |
 | `npm run db:migrate` / `db:deploy` / `db:seed` / `db:studio` | Prisma helpers                      |
 
@@ -88,6 +89,10 @@ docker compose --profile tools run --rm seed   # first run only: demo content + 
 - Uploads persist in the `voradev_storage` volume (or use `STORAGE_DRIVER=s3` with the `S3_*` variables); the database in `voradev_pgdata`.
 - `NEXT_PUBLIC_*` values are inlined at **build** time — rebuild after changing them. WhatsApp number and contact email can instead be set in the CMS without a rebuild.
 - Put a TLS-terminating reverse proxy (Caddy, Nginx, Cloudflare) in front and set `NEXT_PUBLIC_SITE_URL` to the public https URL. For production seed with `SEED_ADMIN_PASSWORD` and `SEED_NODE_ENV=production`.
+
+## Branding
+
+The brand is **Vora Labs** (name in [`src/config/site.ts`](src/config/site.ts), editable per language in the CMS under SEO & analytics). The logo is the two-shard "V" from the original artwork (`public/brand/vora-labs-original.png`), redrawn as a vector in the site palette: deep navy `#0F172A` + electric blue `#0EA5E9` (orange `#F97316` stays reserved for primary CTAs). `LogoMark` / `LogoWordmark` in `src/components/layout/logo.tsx` adapt to light and dark mode; ready-made files live in `public/brand/` (`vora-labs-logo[-light].svg`, `vora-labs-mark[-light].svg`). Technical identifiers (Docker project `voradev`, database name, seeded `@voradev.example` emails, package name) are intentionally unchanged.
 
 ## Global conventions
 

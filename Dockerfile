@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# VoraDev — production image (Next.js standalone output + Prisma migrations on start).
+# Vora Labs — production image (Next.js standalone output + Prisma migrations on start).
 #
 #   docker build -t voradev .
 #   docker compose up -d --build        # app + PostgreSQL (see docker-compose.yml)

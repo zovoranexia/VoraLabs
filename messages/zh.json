@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "VoraDev — 可扩展的网站与 Web 应用",
-    "siteDescription": "VoraDev 设计并开发快速、SEO 友好的网站、电商商店和定制 Web 应用。美元透明报价、在线演示，团队位于东帝汶。"
+    "siteTitle": "Vora Labs — 可扩展的网站与 Web 应用",
+    "siteDescription": "Vora Labs 设计并开发快速、SEO 友好的网站、电商商店和定制 Web 应用。美元透明报价、在线演示，团队位于东帝汶。"
   },
   "common": {
     "learnMore": "了解更多",
@@ -346,7 +346,7 @@
     "meetingNote": "通话前，我们的团队会与您联系并提供会议详情。"
   },
   "chat": {
-    "title": "与 VoraDev 聊天",
+    "title": "与 Vora Labs 聊天",
     "subtitle": "我们通常会在几小时内回复（帝力时间）。",
     "greeting": "您好！👋 有什么可以帮您？",
     "quickQuestions": "快捷问题",
@@ -371,9 +371,9 @@
     "open": "打开在线聊天",
     "close": "关闭聊天",
     "whatsappButton": "通过 WhatsApp 聊天",
-    "whatsappGreeting": "您好 VoraDev！我正在浏览 {page}，想进一步了解你们的网站开发服务。",
+    "whatsappGreeting": "您好 Vora Labs！我正在浏览 {page}，想进一步了解你们的网站开发服务。",
     "floatingLabel": "联系方式",
-    "team": "VoraDev 团队",
+    "team": "Vora Labs 团队",
     "you": "您"
   },
   "testimonials": {
@@ -438,12 +438,13 @@
     "secondary": "估算我的项目"
   },
   "footer": {
-    "tagline": "加载迅速、排名靠前、转化出色的网站与 Web 应用。",
+    "operator": "VoraLabs 由 {company} 运营。",
+    "addressLabel": "地址",
     "company": "公司",
     "services": "服务",
     "resources": "资源",
     "contact": "联系我们",
-    "rights": "© {year} VoraDev。保留所有权利。",
+    "rights": "© {year} Vora Labs。保留所有权利。",
     "privacy": "隐私政策",
     "terms": "服务条款",
     "timezone": "办公时间：周一至周五 09:00–17:00 TLT (UTC+9)",

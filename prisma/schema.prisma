@@ -1,4 +1,4 @@
-// VoraDev — database schema (PostgreSQL)
+// Vora Labs — database schema (PostgreSQL)
 //
 // Conventions
 //  * All timestamps are stored in UTC (timestamptz semantics). Display is converted to Asia/Dili (UTC+9)
@@ -443,9 +443,9 @@ model Media {
 /// Singleton row (id = "global").
 model SiteSettings {
   id                String   @id @default("global")
-  siteName          String   @default("VoraDev")
+  siteName          String   @default("Vora Labs")
   defaultTitle      Json // LocalizedText
-  titleTemplate     String   @default("%s | VoraDev")
+  titleTemplate     String   @default("%s | Vora Labs")
   defaultDescription Json // LocalizedText
   defaultOgImage    String?
   searchConsoleVerification String?

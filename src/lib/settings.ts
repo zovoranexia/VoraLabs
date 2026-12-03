@@ -25,7 +25,7 @@ const DEFAULTS: SiteSettingsData = {
   titleTemplate: `%s | ${SITE_NAME}`,
   defaultTitle: null,
   defaultDescription: null,
-  defaultOgImage: "/brand/og-default.svg",
+  defaultOgImage: "/brand/og-default.png",
   searchConsoleVerification: null,
   bingVerification: null,
   ga4MeasurementId: null,

@@ -1,25 +1,25 @@
 import { l } from "./helpers";
 
 export const siteSettings = {
-  siteName: "VoraDev",
-  titleTemplate: "%s | VoraDev",
+  siteName: "Vora Labs",
+  titleTemplate: "%s | Vora Labs",
   defaultTitle: l(
-    "VoraDev — Websites & Web Apps That Scale",
-    "VoraDev — Website no Aplikasaun Web ne'ebé Bele Kreske",
-    "VoraDev — Websites e Aplicações Web que Escalam",
-    "VoraDev — Website & Aplikasi Web yang Siap Berkembang",
-    "VoraDev — 可扩展的网站与 Web 应用",
-    "VoraDev — 확장 가능한 웹사이트 & 웹 애플리케이션"
+    "Vora Labs — Websites & Web Apps That Scale",
+    "Vora Labs — Website no Aplikasaun Web ne'ebé Bele Kreske",
+    "Vora Labs — Websites e Aplicações Web que Escalam",
+    "Vora Labs — Website & Aplikasi Web yang Siap Berkembang",
+    "Vora Labs — 可扩展的网站与 Web 应用",
+    "Vora Labs — 확장 가능한 웹사이트 & 웹 애플리케이션"
   ),
   defaultDescription: l(
-    "VoraDev designs and builds fast, SEO-ready websites, e-commerce stores and custom web applications. Transparent USD pricing, live demos and a team in Timor-Leste.",
-    "VoraDev dezeña no harii website lalais no prontu ba SEO, loja online no aplikasaun web tuir ita-nia presiza. Folin transparente iha USD, demo moris no ekipa iha Timor-Leste.",
-    "A VoraDev desenha e desenvolve websites rápidos e otimizados para SEO, lojas online e aplicações web à medida. Preços transparentes em USD, demos ao vivo e uma equipa em Timor-Leste.",
-    "VoraDev merancang dan membangun website cepat dan ramah SEO, toko online, serta aplikasi web kustom. Harga USD transparan, demo langsung, dan tim di Timor-Leste.",
-    "VoraDev 设计并开发快速、SEO 友好的网站、电商商店和定制 Web 应用。美元透明报价、在线演示，团队位于东帝汶。",
-    "VoraDev는 빠르고 SEO에 강한 웹사이트, 이커머스 스토어, 맞춤형 웹 애플리케이션을 설계하고 개발합니다. 투명한 USD 가격, 라이브 데모, 동티모르 기반 팀."
+    "Vora Labs designs and builds fast, SEO-ready websites, e-commerce stores and custom web applications. Transparent USD pricing, live demos and a team in Timor-Leste.",
+    "Vora Labs dezeña no harii website lalais no prontu ba SEO, loja online no aplikasaun web tuir ita-nia presiza. Folin transparente iha USD, demo moris no ekipa iha Timor-Leste.",
+    "A Vora Labs desenha e desenvolve websites rápidos e otimizados para SEO, lojas online e aplicações web à medida. Preços transparentes em USD, demos ao vivo e uma equipa em Timor-Leste.",
+    "Vora Labs merancang dan membangun website cepat dan ramah SEO, toko online, serta aplikasi web kustom. Harga USD transparan, demo langsung, dan tim di Timor-Leste.",
+    "Vora Labs 设计并开发快速、SEO 友好的网站、电商商店和定制 Web 应用。美元透明报价、在线演示，团队位于东帝汶。",
+    "Vora Labs는 빠르고 SEO에 강한 웹사이트, 이커머스 스토어, 맞춤형 웹 애플리케이션을 설계하고 개발합니다. 투명한 USD 가격, 라이브 데모, 동티모르 기반 팀."
   ),
-  defaultOgImage: "/brand/og-default.svg",
+  defaultOgImage: "/brand/og-default.png",
   metrics: [
     { key: "clients", value: 120, suffix: "+", label: l("Happy clients", "Kliente kontente", "Clientes satisfeitos", "Klien puas", "满意客户", "만족한 고객") },
     { key: "projects", value: 250, suffix: "+", label: l("Projects completed", "Projetu remata", "Projetos concluídos", "Proyek selesai", "完成项目", "완료된 프로젝트") },

@@ -1,4 +1,4 @@
-# VoraDev — app + PostgreSQL.
+# Vora Labs — app + PostgreSQL.
 #
 #   cp .env.example .env     # set AUTH_SECRET (required) and the other values
 #   docker compose up -d --build

@@ -21,7 +21,7 @@ export const blogPosts: BlogSeed[] = [
     category: "tech-insights",
     daysSincePublished: 9,
     readingMinutes: 6,
-    authorName: "VoraDev Team",
+    authorName: "Vora Labs Team",
     authorRole: "Engineering",
     tags: ["performance", "core web vitals", "ux"],
     title: l(
@@ -68,7 +68,7 @@ Run PageSpeed Insights on your key pages, then check the **field data** in Googl
 
 ## The business case
 
-Faster sites rank better, convert better and cost less to run. At VoraDev every project is built to score **90+ on mobile Lighthouse** and we share the report at launch.
+Faster sites rank better, convert better and cost less to run. At Vora Labs every project is built to score **90+ on mobile Lighthouse** and we share the report at launch.
 `),
   },
   {
@@ -76,7 +76,7 @@ Faster sites rank better, convert better and cost less to run. At VoraDev every 
     category: "seo",
     daysSincePublished: 24,
     readingMinutes: 7,
-    authorName: "VoraDev Team",
+    authorName: "Vora Labs Team",
     authorRole: "Marketing & SEO",
     tags: ["seo", "checklist", "local seo"],
     title: l(
@@ -128,7 +128,7 @@ Check Search Console weekly for the first month, fix errors quickly and add a ne
     category: "digital-transformation",
     daysSincePublished: 41,
     readingMinutes: 5,
-    authorName: "VoraDev Team",
+    authorName: "Vora Labs Team",
     authorRole: "Strategy",
     tags: ["strategy", "automation", "small business"],
     title: l(

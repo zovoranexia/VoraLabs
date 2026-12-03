@@ -25,7 +25,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { LogoMark } from "@/components/layout/logo";
+import { LogoMark, LogoWordmark } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -108,10 +108,11 @@ export function AdminShell({
   const sidebar = (compact: boolean) => (
     <nav aria-label="Admin" className="flex h-full flex-col">
       <div className={cn("flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-4", compact && "justify-center px-2")}>
-        <LogoMark className="size-9 shrink-0" />
+        <LogoMark className="h-8 shrink-0 text-white dark:text-white" />
         {!compact && (
-          <span className="text-lg font-extrabold tracking-tight text-white">
-            Vora<span className="text-sky-400">Dev</span> <span className="text-xs font-semibold text-slate-400">Admin</span>
+          <span className="flex items-center gap-2">
+            <LogoWordmark invert className="text-[0.8rem]" />
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">Admin</span>
           </span>
         )}
       </div>
