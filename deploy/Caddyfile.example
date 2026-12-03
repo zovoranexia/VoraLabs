@@ -1,0 +1,44 @@
+# Caddy reverse proxy for Vora Labs  →  copy to /etc/caddy/Caddyfile (domain: labs.vorakai.com — change it if you deploy elsewhere)
+#
+#   sudo cp deploy/Caddyfile.example /etc/caddy/Caddyfile
+#   sudo nano /etc/caddy/Caddyfile           # check the e-mail address
+#   sudo caddy validate --config /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+#
+# Caddy obtains and renews the Let's Encrypt certificates automatically.
+# Requirements: DNS A/AAAA records already point to this server, and ports 80 + 443 are open.
+
+{
+	# Contact for certificate expiry notices
+	email admin@vorakai.com
+}
+
+labs.vorakai.com {
+	encode zstd gzip
+
+	# Visitor attachments are limited to 10 MB by the app; leave headroom for the form fields.
+	request_body {
+		max_size 12MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	# The app listens on localhost only (APP_BIND=127.0.0.1, APP_PORT=3000).
+	# Caddy sets X-Forwarded-For/-Proto/-Host itself and discards any value sent by the client,
+	# which the app's per-IP rate limiting relies on.
+	reverse_proxy 127.0.0.1:3000 {
+		health_uri /api/health
+		health_interval 30s
+	}
+
+	log {
+		output file /var/log/caddy/voralabs.log {
+			roll_size 20MiB
+			roll_keep 10
+		}
+	}
+}

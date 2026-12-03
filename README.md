@@ -79,12 +79,15 @@ Notes
 
 ## Docker
 
+> **Deploying to a VPS?** Follow the step-by-step guide for Ubuntu 26.04 (hardening, Docker, Caddy + HTTPS, backups, updates): [`docs/panduan-instalasi-ubuntu-vps.md`](docs/panduan-instalasi-ubuntu-vps.md) (Bahasa Indonesia). Live demos (setup, adding demos, testing): [`docs/panduan-live-demos.md`](docs/panduan-live-demos.md). Helper scripts (backup, update, smoke test) live in [`deploy/`](deploy/).
+
 ```powershell
 copy .env.example .env                 # set AUTH_SECRET (openssl rand -base64 32), POSTGRES_PASSWORD, NEXT_PUBLIC_SITE_URL …
 docker compose up -d --build           # PostgreSQL + the app (migrations run automatically on start)
 docker compose --profile tools run --rm seed   # first run only: demo content + default admin
 ```
 
+- The app binds to `127.0.0.1:3000` by default (`APP_BIND`/`APP_PORT`); expose it through a reverse proxy — Docker-published ports bypass UFW.
 - The image is a multi-stage build (Next.js standalone output, non-root user, health check). `RUN_MIGRATIONS=false` skips `prisma migrate deploy` at start.
 - Uploads persist in the `voradev_storage` volume (or use `STORAGE_DRIVER=s3` with the `S3_*` variables); the database in `voradev_pgdata`.
 - `NEXT_PUBLIC_*` values are inlined at **build** time — rebuild after changing them. WhatsApp number and contact email can instead be set in the CMS without a rebuild.

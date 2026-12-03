@@ -3,6 +3,8 @@
  *   npm run test:unit
  */
 import assert from "node:assert/strict";
+import { projects as seedProjects } from "../prisma/seed-data/projects";
+import { demoSites, getDemoSite } from "../src/lib/demo-sites";
 import { passwordSchema } from "../src/lib/admin/password";
 import { bookableRange, isSlotInGrid } from "../src/lib/booking-rules";
 import { formatUsd, formatUsdRange } from "../src/lib/currency";
@@ -156,6 +158,18 @@ test("TOC headings match rendered ids (dedupe, code fences, CJK)", () => {
   const h = extractHeadings(md);
   assert.deepEqual(h.map((x) => x.id), ["whats-new", "details", "whats-new-1", "为什么"]);
   assert.equal(slugify("  Hello,  World!  "), "hello-world");
+});
+
+// ── built-in live demos ─────────────────────────────────────────────────────
+test("every seeded project has a built-in demo, and every demo is well-formed", () => {
+  for (const p of seedProjects) assert.ok(getDemoSite(p.slug), `seeded project "${p.slug}" has no demo in src/lib/demo-sites.ts`);
+  assert.equal(new Set(demoSites.map((d) => d.slug)).size, demoSites.length, "duplicate demo slug");
+  for (const d of demoSites) {
+    assert.match(d.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, `bad slug ${d.slug}`);
+    assert.ok(d.nav.length >= 3 && d.cards.length >= 3 && d.stats.length >= 3, `${d.slug}: needs ≥3 nav items, cards and stats`);
+    for (const [k, v] of Object.entries(d.pal)) assert.match(v, /^#[0-9a-fA-F]{6}$/, `${d.slug}: palette.${k} must be a #RRGGBB colour`);
+    if (d.kind === "dashboard") assert.ok(d.stats.length >= 4, `${d.slug}: dashboard shows four KPI tiles`);
+  }
 });
 
 // ── admin password policy ───────────────────────────────────────────────────

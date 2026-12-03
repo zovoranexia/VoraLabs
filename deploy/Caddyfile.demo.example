@@ -1,0 +1,33 @@
+# Caddy block for an EXTERNAL live demo (a separate app on its own subdomain) that is embedded
+# in the Vora Labs preview viewer. Append it to /etc/caddy/Caddyfile (one block per demo).
+#
+#   sudo nano /etc/caddy/Caddyfile
+#   sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# Then in the CMS (Admin → Portfolio → project → Demo URL) enter: https://demo-vektra.vorakai.com
+#
+# Why these headers:
+#   * The viewer shows the demo in an <iframe> on https://labs.vorakai.com. Browsers refuse that when the
+#     demo sends X-Frame-Options: DENY/SAMEORIGIN, so the upstream value is removed and replaced by the more
+#     precise CSP `frame-ancestors`, which only allows the Vora Labs site (and the demo itself).
+#   * X-Robots-Tag keeps demo sites out of search results (they are showcases, not products).
+#   * Use a sub-domain of the SAME registrable domain (vorakai.com) so demo logins/cookies keep working inside
+#     the iframe (same-site cookies are not blocked as "third-party").
+
+demo-vektra.vorakai.com {
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "frame-ancestors 'self' https://labs.vorakai.com"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	# Demo app listens on localhost only (see docs/panduan-live-demos.md, section 5).
+	reverse_proxy 127.0.0.1:3101 {
+		header_down -X-Frame-Options
+		health_uri /
+		health_interval 30s
+	}
+}

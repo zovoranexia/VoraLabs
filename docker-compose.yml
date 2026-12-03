@@ -40,7 +40,9 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "${APP_PORT:-3000}:3000"
+      # Localhost only by default: put a reverse proxy (Caddy/Nginx) in front for HTTPS.
+      # Docker-published ports bypass UFW, so only set APP_BIND=0.0.0.0 if you really want direct access.
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000"
     environment:
       # Inside the compose network the database host is "db" (the DATABASE_URL in .env is for local dev).
       DATABASE_URL: postgresql://voradev:${POSTGRES_PASSWORD:-voradev}@db:5432/voradev?schema=public
