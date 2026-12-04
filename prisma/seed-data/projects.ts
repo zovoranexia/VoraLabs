@@ -46,52 +46,64 @@ const f = (en: string) => l(en);
  */
 export const projects: ProjectSeed[] = [
   {
-    slug: "vektra-logistics-dashboard",
+    slug: "lorosae-express",
+    replaces: "vektra-logistics-dashboard",
     category: "logistics-saas",
     featured: true,
     sortOrder: 1,
-    daysSincePublished: 12,
-    title: "Vektra — AI Logistics & Fleet Dashboard",
+    daysSincePublished: 1,
+    title: "Lorosa'e Express — Cross-Border Bus Booking Platform",
     summary: l(
-      "A real-time fleet, warehouse and delivery control centre with AI route suggestions.",
-      "Sentru kontrola tempu real ba karreta, armazén no entrega ho sujestaun dalan husi AI.",
-      "Centro de controlo em tempo real de frota, armazém e entregas com sugestões de rota por IA.",
-      "Pusat kendali real-time untuk armada, gudang, dan pengiriman dengan saran rute berbasis AI.",
-      "实时车队、仓库与配送控制中心，提供 AI 路线建议。",
-      "AI 경로 추천을 갖춘 실시간 차량·창고·배송 관제 센터."
+      "Cross-border bus booking and operations for Timor-Leste and Indonesia: live seat map, dual USD/IDR checkout and a staff back-office.",
+      "Reserva no jestaun ônibus entre Timor-Leste no Indonézia: mapa kadeira moris, pagamentu USD/IDR no backoffice ba staff.",
+      "Reserva e gestão de autocarros transfronteiriços entre Timor-Leste e a Indonésia: mapa de lugares em direto, pagamento em USD/IDR e backoffice para o pessoal.",
+      "Pemesanan dan operasional bus lintas batas Timor-Leste dan Indonesia: peta kursi langsung, pembayaran USD/IDR, dan back-office untuk staf.",
+      "东帝汶与印度尼西亚跨境巴士订票与运营平台：实时座位图、美元/印尼盾双币结账和员工后台。",
+      "동티모르–인도네시아 국경 간 버스 예약·운영 플랫폼. 실시간 좌석도, USD/IDR 이중 결제, 직원용 백오피스를 제공합니다."
     ),
-    clientName: "Vektra Freight",
-    industry: "Logistics & supply chain",
+    clientName: "Lorosa'e Express",
+    industry: "Cross-border bus transport",
     challenge: l(
-      "Vektra Freight coordinated 140 vehicles and three warehouses with spreadsheets and phone calls. Dispatchers had no live view of deliveries, late shipments were discovered by customers first, and monthly reporting took two analysts a full week."
+      "Lorosa'e Express runs buses between Kupang, Atambua and Dili across the Mota'ain border. It needed online booking that works in two currencies and four languages, never sells the same seat twice, checks passport rules before travel, and gives staff and conductors the tools to run the border crossings."
     ),
     solution: l(
-      "We built a role-based web dashboard on Next.js and PostgreSQL with live GPS ingestion, a warehouse stock board and an AI-assisted dispatch panel that proposes re-routes when delays are detected. Scheduled reports are generated automatically and exported to CSV and PDF, and every role sees only the data it needs."
+      "We built a customer site, a staff back-office and a NestJS API on PostgreSQL and Redis. Seat holds live in Redis behind atomic locks and the database refuses double bookings. Checkout can split between USD and IDR, passport data is encrypted per field, and tickets are signed QR codes with a PDF e-ticket. Operations edit routes, fares and border times, assign buses and crew, and export manifests per border authority. In this demo the payment gateway is a simulator."
     ),
     features: [
-      f("Live fleet map with geofences and delay alerts"),
-      f("AI route suggestions based on traffic and delivery windows"),
-      f("Warehouse stock board with low-inventory warnings"),
-      f("Role-based access for dispatchers, drivers and managers"),
-      f("Automated weekly KPI reports with CSV / PDF export"),
-      f("REST API and webhooks for customer tracking links"),
+      f("Live seat map with 15-minute holds and no double booking"),
+      f("Dual-currency checkout (USD and IDR) with the exchange rate frozen per booking"),
+      f("Passport upload with the 6-month rule and encrypted personal data"),
+      f("Signed QR e-ticket with PDF download, cancellation and rescheduling"),
+      f("Back-office: route, fare and border-time editor, bus and crew assignment, manifests per border authority"),
+      f("Loket point of sale for walk-in customers and a full audit log"),
+      f("Four languages (English, Tetun, Portuguese, Indonesian) with WITA / TLT times"),
     ],
     results: [
-      { value: "-31%", label: l("Late deliveries") },
-      { value: "-22%", label: l("Fuel cost per route") },
-      { value: "5 days → 1 hour", label: l("Monthly reporting time") },
+      { value: "4", label: l("Languages") },
+      { value: "2", label: l("Currencies (USD / IDR)") },
+      { value: "5", label: l("Staff roles") },
     ],
-    priceUsd: 6800,
-    deliveryDays: 75,
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Docker"],
-    tags: ["dashboard", "logistics", "saas", "ai", "real-time"],
-    perfScore: 96,
-    accessibilityScore: 98,
-    seoScore: 100,
-    bestPracticesScore: 100,
-    lcpMs: 1300,
-    clsScore: 0.01,
-    inpMs: 110,
+    priceUsd: 4900,
+    deliveryDays: 84,
+    techStack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "PostGIS", "Redis", "Docker"],
+    tags: ["booking", "transport", "multi-currency", "backoffice", "pwa"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs (WAIT_MS=12000: the landing page has an intro loader).
+    imageExt: "webp",
+    demoUrl: "https://travel1.vorakai.com",
+    // The staff back-office is a separate site; these accounts are created by deploy/demos/lorosae-express/create-demo-users.sh.
+    demoLogins: [
+      { label: "Admin · travel1-admin.vorakai.com", username: "admin@lorosae.test", password: "admin12345" },
+      { label: "User · travel1-admin.vorakai.com", username: "user@lorosae.test", password: "user12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://travel1.vorakai.com are entered
+    // (CMS → Portfolio → Lorosa'e Express → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
   },
   {
     slug: "brew-and-bubble",

@@ -32,13 +32,6 @@ const lines = (x, y, widths, h, gap, fill, rx = 4) => widths.map((w, i) => rect(
 // ── project specs ────────────────────────────────────────────────────────────
 const projects = [
   {
-    slug: "vektra-logistics-dashboard", brand: "Vektra", kind: "dashboard",
-    pal: { bg: "#0B1220", surface: "#131C2E", ink: "#E6EDF7", muted: "#7B8BA5", accent: "#22D3EE", accent2: "#8B5CF6", line: "#1F2B42" },
-    nav: ["Fleet", "Warehouses", "Routes", "Reports"], cta: "Live view",
-    head: ["AI logistics &", "fleet control"], sub: "Track every vehicle, parcel and warehouse in real time.",
-    cards: [["Active vehicles", "132"], ["On-time rate", "96.4%"], ["Open orders", "1,284"], ["Fuel saved", "22%"]],
-  },
-  {
     slug: "pixelhaus-creative-agency", brand: "Pixelhaus", kind: "agency",
     pal: { bg: "#FFFFFF", surface: "#F4F4F5", ink: "#0A0A0A", muted: "#71717A", accent: "#FF3D6E", accent2: "#6C4DFF", line: "#E4E4E7" },
     nav: ["Work", "Studio", "Awards", "Contact"], cta: "Start a project",
@@ -327,8 +320,8 @@ for (const c of covers) {
 }
 
 // ── logos ────────────────────────────────────────────────────────────────────
-const clientColors = { "vektra-freight": "#0891B2", "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
-const clientNames = { "vektra-freight": "VEKTRA", "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
+const clientColors = { "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
+const clientNames = { "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
 for (const [slug, color] of Object.entries(clientColors)) {
   const name = clientNames[slug];
   write(`logos/clients/${slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="260" height="72" role="img" aria-label="${esc(name)}">${rect(8, 18, 36, 36, color, 10)}${rect(18, 28, 16, 16, "#fff", 4, 'opacity=".9"')}${text(56, 46, name, 26, color, 800, "start", 'letter-spacing="-.5"')}</svg>`);

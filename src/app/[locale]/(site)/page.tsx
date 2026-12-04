@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return buildPageMetadata({ key: "home", locale, path: "", description: t("siteDescription") });
 }
 
-const FALLBACK_DESKTOP = "/projects/vektra-logistics-dashboard/desktop.svg";
-const FALLBACK_MOBILE = "/projects/vektra-logistics-dashboard/mobile.svg";
+const FALLBACK_DESKTOP = "/projects/marketly-fashion-store/desktop.svg";
+const FALLBACK_MOBILE = "/projects/marketly-fashion-store/mobile.svg";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

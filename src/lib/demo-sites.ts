@@ -51,37 +51,6 @@ const light = (o: Omit<DemoPalette, "onAccent"> & { onAccent?: string }): DemoPa
 
 export const demoSites: DemoConfig[] = [
   {
-    slug: "vektra-logistics-dashboard",
-    brand: "Vektra",
-    kind: "dashboard",
-    pal: light({ bg: "#0B1220", surface: "#131C2E", ink: "#E6EDF7", muted: "#7B8BA5", accent: "#22D3EE", accent2: "#8B5CF6", line: "#1F2B42", onAccent: "#04212B" }),
-    nav: ["Overview", "Live map", "Fleet", "Warehouses", "Routes", "Reports"],
-    cta: "Live view",
-    eyebrow: "Operations overview",
-    headline: "Good morning, Rafael",
-    sub: "132 vehicles active · 3 warehouses online · 2 delay alerts",
-    primaryCta: "New dispatch",
-    secondaryCta: "Export report",
-    stats: [
-      { value: "132", label: "Active vehicles" },
-      { value: "96.4%", label: "On-time rate" },
-      { value: "1,284", label: "Open orders" },
-      { value: "-22%", label: "Fuel per route" },
-    ],
-    sectionTitle: "Recent shipments",
-    cards: [
-      { title: "VX-4810", text: "Dili → Baucau", meta: "A. Soares · 14:20 · On time" },
-      { title: "VX-4811", text: "Dili → Maliana", meta: "M. Costa · 15:05 · Loading" },
-      { title: "VX-4812", text: "Baucau → Lospalos", meta: "J. Pires · 16:40 · Delayed" },
-      { title: "VX-4813", text: "Dili → Same", meta: "L. Ximenes · 17:10 · On time" },
-    ],
-    aboutTitle: "AI route suggestions",
-    aboutText: "Traffic and delivery windows are analysed continuously. When a delay is detected, Vektra proposes a re-route and notifies the customer automatically.",
-    bandTitle: "Ready to dispatch?",
-    bandCta: "Open dispatch panel",
-    footerNote: "Vektra Freight · Fleet & warehouse control",
-  },
-  {
     slug: "pixelhaus-creative-agency",
     brand: "Pixelhaus",
     kind: "content",

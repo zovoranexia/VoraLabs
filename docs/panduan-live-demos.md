@@ -1,6 +1,6 @@
 # Panduan Instalasi, Konfigurasi & Pengujian Live Demos (Portofolio)
 
-Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Vektra dashboard, Marketly, Pixelhaus, dll.; plus Brew & Bubble dan Kafe Atsabe sebagai demo sungguhan di `cafe1` dan `cafe2`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
+Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Marketly, Pixelhaus, Daily Meridian, dll.; plus Brew & Bubble, Kafe Atsabe, dan Lorosa'e Express sebagai demo sungguhan di `cafe1`, `cafe2`, dan `travel1`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
 
 Panduan ini melengkapi [`panduan-instalasi-ubuntu-vps.md`](panduan-instalasi-ubuntu-vps.md). Domain contoh: **`labs.vorakai.com`**.
 
@@ -36,11 +36,10 @@ Kartu portofolio ──[DEMO]──▶ /{bahasa}/portfolio/{slug}/preview      (
 
 ### Apa yang sebenarnya ada di demo bawaan (jujur soal batasnya)
 
-Delapan demo bawaan adalah **situs tiruan responsif yang dirender server** dari konfigurasi di `src/lib/demo-sites.ts`. Mereka **tidak** punya database, login, atau data langsung: tombol bersifat dekoratif (`href="#"`), angka dan grafik di dashboard Vektra adalah **contoh statis**. Tujuannya: memperlihatkan desain, tata letak, dan responsivitas. Jika Anda butuh dashboard yang benar-benar bisa dipakai (login, filter, data berubah), gunakan [Bagian 5](#5-demo-fungsional-sebagai-aplikasi-terpisah-subdomain).
+Lima demo bawaan di bawah adalah **situs tiruan responsif yang dirender server** dari konfigurasi di `src/lib/demo-sites.ts`. Mereka **tidak** punya database, login, atau data langsung: tombol bersifat dekoratif (`href="#"`) dan angka di dalamnya adalah **contoh statis**. Tiga proyek lain (Brew & Bubble di `cafe1`, Kafe Atsabe di `cafe2`, Lorosa'e Express di `travel1`) adalah **aplikasi sungguhan** di subdomain sendiri. Tujuannya: memperlihatkan desain, tata letak, dan responsivitas. Jika Anda butuh dashboard yang benar-benar bisa dipakai (login, filter, data berubah), gunakan [Bagian 5](#5-demo-fungsional-sebagai-aplikasi-terpisah-subdomain).
 
 | Proyek | Slug / alamat demo | Jenis tampilan |
 |---|---|---|
-| Vektra — AI Logistics & Fleet Dashboard | `/demo/vektra-logistics-dashboard` | `dashboard` (sidebar, KPI, grafik, tabel) |
 | Pixelhaus — Creative Agency | `/demo/pixelhaus-creative-agency` | `content` |
 | Marketly — Fashion E-Commerce | `/demo/marketly-fashion-store` | `store` (grid produk) |
 | Daily Meridian — News & Magazine | `/demo/daily-meridian-news-magazine` | `content` |
@@ -70,10 +69,10 @@ Contoh keluaran yang diharapkan (ringkas):
 ```
 Live demos (portfolio projects)
   ✔ 8 published project(s) in the sitemap
-  vektra-logistics-dashboard
+  pixelhaus-creative-agency
   ✔ case study page (200)
   ✔ live preview viewer (200)
-  ✔ built-in demo /demo/vektra-logistics-dashboard (200)
+  ✔ built-in demo /demo/pixelhaus-creative-agency (200)
   ✔ embeddable by this site only (X-Frame-Options: SAMEORIGIN)
   ✔ noindex (not shown in search engines)
   ✔ responsive viewport meta tag present
@@ -357,7 +356,7 @@ Cek gulir horizontal cepat (Console DevTools): `document.documentElement.scrollW
 
 ```bash
 # butuh Chrome terpasang; hasil HTML dibuka di browser
-npx lighthouse https://labs.vorakai.com/demo/vektra-logistics-dashboard --form-factor=mobile --output=html --output-path=./lh-vektra.html
+npx lighthouse https://labs.vorakai.com/demo/pixelhaus-creative-agency --form-factor=mobile --output=html --output-path=./lh-pixelhaus.html
 npx lighthouse https://labs.vorakai.com/demo/marketly-fashion-store --preset=desktop --output=html --output-path=./lh-marketly.html
 ```
 
@@ -371,7 +370,7 @@ Hanya terhadap server **Anda sendiri**, di luar jam sibuk, dan **jangan** menemb
 
 ```bash
 npx autocannon -c 20 -d 20 https://labs.vorakai.com/en
-npx autocannon -c 20 -d 20 https://labs.vorakai.com/demo/vektra-logistics-dashboard
+npx autocannon -c 20 -d 20 https://labs.vorakai.com/demo/pixelhaus-creative-agency
 docker stats --no-stream          # pantau CPU/RAM selama uji (di VPS)
 ```
 
@@ -382,7 +381,7 @@ Acuan awal: tidak ada error 5xx dan latensi p99 wajar. Uji ini hanya sanity chec
 1. **Demo bawaan tidak boleh bisa dibingkai situs lain.** Di komputer Anda, simpan sebagai `test-frame.html`, lalu buka lewat `file://` atau `python -m http.server`:
 
    ```html
-   <iframe src="https://labs.vorakai.com/demo/vektra-logistics-dashboard" width="600" height="400"></iframe>
+   <iframe src="https://labs.vorakai.com/demo/pixelhaus-creative-agency" width="600" height="400"></iframe>
    ```
 
    Iframe harus **kosong/ditolak** (konsol: *refused to display … X-Frame-Options*). Itu bukti perlindungan clickjacking bekerja.

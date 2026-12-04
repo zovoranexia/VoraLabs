@@ -13,21 +13,6 @@ export interface TestimonialSeed {
 
 export const testimonials: TestimonialSeed[] = [
   {
-    authorName: "Rafael Gusmão",
-    jobTitle: l("Operations Director", "Diretór Operasaun", "Diretor de Operações", "Direktur Operasional", "运营总监", "운영 이사"),
-    company: "Vektra Freight",
-    rating: 5,
-    projectSlug: "vektra-logistics-dashboard",
-    quote: l(
-      "For the first time we see every truck and every parcel live. Late deliveries dropped by almost a third in two months.",
-      "Dala uluk ami haree karreta no pakote hotu tempu real. Entrega tarde menus besik tersu ida iha fulan rua.",
-      "Pela primeira vez vemos todos os camiões e encomendas em direto. Os atrasos caíram quase um terço em dois meses.",
-      "Untuk pertama kalinya kami melihat setiap truk dan paket secara langsung. Keterlambatan turun hampir sepertiga dalam dua bulan.",
-      "我们第一次能实时看到每辆货车和每个包裹。两个月内延误减少了近三分之一。",
-      "처음으로 모든 트럭과 소포를 실시간으로 볼 수 있게 되었습니다. 두 달 만에 지연이 거의 3분의 1 줄었습니다."
-    ),
-  },
-  {
     authorName: "Chen Wei Lin",
     jobTitle: l("Founder & Creative Director", "Fundadór no Diretór Kriativu", "Fundador e Diretor Criativo", "Pendiri & Direktur Kreatif", "创始人兼创意总监", "창업자 겸 크리에이티브 디렉터"),
     company: "Pixelhaus Studio",
