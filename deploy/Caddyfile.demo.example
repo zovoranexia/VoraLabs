@@ -25,9 +25,10 @@ demo-vektra.vorakai.com {
 	}
 
 	# Demo app listens on localhost only (see docs/panduan-live-demos.md, section 5).
+	# No `health_uri` here on purpose: Caddy only treats 2xx as healthy, and a Next.js app that redirects "/" to
+	# "/en" (307) would be marked unhealthy → 503 "no upstreams available". If you add one, point it at a path that
+	# answers 200 directly (e.g. /en or /api/health) and test it with curl first.
 	reverse_proxy 127.0.0.1:3101 {
 		header_down -X-Frame-Options
-		health_uri /
-		health_interval 30s
 	}
 }

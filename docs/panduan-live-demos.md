@@ -1,6 +1,6 @@
 # Panduan Instalasi, Konfigurasi & Pengujian Live Demos (Portofolio)
 
-Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Vektra dashboard, Aldermont, Marketly, Kafé Ramelau, dll.) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
+Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Vektra dashboard, Marketly, Pixelhaus, dll.; plus Brew & Bubble dan Kafe Atsabe sebagai demo sungguhan di `cafe1` dan `cafe2`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
 
 Panduan ini melengkapi [`panduan-instalasi-ubuntu-vps.md`](panduan-instalasi-ubuntu-vps.md). Domain contoh: **`labs.vorakai.com`**.
 
@@ -44,7 +44,6 @@ Delapan demo bawaan adalah **situs tiruan responsif yang dirender server** dari 
 | Pixelhaus — Creative Agency | `/demo/pixelhaus-creative-agency` | `content` |
 | Marketly — Fashion E-Commerce | `/demo/marketly-fashion-store` | `store` (grid produk) |
 | Daily Meridian — News & Magazine | `/demo/daily-meridian-news-magazine` | `content` |
-| Kafé Ramelau — Timorese Coffee Brand | `/demo/kafe-ramelau-coffee-brand` | `content` |
 | Nexora Group — Corporate & Client Portal | `/demo/nexora-corporate-web-app` | `content` |
 | Lorosa'e Academy — Online School | `/demo/lorosae-academy-online-school` | `content` |
 
@@ -260,11 +259,11 @@ demo-vektra.vorakai.com {
 
 	reverse_proxy 127.0.0.1:3101 {
 		header_down -X-Frame-Options
-		health_uri /
-		health_interval 30s
 	}
 }
 ```
+
+> **Jangan pasang `health_uri` di blok demo.** Caddy menganggap backend sehat hanya jika membalas **2xx**. Aplikasi Next.js dengan prefiks bahasa mengalihkan `/` ke `/en` (307), sehingga health check `/` membuat Caddy menandai backend "tidak sehat" dan membalas **503** (`no upstreams available`), padahal aplikasinya jalan. Jika tetap ingin health check, arahkan ke path yang langsung membalas 200, misalnya `health_uri /en` atau `/api/health`, dan uji dulu dengan `curl -sI http://127.0.0.1:310X/path`.
 
 ```bash
 sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy

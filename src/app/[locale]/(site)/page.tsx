@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const FALLBACK_DESKTOP = "/projects/vektra-logistics-dashboard/desktop.svg";
-const FALLBACK_MOBILE = "/projects/kafe-ramelau-coffee-brand/mobile.svg";
+const FALLBACK_MOBILE = "/projects/vektra-logistics-dashboard/mobile.svg";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

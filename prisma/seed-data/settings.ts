@@ -38,7 +38,6 @@ export const clientLogos = [
   { name: "Pixelhaus Studio", slug: "pixelhaus-studio" },
   { name: "Marketly Fashion", slug: "marketly-fashion" },
   { name: "Daily Meridian", slug: "daily-meridian" },
-  { name: "Kafé Ramelau", slug: "kafe-ramelau" },
   { name: "Nexora Group", slug: "nexora-group" },
   { name: "Lorosa'e Academy", slug: "lorosae-academy" },
 ] as const;

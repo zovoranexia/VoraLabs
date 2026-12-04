@@ -60,13 +60,6 @@ const projects = [
     cards: [["Business", "Ports expand capacity"], ["Tech", "The quiet AI boom"], ["Culture", "Festival returns"], ["World", "Summit outcomes"]],
   },
   {
-    slug: "kafe-ramelau-coffee-brand", brand: "Kafé Ramelau", kind: "coffee",
-    pal: { bg: "#FBF3E8", surface: "#FFFFFF", ink: "#2B1A10", muted: "#7A6552", accent: "#B4561B", accent2: "#3F6B4A", line: "#EBDCC6" },
-    nav: ["Menu", "Our beans", "Wholesale", "Visit"], cta: "Order pick-up",
-    head: ["Timor's coffee,", "roasted with care."], sub: "Single-origin beans from the slopes of Ramelau.",
-    cards: [["Flat white", "$3.50"], ["Cold brew", "$4.00"], ["Pastel de nata", "$2.20"]],
-  },
-  {
     slug: "nexora-corporate-web-app", brand: "Nexora", kind: "corporate",
     pal: { bg: "#FFFFFF", surface: "#F1F5F9", ink: "#0F172A", muted: "#64748B", accent: "#0EA5E9", accent2: "#0F172A", line: "#E2E8F0" },
     nav: ["Services", "Insights", "About", "Client portal"], cta: "Contact",
@@ -334,8 +327,8 @@ for (const c of covers) {
 }
 
 // ── logos ────────────────────────────────────────────────────────────────────
-const clientColors = { "vektra-freight": "#0891B2", "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "kafe-ramelau": "#B4561B", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
-const clientNames = { "vektra-freight": "VEKTRA", "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "kafe-ramelau": "Kafé Ramelau", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
+const clientColors = { "vektra-freight": "#0891B2", "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
+const clientNames = { "vektra-freight": "VEKTRA", "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
 for (const [slug, color] of Object.entries(clientColors)) {
   const name = clientNames[slug];
   write(`logos/clients/${slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="260" height="72" role="img" aria-label="${esc(name)}">${rect(8, 18, 36, 36, color, 10)}${rect(18, 28, 16, 16, "#fff", 4, 'opacity=".9"')}${text(56, 46, name, 26, color, 800, "start", 'letter-spacing="-.5"')}</svg>`);

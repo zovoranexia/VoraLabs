@@ -58,21 +58,6 @@ export const testimonials: TestimonialSeed[] = [
     ),
   },
   {
-    authorName: "Joaquim Pires",
-    jobTitle: l("Owner & Head Roaster", "Na'in no Xefe Torrefasaun", "Proprietário e Mestre Torrador", "Pemilik & Kepala Roaster", "店主兼烘焙师", "대표 겸 수석 로스터"),
-    company: "Kafé Ramelau",
-    rating: 5,
-    projectSlug: "kafe-ramelau-coffee-brand",
-    quote: l(
-      "Our story finally has a home online. Fourteen cafés asked for wholesale pricing within two months.",
-      "Ami-nia istória hetan uma iha online. Kafé 14 husu folin atakadu iha fulan rua laran.",
-      "A nossa história finalmente tem casa online. Catorze cafés pediram preços grossistas em dois meses.",
-      "Kisah kami akhirnya punya rumah di internet. Empat belas kafe meminta harga grosir dalam dua bulan.",
-      "我们的故事终于有了线上的家。两个月内就有十四家咖啡馆询问批发价格。",
-      "저희의 이야기가 드디어 온라인에 자리 잡았습니다. 두 달 만에 14개 카페가 도매 가격을 문의했습니다."
-    ),
-  },
-  {
     authorName: "Park Min-jun",
     jobTitle: l("Head of Digital", "Xefe Dijitál", "Responsável Digital", "Kepala Digital", "数字化负责人", "디지털 총괄"),
     company: "Nexora Group",

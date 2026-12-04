@@ -40,6 +40,8 @@ if (!browserPath) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Time to wait after `load` for fonts, images and entrance animations. Raise it for sites with a preloader (WAIT_MS=12000). */
+const WAIT_MS = Number(process.env.WAIT_MS ?? 6000);
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "projects", slug);
 mkdirSync(outDir, { recursive: true });
 const work = mkdtempSync(join(tmpdir(), "demo-shots-"));
@@ -104,7 +106,7 @@ async function capture(client, { url, width, height, scale, mobile }) {
   await loaded;
   // Fonts, hero images and entrance animations (framer-motion etc.) need a moment after `load`.
   await client.send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => true)", awaitPromise: true });
-  await sleep(6000);
+  await sleep(WAIT_MS);
   const { data } = await client.send("Page.captureScreenshot", { format: "png" });
   return Buffer.from(data, "base64");
 }

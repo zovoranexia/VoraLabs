@@ -295,51 +295,59 @@ export const projects: ProjectSeed[] = [
     inpMs: 100,
   },
   {
-    slug: "kafe-ramelau-coffee-brand",
+    slug: "kafe-atsabe",
+    replaces: "kafe-ramelau-coffee-brand",
     category: "fnb",
     featured: true,
     sortOrder: 6,
-    daysSincePublished: 40,
-    title: "Kafé Ramelau — Timorese Coffee Brand",
+    daysSincePublished: 2,
+    title: "Kafe Atsabe — Specialty Coffee Brand & Backoffice",
     summary: l(
-      "A warm brand site with menu, online ordering and a wholesale enquiry flow for cafés.",
-      "Site marka manas ho menu, pedidu online no fluxu pedidu atakadu ba kafé sira.",
-      "Um site de marca acolhedor com menu, encomendas online e um fluxo de pedidos grossistas para cafés.",
-      "Situs merek yang hangat dengan menu, pemesanan online, dan alur permintaan grosir untuk kafe.",
-      "温暖的品牌网站，包含菜单、在线点单和面向咖啡馆的批发询价流程。",
-      "메뉴, 온라인 주문, 카페 대상 도매 문의 흐름을 갖춘 따뜻한 브랜드 사이트."
+      "A scroll-driven coffee-pour brand site in 13 languages, with a NestJS API and a role-based backoffice.",
+      "Sítiu marka ho animasaun kafé ne'ebé muda tuir scroll, iha lian 13, ho API NestJS no backoffice tuir papél.",
+      "Um site de marca com animação de café controlada pelo scroll, em 13 idiomas, com API NestJS e backoffice por perfis.",
+      "Situs merek dengan animasi tuang kopi yang mengikuti gulir, dalam 13 bahasa, dengan API NestJS dan backoffice berbasis peran.",
+      "随滚动播放咖啡冲泡动画的品牌网站，支持 13 种语言，配备 NestJS API 和基于角色的后台。",
+      "스크롤에 맞춰 커피를 따르는 애니메이션의 브랜드 사이트. 13개 언어, NestJS API, 역할 기반 백오피스를 갖췄습니다."
     ),
-    clientName: "Kafé Ramelau",
-    industry: "Coffee roaster & café",
+    clientName: "Kafe Atsabe",
+    industry: "Specialty coffee",
     challenge: l(
-      "Kafé Ramelau roasts single-origin Timorese beans but relied on a social page. Café owners could not find wholesale pricing and walk-in customers could not see the menu or opening hours."
+      "Kafe Atsabe sells original specialty coffee from the Atsabe highlands of Timor-Leste. It needed a brand site that tells that story with a memorable first impression, speaks to visitors in their own language, shows live opening hours on Dili time, and lets the team update the menu, events and locations without a developer."
     ),
     solution: l(
-      "We built a story-led brand site with an interactive menu, pick-up ordering, an origin map of the growing regions and a wholesale price-list request form. Content is edited in a simple CMS and the site is fully bilingual."
+      "We built a Next.js site whose landing page scrubs a coffee-pour animation with scroll (199 pre-rendered WebP frames, with a still fallback for reduced motion). Behind it, a NestJS API with PostgreSQL and Redis powers a role-based backoffice for the menu, events, locations, services, translations and customer enquiries. Every time is shown in Asia/Dili (UTC+9) and the whole site is available in 13 languages."
     ),
     features: [
-      f("Interactive menu with allergen and dietary tags"),
-      f("Pick-up ordering with time-slot selection"),
-      f("Origin story and coffee-region map"),
-      f("Wholesale enquiry and price-list request flow"),
-      f("Bilingual content with WhatsApp ordering shortcut"),
+      f("Scroll-driven coffee-pour hero with a reduced-motion fallback"),
+      f("13 languages with automatic browser language detection"),
+      f("Live Open now / Closed badge on Dili time"),
+      f("Menu, events, locations and business pages managed in the backoffice"),
+      f("Role-based access (Super admin, Admin, Editor, Support, Viewer) with an audit log"),
+      f("Secure API: rotating refresh tokens in Redis, rate limits and validated uploads"),
     ],
     results: [
-      { value: "+86%", label: l("Online orders (first quarter)") },
-      { value: "14", label: l("New wholesale accounts in 60 days") },
-      { value: "1.1s", label: l("Largest Contentful Paint on 4G") },
+      { value: "13", label: l("Languages") },
+      { value: "199", label: l("Frames in the hero animation") },
+      { value: "5", label: l("Backoffice roles") },
     ],
-    priceUsd: 1450,
-    deliveryDays: 21,
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-    tags: ["coffee", "restaurant", "ordering", "brand"],
-    perfScore: 99,
-    accessibilityScore: 100,
-    seoScore: 100,
-    bestPracticesScore: 100,
-    lcpMs: 1100,
-    clsScore: 0.0,
-    inpMs: 80,
+    priceUsd: 5200,
+    deliveryDays: 63,
+    techStack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker"],
+    tags: ["coffee", "brand", "backoffice", "multilingual", "animation"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs (WAIT_MS=12000: the hero has a preloader).
+    imageExt: "webp",
+    demoUrl: "https://cafe2.vorakai.com",
+    // Add demo accounts in the CMS (Portfolio → Kafe Atsabe → Demo logins) or here as `demoLogins`.
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://cafe2.vorakai.com are entered
+    // (CMS → Portfolio → Kafe Atsabe → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
   },
   {
     slug: "nexora-corporate-web-app",
