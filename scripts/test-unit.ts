@@ -38,20 +38,20 @@ test("USD formatting is consistent", () => {
 // ── pricing ─────────────────────────────────────────────────────────────────
 test("base packages match the advertised starting prices", () => {
   assert.equal(calculateEstimate({ type: "LANDING_PAGE", pages: 1, addons: [], priority: "STANDARD" }).totalUsd, 499);
-  assert.equal(calculateEstimate({ type: "COMPANY_PROFILE", pages: 8, addons: [], priority: "STANDARD" }).totalUsd, 1250);
+  assert.equal(calculateEstimate({ type: "COMPANY_PROFILE", pages: 8, addons: [], priority: "STANDARD" }).totalUsd, 790);
   assert.equal(calculateEstimate({ type: "ECOMMERCE", pages: 10, addons: [], priority: "STANDARD" }).totalUsd, 3200);
-  assert.equal(calculateEstimate({ type: "CUSTOM_WEB_APP", pages: 10, addons: [], priority: "STANDARD" }).totalUsd, 6500);
+  assert.equal(calculateEstimate({ type: "CUSTOM_WEB_APP", pages: 10, addons: [], priority: "STANDARD" }).totalUsd, 3900);
 });
 
 test("extra pages, add-ons and express surcharge", () => {
   const r = calculateEstimate({ type: "COMPANY_PROFILE", pages: 12, addons: ["i18n", "seo"], priority: "EXPRESS" });
   assert.equal(r.extraPages, 4);
-  assert.equal(r.extraPagesUsd, 360);
+  assert.equal(r.extraPagesUsd, 240);
   assert.equal(r.addonsUsd, 700);
-  assert.equal(r.expressUsd, 693); // 30% of 2,310
-  assert.equal(r.totalUsd, 3003);
-  assert.equal(r.minUsd, 2700);
-  assert.equal(r.maxUsd, 3600);
+  assert.equal(r.expressUsd, 519); // 30% of 1,730
+  assert.equal(r.totalUsd, 2249);
+  assert.equal(r.minUsd, 2000);
+  assert.equal(r.maxUsd, 2700);
   assert.deepEqual([r.minDays, r.maxDays], [14, 24]);
 });
 

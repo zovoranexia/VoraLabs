@@ -29,9 +29,9 @@ interface TypeConfig {
 
 export const TYPE_CONFIG: Record<WebsiteTypeKey, TypeConfig> = {
   LANDING_PAGE: { base: 499, includedPages: 1, extraPageUsd: 120, minDays: 5, maxDays: 10, includedAddons: [] },
-  COMPANY_PROFILE: { base: 1250, includedPages: 8, extraPageUsd: 90, minDays: 14, maxDays: 28, includedAddons: [] },
+  COMPANY_PROFILE: { base: 790, includedPages: 8, extraPageUsd: 60, minDays: 14, maxDays: 28, includedAddons: [] },
   ECOMMERCE: { base: 3200, includedPages: 10, extraPageUsd: 110, minDays: 28, maxDays: 42, includedAddons: ["payment", "cms"] },
-  CUSTOM_WEB_APP: { base: 6500, includedPages: 10, extraPageUsd: 250, minDays: 42, maxDays: 90, includedAddons: ["cms"] },
+  CUSTOM_WEB_APP: { base: 3900, includedPages: 10, extraPageUsd: 150, minDays: 42, maxDays: 90, includedAddons: ["cms"] },
 };
 
 export const ADDON_CONFIG: Record<AddonKey, { usd: number; days: number }> = {
