@@ -54,7 +54,7 @@ export function CaseStudyBanner({
     };
   }, [open, step]);
 
-  const isMobileShot = (src: string) => src.endsWith("mobile.svg");
+  const isMobileShot = (src: string) => /mobile\.\w+$/.test(src);
 
   return (
     <div>

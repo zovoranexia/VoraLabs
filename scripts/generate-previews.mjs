@@ -39,13 +39,6 @@ const projects = [
     cards: [["Active vehicles", "132"], ["On-time rate", "96.4%"], ["Open orders", "1,284"], ["Fuel saved", "22%"]],
   },
   {
-    slug: "aldermont-luxury-real-estate", brand: "Aldermont", kind: "realestate",
-    pal: { bg: "#FBF8F3", surface: "#FFFFFF", ink: "#1A2233", muted: "#6B7385", accent: "#B8893A", accent2: "#1F3A5F", line: "#E8E0D2" },
-    nav: ["Buy", "Rent", "Neighbourhoods", "Agents"], cta: "Book viewing",
-    head: ["Homes, drawn", "to measure."], sub: "Luxury residences with map search and virtual tours.",
-    cards: [["The Meridian Villa", "$1.85M"], ["Harbour Penthouse", "$2.40M"], ["Garden Estate", "$1.20M"]],
-  },
-  {
     slug: "pixelhaus-creative-agency", brand: "Pixelhaus", kind: "agency",
     pal: { bg: "#FFFFFF", surface: "#F4F4F5", ink: "#0A0A0A", muted: "#71717A", accent: "#FF3D6E", accent2: "#6C4DFF", line: "#E4E4E7" },
     nav: ["Work", "Studio", "Awards", "Contact"], cta: "Start a project",
@@ -341,8 +334,8 @@ for (const c of covers) {
 }
 
 // ── logos ────────────────────────────────────────────────────────────────────
-const clientColors = { "vektra-freight": "#0891B2", "aldermont-estates": "#B8893A", "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "kafe-ramelau": "#B4561B", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
-const clientNames = { "vektra-freight": "VEKTRA", "aldermont-estates": "Aldermont", "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "kafe-ramelau": "Kafé Ramelau", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
+const clientColors = { "vektra-freight": "#0891B2", "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "kafe-ramelau": "#B4561B", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
+const clientNames = { "vektra-freight": "VEKTRA", "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "kafe-ramelau": "Kafé Ramelau", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
 for (const [slug, color] of Object.entries(clientColors)) {
   const name = clientNames[slug];
   write(`logos/clients/${slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="260" height="72" role="img" aria-label="${esc(name)}">${rect(8, 18, 36, 36, color, 10)}${rect(18, 28, 16, 16, "#fff", 4, 'opacity=".9"')}${text(56, 46, name, 26, color, 800, "start", 'letter-spacing="-.5"')}</svg>`);

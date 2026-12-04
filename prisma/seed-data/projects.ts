@@ -26,6 +26,14 @@ export interface ProjectSeed {
   lcpMs: number;
   clsScore: number;
   inpMs: number;
+  /** Preview file type under /public/projects/<slug>/ (default "svg" = generated mockups; "webp" = real screenshots). */
+  imageExt?: "svg" | "webp";
+  /** Live demo URL. Default: the built-in demo at /demo/<slug>. */
+  demoUrl?: string;
+  /** Public demo accounts shown beside the live demo. */
+  demoLogins?: { label: string; username: string; password: string }[];
+  /** Slug of an older seeded project this one replaces: an existing row with that slug is renamed instead of duplicated. */
+  replaces?: string;
 }
 
 const f = (en: string) => l(en);
@@ -86,52 +94,63 @@ export const projects: ProjectSeed[] = [
     inpMs: 110,
   },
   {
-    slug: "aldermont-luxury-real-estate",
-    category: "property",
+    slug: "brew-and-bubble",
+    replaces: "aldermont-luxury-real-estate",
+    category: "fnb",
     featured: true,
     sortOrder: 2,
-    daysSincePublished: 30,
-    title: "Aldermont Residences — Luxury Real Estate Portal",
+    daysSincePublished: 5,
+    title: "Brew & Bubble — Boba Tea & Coffee Ordering Platform",
     summary: l(
-      "A premium property portal with map search, virtual tours and instant viewing requests.",
-      "Portál imóvel premium ho buka iha mapa, tur virtuál no pedidu vizita lalais.",
-      "Um portal imobiliário premium com pesquisa em mapa, visitas virtuais e pedidos de visita imediatos.",
-      "Portal properti premium dengan pencarian peta, tur virtual, dan permintaan kunjungan instan.",
-      "高端房产门户，支持地图搜索、虚拟看房和即时预约看房。",
-      "지도 검색, 가상 투어, 즉시 방문 요청을 지원하는 프리미엄 부동산 포털."
+      "An online ordering platform and backoffice for a boba tea and coffee brand, with local payments and live order tracking.",
+      "Plataforma enkomenda online no backoffice ba marka boba tea no kafé, ho pagamentu lokál no hare orden tuir tempu real.",
+      "Plataforma de encomendas online e backoffice para uma marca de chá de bolhas e café, com pagamentos locais e acompanhamento de pedidos em tempo real.",
+      "Platform pemesanan online dan backoffice untuk merek boba tea dan kopi, dengan pembayaran lokal dan pelacakan pesanan real-time.",
+      "为珍珠奶茶与咖啡品牌打造的在线点单平台及后台，支持本地支付与订单实时跟踪。",
+      "버블티·커피 브랜드를 위한 온라인 주문 플랫폼과 백오피스. 현지 결제와 실시간 주문 추적을 지원합니다."
     ),
-    clientName: "Aldermont Estates",
-    industry: "Luxury real estate",
+    clientName: "Brew & Bubble",
+    industry: "Boba tea & coffee",
     challenge: l(
-      "Aldermont's old website listed properties as photo galleries without filters. Buyers abroad could not judge locations, and agents lost warm leads because viewing requests arrived by email hours later."
+      "Brew & Bubble is a boba tea and coffee brand in Timor-Leste. It needed to take online orders with the payment methods its customers actually use — BNCTL bank transfer, Mosan and T-Pay — and to confirm every payment before a single drink is made, with pickup times that follow Dili time."
     ),
     solution: l(
-      "We designed an editorial-style portal with map-based search, advanced filters, 360° tour embeds and a one-tap viewing scheduler that routes requests to the right agent through WhatsApp and email. Listings are managed in a custom CMS and published in three languages."
+      "We built a Next.js ordering storefront and backoffice on PostgreSQL. Customers customise their drinks, choose pickup or delivery in Dili-time slots, pay by bank transfer or mobile wallet and upload a receipt. Staff verify the payment in the backoffice and the order moves to a live barista queue. Every price is recomputed on the server, every timestamp uses Asia/Dili (UTC+9), and the whole storefront is available in 13 languages."
     ),
     features: [
-      f("Map search with price, bedrooms and neighbourhood filters"),
-      f("360° virtual tour and video embeds"),
-      f("Viewing scheduler with agent notifications"),
-      f("Saved searches and favourites without sign-up"),
-      f("Three-language listings with localised SEO"),
-      f("Agent profiles and mortgage calculator"),
+      f("Drink customisation with prices re-checked on the server"),
+      f("Pickup in Dili-time slots or delivery, promo codes and loyalty points"),
+      f("Local payments: bank transfer, Mosan and T-Pay with receipt upload"),
+      f("Live order status for customers and a barista Kanban queue"),
+      f("Backoffice with analytics, menu, promos, stores, staff and audit log"),
+      f("Role-based access for admins, managers, baristas and customers"),
+      f("13 languages, including Tetun, Portuguese and ASEAN languages"),
     ],
     results: [
-      { value: "+68%", label: l("Qualified enquiries") },
-      { value: "2.4x", label: l("Time on site") },
-      { value: "+41%", label: l("Organic search traffic") },
+      { value: "13", label: l("Languages") },
+      { value: "3", label: l("Local payment methods") },
+      { value: "8 s", label: l("Live order status refresh") },
     ],
-    priceUsd: 3600,
-    deliveryDays: 42,
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Mapbox", "Tailwind CSS"],
-    tags: ["real estate", "portal", "map search", "multilingual"],
-    perfScore: 94,
-    accessibilityScore: 96,
-    seoScore: 100,
-    bestPracticesScore: 100,
-    lcpMs: 1500,
+    priceUsd: 4800,
+    deliveryDays: 56,
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Docker"],
+    tags: ["ordering", "f&b", "payments", "backoffice", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs.
+    imageExt: "webp",
+    demoUrl: "https://cafe1.vorakai.com",
+    demoLogins: [
+      { label: "Admin", username: "admin@brewandbubble.tl", password: "admin12345" },
+      { label: "Barista", username: "barista@brewandbubble.tl", password: "barista12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://cafe1.vorakai.com are entered
+    // (CMS → Portfolio → Brew & Bubble → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2000,
     clsScore: 0.02,
-    inpMs: 130,
+    inpMs: 150,
   },
   {
     slug: "pixelhaus-creative-agency",

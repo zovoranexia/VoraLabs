@@ -54,7 +54,11 @@ export function PortfolioBrowser({
     window.history.replaceState(null, "", url);
   };
 
-  const pills = [{ slug: "all", name: t("categories.all"), count: projects.length }, ...categories.map((c) => ({ slug: c.slug, name: c.name, count: counts.get(c.slug) ?? 0 }))];
+  // Categories without any published project are hidden (unless one is already selected via ?cat=).
+  const pills = [
+    { slug: "all", name: t("categories.all"), count: projects.length },
+    ...categories.map((c) => ({ slug: c.slug, name: c.name, count: counts.get(c.slug) ?? 0 })).filter((c) => c.count > 0 || c.slug === category),
+  ];
 
   return (
     <div>

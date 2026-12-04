@@ -41,7 +41,6 @@ Delapan demo bawaan adalah **situs tiruan responsif yang dirender server** dari 
 | Proyek | Slug / alamat demo | Jenis tampilan |
 |---|---|---|
 | Vektra — AI Logistics & Fleet Dashboard | `/demo/vektra-logistics-dashboard` | `dashboard` (sidebar, KPI, grafik, tabel) |
-| Aldermont Residences — Real Estate | `/demo/aldermont-luxury-real-estate` | `content` |
 | Pixelhaus — Creative Agency | `/demo/pixelhaus-creative-agency` | `content` |
 | Marketly — Fashion E-Commerce | `/demo/marketly-fashion-store` | `store` (grid produk) |
 | Daily Meridian — News & Magazine | `/demo/daily-meridian-news-magazine` | `content` |

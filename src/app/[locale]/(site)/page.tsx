@@ -47,7 +47,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   // Showcase real project previews in the hero devices.
   const heroDesktop = featured[0]?.previewImage ?? all[0]?.previewImage ?? FALLBACK_DESKTOP;
-  const heroMobile = featured[0] ? featured[0].previewImage.replace("desktop.svg", "mobile.svg") : FALLBACK_MOBILE;
+  const heroMobile = featured[0] ? featured[0].previewImage.replace(/desktop\.(svg|webp|png|jpe?g)$/, "mobile.$1") : FALLBACK_MOBILE;
 
   return (
     <>

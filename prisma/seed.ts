@@ -76,6 +76,18 @@ async function seedProjects() {
     const categoryId = categoryBySlug.get(p.category);
     if (!categoryId) throw new Error(`Unknown category "${p.category}" for project ${p.slug}`);
     const base = `/projects/${p.slug}`;
+    const ext = p.imageExt ?? "svg";
+    const demoUrl = p.demoUrl ?? `/demo/${p.slug}`;
+
+    // A project that replaces an older seeded one keeps the old row (id, testimonial links): rename its slug,
+    // then the upsert below rewrites its content.
+    if (p.replaces) {
+      const [old, current] = await Promise.all([
+        prisma.project.findUnique({ where: { slug: p.replaces }, select: { id: true } }),
+        prisma.project.findUnique({ where: { slug: p.slug }, select: { id: true } }),
+      ]);
+      if (old && !current) await prisma.project.update({ where: { id: old.id }, data: { slug: p.slug } });
+    }
 
     const data = {
       status: "PUBLISHED" as const,
@@ -90,12 +102,14 @@ async function seedProjects() {
       solution: json(p.solution),
       features: json(p.features),
       results: json(p.results),
-      previewImage: `${base}/desktop.svg`,
-      desktopImage: `${base}/desktop.svg`,
-      mobileImage: `${base}/mobile.svg`,
-      screenshots: [`${base}/desktop.svg`, `${base}/inner.svg`, `${base}/mobile.svg`],
-      demoUrl: `/demo/${p.slug}`,
-      demoIsExternal: false,
+      previewImage: `${base}/desktop.${ext}`,
+      desktopImage: `${base}/desktop.${ext}`,
+      mobileImage: `${base}/mobile.${ext}`,
+      screenshots: [`${base}/desktop.${ext}`, `${base}/inner.${ext}`, `${base}/mobile.${ext}`],
+      demoUrl,
+      demoIsExternal: /^https?:\/\//i.test(demoUrl),
+      // Only touch demoLogins when the seed defines them, so logins entered in the CMS survive a re-seed.
+      ...(p.demoLogins ? { demoLogins: json(p.demoLogins) } : {}),
       priceUsd: p.priceUsd,
       deliveryDays: p.deliveryDays,
       techStack: p.techStack,
@@ -151,6 +165,9 @@ async function seedTestimonials() {
     };
     await prisma.testimonial.upsert({ where: { id }, update: data, create: { id, ...data } });
   }
+  // Drop seeded testimonials that are no longer in the seed (ids are positional, so removals leave stale rows).
+  const keep = testimonials.map((_, index) => `seed-testimonial-${index + 1}`);
+  await prisma.testimonial.deleteMany({ where: { id: { startsWith: "seed-testimonial-", notIn: keep } } });
   console.log(`  • ${testimonials.length} testimonials`);
 }
 
@@ -212,6 +229,8 @@ async function seedLogos() {
     const { id, ...data } = row;
     await prisma.clientLogo.upsert({ where: { id }, update: data, create: { id, ...data } });
   }
+  // Remove seeded client logos that were dropped from the seed.
+  await prisma.clientLogo.deleteMany({ where: { id: { startsWith: "seed-logo-client-", notIn: rows.map((r) => r.id) } } });
   console.log(`  • ${clientLogos.length} client + ${techLogos.length} technology logos`);
 }
 

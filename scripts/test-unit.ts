@@ -163,8 +163,11 @@ test("TOC headings match rendered ids (dedupe, code fences, CJK)", () => {
 });
 
 // ── built-in live demos ─────────────────────────────────────────────────────
-test("every seeded project has a built-in demo, and every demo is well-formed", () => {
-  for (const p of seedProjects) assert.ok(getDemoSite(p.slug), `seeded project "${p.slug}" has no demo in src/lib/demo-sites.ts`);
+test("every seeded project has a demo (built-in or external), and every built-in demo is well-formed", () => {
+  for (const p of seedProjects) {
+    if (p.demoUrl) assert.match(p.demoUrl, /^https:\/\//, `seeded project "${p.slug}": external demoUrl must be https`);
+    else assert.ok(getDemoSite(p.slug), `seeded project "${p.slug}" has no demo in src/lib/demo-sites.ts`);
+  }
   assert.equal(new Set(demoSites.map((d) => d.slug)).size, demoSites.length, "duplicate demo slug");
   for (const d of demoSites) {
     assert.match(d.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, `bad slug ${d.slug}`);

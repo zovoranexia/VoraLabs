@@ -28,21 +28,6 @@ export const testimonials: TestimonialSeed[] = [
     ),
   },
   {
-    authorName: "Isabel Martins",
-    jobTitle: l("Managing Director", "Diretora Jerál", "Diretora-Geral", "Direktur Utama", "董事总经理", "대표이사"),
-    company: "Aldermont Estates",
-    rating: 5,
-    projectSlug: "aldermont-luxury-real-estate",
-    quote: l(
-      "Buyers overseas now book viewings from their phones. The portal looks as premium as the homes we sell.",
-      "Sosi sira iha rai li'ur agora marka vizita husi sira-nia telemovel. Portál ne'e haree premium hanesan uma ne'ebé ami fa'an.",
-      "Os compradores no estrangeiro já marcam visitas pelo telemóvel. O portal tem um aspeto tão premium como as casas que vendemos.",
-      "Pembeli dari luar negeri kini memesan kunjungan lewat ponsel. Portalnya tampil sepremium rumah yang kami jual.",
-      "海外买家现在可以用手机预约看房。这个门户的质感与我们销售的房产一样高端。",
-      "해외 구매자들이 이제 휴대폰으로 방문을 예약합니다. 포털이 저희가 판매하는 주택만큼 프리미엄해 보입니다."
-    ),
-  },
-  {
     authorName: "Chen Wei Lin",
     jobTitle: l("Founder & Creative Director", "Fundadór no Diretór Kriativu", "Fundador e Diretor Criativo", "Pendiri & Direktur Kreatif", "创始人兼创意总监", "창업자 겸 크리에이티브 디렉터"),
     company: "Pixelhaus Studio",
