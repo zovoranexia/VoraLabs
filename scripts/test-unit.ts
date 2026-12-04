@@ -5,7 +5,9 @@
 import assert from "node:assert/strict";
 import { projects as seedProjects } from "../prisma/seed-data/projects";
 import { demoSites, getDemoSite } from "../src/lib/demo-sites";
+import { readDemoLogins } from "../src/lib/admin/forms";
 import { passwordSchema } from "../src/lib/admin/password";
+import { parseDemoLogins } from "../src/lib/content-types";
 import { bookableRange, isSlotInGrid } from "../src/lib/booking-rules";
 import { formatUsd, formatUsdRange } from "../src/lib/currency";
 import { sniffKind } from "../src/lib/file-sniff";
@@ -170,6 +172,28 @@ test("every seeded project has a built-in demo, and every demo is well-formed", 
     for (const [k, v] of Object.entries(d.pal)) assert.match(v, /^#[0-9a-fA-F]{6}$/, `${d.slug}: palette.${k} must be a #RRGGBB colour`);
     if (d.kind === "dashboard") assert.ok(d.stats.length >= 4, `${d.slug}: dashboard shows four KPI tiles`);
   }
+});
+
+// ── demo logins ─────────────────────────────────────────────────────────────
+test("demo logins: form rows are read in order, incomplete rows dropped, JSON parsed defensively", () => {
+  const fd = new FormData();
+  fd.set("demoLogins[0].label", "Admin");
+  fd.set("demoLogins[0].username", "admin@example.test");
+  fd.set("demoLogins[0].password", "admin12345");
+  fd.set("demoLogins[1].label", "Empty");
+  fd.set("demoLogins[1].username", "only-user");
+  fd.set("demoLogins[2].username", "barista@example.test");
+  fd.set("demoLogins[2].password", "barista12345");
+  assert.deepEqual(readDemoLogins(fd), [
+    { label: "Admin", username: "admin@example.test", password: "admin12345" },
+    { label: "", username: "barista@example.test", password: "barista12345" },
+  ]);
+  assert.deepEqual(parseDemoLogins([{ label: "A", username: "u", password: "p" }, { username: "x" }, null, "str", { username: "u2", password: "p2" }]), [
+    { label: "A", username: "u", password: "p" },
+    { label: "", username: "u2", password: "p2" },
+  ]);
+  assert.deepEqual(parseDemoLogins(null), []);
+  assert.deepEqual(parseDemoLogins({ not: "an array" }), []);
 });
 
 // ── admin password policy ───────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 import type { Category, Project } from "@prisma/client";
 import { AdminForm } from "@/components/admin/admin-form";
-import { Checkbox, ImageField, ImageListField, LocalizedField, LocalizedListField, ResultsEditor, Section, Select, TextInput } from "@/components/admin/fields";
-import type { LocalizedText, ProjectResult } from "@/lib/content-types";
+import { Checkbox, DemoLoginsEditor, ImageField, ImageListField, LocalizedField, LocalizedListField, ResultsEditor, Section, Select, TextInput } from "@/components/admin/fields";
+import { type LocalizedText, parseDemoLogins, type ProjectResult } from "@/lib/content-types";
 import { saveProject } from "@/app/admin/(panel)/projects/actions";
 
 const loc = (v: unknown) => (v && typeof v === "object" ? (v as LocalizedText) : null);
@@ -39,6 +39,7 @@ export function ProjectForm({ project, categories }: { project?: Project; catego
         </div>
         <ImageListField label="Screenshots gallery" name="screenshots" defaultValue={p?.screenshots} />
         <TextInput label="Demo URL" name="demoUrl" defaultValue={p?.demoUrl} required hint="Opened in the Live Preview viewer. Use /demo/<slug> for built-in demos or a full https:// URL for an external site (it must allow being embedded in an iframe)." />
+        <DemoLoginsEditor defaultValue={parseDemoLogins(p?.demoLogins)} />
       </Section>
 
       <Section title="Case study" description="Challenge and solution accept plain paragraphs (blank line = new paragraph).">

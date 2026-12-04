@@ -9,6 +9,24 @@ export interface ProjectResult {
   label: LocalizedText;
 }
 
+/** Public demo account shown beside a live demo (never a real credential). */
+export interface DemoLogin {
+  label: string;
+  username: string;
+  password: string;
+}
+
+/** Defensive read of the `Project.demoLogins` JSON column: skips malformed rows. */
+export function parseDemoLogins(value: unknown): DemoLogin[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (typeof item !== "object" || item === null) return [];
+    const { label, username, password } = item as Record<string, unknown>;
+    if (typeof username !== "string" || typeof password !== "string" || !username || !password) return [];
+    return [{ label: typeof label === "string" ? label : "", username, password }];
+  });
+}
+
 export function isLocalizedText(value: unknown): value is LocalizedText {
   return typeof value === "object" && value !== null && typeof (value as { en?: unknown }).en === "string";
 }

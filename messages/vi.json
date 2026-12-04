@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Đăng nhập demo",
+    "hint": "Dùng các tài khoản này để khám phá bản demo.",
+    "username": "Email / tên đăng nhập",
+    "password": "Mật khẩu",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép"
+  },
   "cta": {
     "title": "Có ý tưởng? Hãy cùng biến nó thành hiện thực.",
     "subtitle": "Đặt buổi tư vấn miễn phí hoặc báo giá dự án của bạn trong vài giây với công cụ ước tính chi phí.",

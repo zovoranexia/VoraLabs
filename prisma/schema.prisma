@@ -150,6 +150,8 @@ model Project {
   screenshots   String[] @default([])
   demoUrl       String // URL loaded in the multi-device Live Preview viewer
   demoIsExternal Boolean @default(false)
+  /// Public demo accounts shown beside the live demo: [{ label, username, password }] (never real credentials).
+  demoLogins     Json?
 
   // ThemeForest-style metadata
   priceUsd            Int // reference "starting at" price in USD

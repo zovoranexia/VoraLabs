@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Login demo",
+    "hint": "Gunakan akun ini untuk menjelajahi demo.",
+    "username": "Email / nama pengguna",
+    "password": "Kata sandi",
+    "copy": "Salin",
+    "copied": "Tersalin"
+  },
   "cta": {
     "title": "Punya ide? Mari kita wujudkan.",
     "subtitle": "Jadwalkan konsultasi gratis atau hitung harga proyek Anda dalam hitungan detik dengan estimator biaya.",

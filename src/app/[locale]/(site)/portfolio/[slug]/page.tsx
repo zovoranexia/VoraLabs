@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CaseStudyBanner } from "@/components/portfolio/case-study-banner";
+import { DemoLoginCard } from "@/components/portfolio/demo-logins";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { ScoreRing } from "@/components/portfolio/score-ring";
 import { buttonVariants } from "@/components/ui/button";
@@ -180,7 +181,8 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
 
         {/* ── Right column: sticky sidebar ───────────────────────── */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        {/* Sticky, but scrolls on its own when taller than the viewport so the bottom cards stay reachable. */}
+        <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
           <div className="space-y-5">
             <div className="rounded-3xl border border-border bg-card p-6 shadow-lg">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t("startingPrice")}</p>
@@ -217,6 +219,8 @@ export default async function CaseStudyPage({ params }: Props) {
                 </li>
               </ul>
             </div>
+
+            <DemoLoginCard logins={project.demoLogins} />
 
             <div className="overflow-hidden rounded-3xl border border-border bg-card">
               <h2 className="flex items-center gap-2 border-b border-border bg-surface px-6 py-4 text-sm font-bold">

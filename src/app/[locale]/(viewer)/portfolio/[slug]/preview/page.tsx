@@ -25,5 +25,5 @@ export default async function PreviewPage({ params }: Props) {
   const project = await getProjectBySlug(slug, locale);
   if (!project) notFound();
 
-  return <PreviewViewer slug={project.slug} title={project.title} categoryName={project.categoryName} priceUsd={project.priceUsd} demoUrl={project.demoUrl} />;
+  return <PreviewViewer slug={project.slug} title={project.title} categoryName={project.categoryName} priceUsd={project.priceUsd} demoUrl={project.demoUrl} demoLogins={project.demoLogins} />;
 }

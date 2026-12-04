@@ -3,7 +3,7 @@
 import { ImagePlus, Loader2, Plus, Trash2, X } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { LANGUAGES, LOCALES, type Locale } from "@/i18n/languages";
-import type { LocalizedText, ProjectResult } from "@/lib/content-types";
+import type { DemoLogin, LocalizedText, ProjectResult } from "@/lib/content-types";
 import { cn } from "@/lib/utils";
 import { useFieldError } from "./admin-form";
 
@@ -213,6 +213,37 @@ export function ResultsEditor({ defaultValue }: { defaultValue?: ProjectResult[]
       <button type="button" onClick={() => setRows((r) => [...r, { key: next.current++, data: null }])} className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border px-3 py-2 text-sm font-semibold text-brand hover:border-brand">
         <Plus className="size-4" aria-hidden /> Add KPI
       </button>
+    </div>
+  );
+}
+
+/** Repeating rows of public demo accounts (label, username/email, password) shown beside the live demo. */
+export function DemoLoginsEditor({ defaultValue }: { defaultValue?: DemoLogin[] }) {
+  const [rows, setRows] = useState<{ key: number; data: DemoLogin | null }[]>(() => (defaultValue ?? []).map((d, i) => ({ key: i, data: d })));
+  const next = useRef(rows.length);
+  return (
+    <div>
+      <p className="mb-1 text-sm font-semibold">Demo logins (optional)</p>
+      <p className="mb-3 text-xs text-muted">
+        Public accounts shown on the case study and in the live preview (e.g. Admin / Barista). Use demo-only credentials — they are visible to every visitor.
+      </p>
+      <div className="space-y-3">
+        {rows.map((row, i) => (
+          <div key={row.key} className="grid gap-3 rounded-xl border border-border bg-surface p-3 sm:grid-cols-[1fr_1.4fr_1fr_auto] sm:items-center">
+            <input name={`demoLogins[${i}].label`} defaultValue={row.data?.label ?? ""} placeholder="Role, e.g. Admin" aria-label="Role label" maxLength={40} className={adminInput} />
+            <input name={`demoLogins[${i}].username`} defaultValue={row.data?.username ?? ""} placeholder="Email / username" aria-label="Email or username" maxLength={120} className={adminInput} />
+            <input name={`demoLogins[${i}].password`} defaultValue={row.data?.password ?? ""} placeholder="Password" aria-label="Password" maxLength={120} className={adminInput} />
+            <button type="button" onClick={() => setRows((r) => r.filter((x) => x.key !== row.key))} aria-label="Remove demo login" className="inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-red-50 hover:text-red-600">
+              <Trash2 className="size-4" aria-hidden />
+            </button>
+          </div>
+        ))}
+      </div>
+      {rows.length < 6 && (
+        <button type="button" onClick={() => setRows((r) => [...r, { key: next.current++, data: null }])} className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border px-3 py-2 text-sm font-semibold text-brand hover:border-brand">
+          <Plus className="size-4" aria-hidden /> Add demo login
+        </button>
+      )}
     </div>
   );
 }

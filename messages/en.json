@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Demo login",
+    "hint": "Use these accounts to explore the demo.",
+    "username": "Email / username",
+    "password": "Password",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
   "cta": {
     "title": "Have an idea? Let's build it.",
     "subtitle": "Book a free consultation or price your project in seconds with the cost estimator.",

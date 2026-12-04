@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Demo login",
+    "hint": "Gamitin ang mga account na ito para tuklasin ang demo.",
+    "username": "Email / username",
+    "password": "Password",
+    "copy": "Kopyahin",
+    "copied": "Nakopya"
+  },
   "cta": {
     "title": "May ideya ka? Buuin natin ito.",
     "subtitle": "Mag-book ng libreng konsultasyon o presyuhan ang proyekto mo sa loob ng ilang segundo gamit ang cost estimator.",

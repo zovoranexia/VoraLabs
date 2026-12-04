@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Login demo",
+    "hint": "Uza konta sira ne'e atu esplora demo.",
+    "username": "Email / naran uza",
+    "password": "Liafuan-xave",
+    "copy": "Kopia",
+    "copied": "Kopia ona"
+  },
   "cta": {
     "title": "Iha ideia ida? Ita harii hamutuk.",
     "subtitle": "Marka konsultasaun gratuita ka kalkula folin ba ita-nia projetu iha segundu uitoan ho kalkulador kustu.",

@@ -4,7 +4,7 @@ import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { json, idSchema, localizedSchema, optionalLocalizedSchema, refreshPublicContent, slugFrom, slugSchema } from "@/lib/admin/content";
-import { bool, csv, done, fail, int, isUniqueViolation, readLocalized, readLocalizedList, readResults, str, zodErrors, type ActionState } from "@/lib/admin/forms";
+import { bool, csv, done, fail, int, isUniqueViolation, readDemoLogins, readLocalized, readLocalizedList, readResults, str, zodErrors, type ActionState } from "@/lib/admin/forms";
 import { requireAdmin, requireUser } from "@/lib/admin/guard";
 import { prisma } from "@/lib/prisma";
 
@@ -30,6 +30,7 @@ const projectSchema = z.object({
   mobileImage: imageUrl.or(z.literal("")),
   screenshots: z.array(imageUrl).max(12),
   demoUrl: z.string().trim().min(1, "Demo URL is required").max(500).regex(/^(\/demo\/[a-z0-9-]+|https?:\/\/.+)$/i, "Use /demo/<slug> or a full https:// URL"),
+  demoLogins: z.array(z.object({ label: z.string().max(40), username: z.string().min(1).max(120), password: z.string().min(1).max(120) })).max(6),
   priceUsd: z.number().int().min(0).max(1_000_000),
   deliveryDays: z.number().int().min(1).max(365),
   techStack: z.array(z.string().max(40)).max(20),
@@ -72,6 +73,7 @@ function parse(fd: FormData) {
     mobileImage: str(fd, "mobileImage"),
     screenshots: str(fd, "screenshots").split("\n").map((s) => s.trim()).filter(Boolean),
     demoUrl: str(fd, "demoUrl"),
+    demoLogins: readDemoLogins(fd),
     priceUsd: int(fd, "priceUsd", 0),
     deliveryDays: int(fd, "deliveryDays", 14),
     techStack: csv(fd, "techStack"),
@@ -119,6 +121,7 @@ export async function saveProject(id: string | null, _prev: ActionState, formDat
     screenshots: v.screenshots,
     demoUrl: v.demoUrl,
     demoIsExternal: /^https?:\/\//i.test(v.demoUrl),
+    demoLogins: v.demoLogins.length > 0 ? json(v.demoLogins) : Prisma.JsonNull,
     priceUsd: v.priceUsd,
     deliveryDays: v.deliveryDays,
     techStack: v.techStack,

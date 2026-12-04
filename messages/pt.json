@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Login de demonstração",
+    "hint": "Use estas contas para explorar a demonstração.",
+    "username": "Email / utilizador",
+    "password": "Palavra-passe",
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
   "cta": {
     "title": "Tem uma ideia? Vamos construí-la.",
     "subtitle": "Marque uma consulta gratuita ou calcule o preço do seu projeto em segundos com o estimador de custos.",

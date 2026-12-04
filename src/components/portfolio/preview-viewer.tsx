@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Loader2, Monitor, Smartphone, Tablet, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ExternalLink, KeyRound, Loader2, Monitor, Smartphone, Tablet, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DemoLoginList } from "@/components/portfolio/demo-logins";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import type { DemoLogin } from "@/lib/content-types";
 import { formatUsd } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 
@@ -23,22 +25,41 @@ export function PreviewViewer({
   categoryName,
   priceUsd,
   demoUrl,
+  demoLogins = [],
 }: {
   slug: string;
   title: string;
   categoryName: string;
   priceUsd: number;
   demoUrl: string;
+  demoLogins?: DemoLogin[];
 }) {
   const t = useTranslations("preview");
+  const tl = useTranslations("demoLogin");
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [loaded, setLoaded] = useState(false);
+  const [loginsOpen, setLoginsOpen] = useState(false);
+  const loginsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!loginsOpen) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!loginsRef.current?.contains(e.target as Node)) setLoginsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLoginsOpen(false);
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [loginsOpen]);
   const current = VIEWPORTS.find((v) => v.key === viewport) ?? VIEWPORTS[0]!;
   const framed = viewport !== "desktop";
 
   return (
     <div className="flex h-dvh flex-col bg-slate-200 dark:bg-slate-950">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-navy px-3 py-2.5 text-white sm:px-5">
+      <header className="relative z-20 flex flex-wrap items-center gap-x-4 gap-y-2 bg-navy px-3 py-2.5 text-white sm:px-5">
         <Link
           href={`/portfolio/${slug}`}
           className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"
@@ -76,6 +97,26 @@ export function PreviewViewer({
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:ml-0">
+          {demoLogins.length > 0 && (
+            <div ref={loginsRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={loginsOpen}
+                aria-haspopup="dialog"
+                onClick={() => setLoginsOpen((v) => !v)}
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                <KeyRound className="size-4 text-sky-300" aria-hidden />
+                <span className="hidden sm:inline">{tl("title")}</span>
+              </button>
+              {loginsOpen && (
+                <div role="dialog" aria-label={tl("title")} className="absolute right-0 top-full z-30 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-border bg-background p-4 text-foreground shadow-2xl">
+                  <p className="mb-3 text-sm text-muted">{tl("hint")}</p>
+                  <DemoLoginList logins={demoLogins} />
+                </div>
+              )}
+            </div>
+          )}
           <span className="hidden text-sm font-extrabold text-sky-300 md:inline">{formatUsd(priceUsd)}</span>
           <Link href={`/quote?project=${slug}`} className={cn(buttonVariants({ variant: "primary", size: "sm" }))}>
             {t("requestSimilar")}

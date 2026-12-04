@@ -1,6 +1,6 @@
 import type { ZodError } from "zod";
 import { LOCALES } from "@/i18n/languages";
-import type { LocalizedText, ProjectResult } from "@/lib/content-types";
+import type { DemoLogin, LocalizedText, ProjectResult } from "@/lib/content-types";
 
 /** Shape returned by every admin server action (consumed by <AdminForm>). */
 export interface ActionState {
@@ -74,6 +74,22 @@ export function readResults(fd: FormData): ProjectResult[] {
     const value = str(fd, `results[${i}].value`);
     const label = readLocalized(fd, `results[${i}].label`);
     if (value && label.en) out.push({ value, label });
+  }
+  return out;
+}
+
+/** demoLogins[0].label, demoLogins[0].username, demoLogins[0].password … (rows without both username and password are dropped). */
+export function readDemoLogins(fd: FormData): DemoLogin[] {
+  const indexes = new Set<number>();
+  for (const key of fd.keys()) {
+    const m = /^demoLogins\[(\d+)\]\./.exec(key);
+    if (m) indexes.add(Number(m[1]));
+  }
+  const out: DemoLogin[] = [];
+  for (const i of [...indexes].sort((a, b) => a - b)) {
+    const username = str(fd, `demoLogins[${i}].username`);
+    const password = str(fd, `demoLogins[${i}].password`);
+    if (username && password) out.push({ label: str(fd, `demoLogins[${i}].label`), username, password });
   }
   return out;
 }

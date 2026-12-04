@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { isLocalizedText, pickText, pickTextList, type ProjectResult } from "@/lib/content-types";
+import { type DemoLogin, isLocalizedText, parseDemoLogins, pickText, pickTextList, type ProjectResult } from "@/lib/content-types";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -38,6 +38,7 @@ export interface ProjectDetailData extends ProjectCardData {
   mobileImage: string | null;
   screenshots: string[];
   demoIsExternal: boolean;
+  demoLogins: DemoLogin[];
   deliveryDays: number;
   compatibleBrowsers: string[];
   highResolution: boolean;
@@ -155,6 +156,7 @@ export const getProjectBySlug = unstable_cache(
       mobileImage: p.mobileImage,
       screenshots: p.screenshots,
       demoIsExternal: p.demoIsExternal,
+      demoLogins: parseDemoLogins(p.demoLogins),
       deliveryDays: p.deliveryDays,
       compatibleBrowsers: p.compatibleBrowsers,
       highResolution: p.highResolution,

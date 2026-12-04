@@ -514,6 +514,14 @@
       }
     }
   },
+  "demoLogin": {
+    "title": "Log masuk demo",
+    "hint": "Gunakan akaun ini untuk meneroka demo.",
+    "username": "E-mel / nama pengguna",
+    "password": "Kata laluan",
+    "copy": "Salin",
+    "copied": "Disalin"
+  },
   "cta": {
     "title": "Ada idea? Mari kita bina.",
     "subtitle": "Tempah konsultasi percuma atau kira harga projek anda dalam beberapa saat dengan penganggar kos.",
