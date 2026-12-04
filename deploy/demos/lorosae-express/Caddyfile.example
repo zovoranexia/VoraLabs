@@ -1,0 +1,45 @@
+# Caddy blocks for the Lorosa'e Express live demo. Append them to /etc/caddy/Caddyfile (README step 6), then:
+#   sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# DNS: three A records → the VPS:  travel1 · travel1-api · travel1-admin  (.vorakai.com)
+# No `health_uri` on purpose: Caddy only treats 2xx as healthy and Next.js redirects "/" (→ 503 "no upstreams available").
+
+# Customer site — shown inside the Vora Labs live-preview viewer, so it must allow being framed by labs.vorakai.com.
+travel1.vorakai.com {
+	encode zstd gzip
+	header {
+		Content-Security-Policy "frame-ancestors 'self' https://labs.vorakai.com"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3104 {
+		header_down -X-Frame-Options
+	}
+}
+
+# API — called straight from the visitor's browser (CORS is handled by the API: CORS_ORIGINS=https://travel1.vorakai.com).
+# Passport photos arrive as raw bytes up to 10 MB; the seat map uses Server-Sent Events, so never buffer the response.
+travel1-api.vorakai.com {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3106 {
+		flush_interval -1
+	}
+}
+
+# Back-office (staff). Opened in its own tab, not in the viewer; the app already sends X-Frame-Options: DENY.
+travel1-admin.vorakai.com {
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3105
+}
