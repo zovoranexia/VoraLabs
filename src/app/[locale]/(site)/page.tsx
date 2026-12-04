@@ -28,8 +28,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return buildPageMetadata({ key: "home", locale, path: "", description: t("siteDescription") });
 }
 
-const FALLBACK_DESKTOP = "/projects/marketly-fashion-store/desktop.svg";
-const FALLBACK_MOBILE = "/projects/marketly-fashion-store/mobile.svg";
+/**
+ * Hero devices: a fixed dashboard mockup (the former Vektra preview), deliberately NOT tied to the first portfolio
+ * card, so changing or reordering portfolio projects never changes the hero artwork.
+ */
+const HERO_DESKTOP = "/hero/hero-desktop.svg";
+const HERO_MOBILE = "/hero/hero-mobile.svg";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -45,13 +49,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     getLogos(),
   ]);
 
-  // Showcase real project previews in the hero devices.
-  const heroDesktop = featured[0]?.previewImage ?? all[0]?.previewImage ?? FALLBACK_DESKTOP;
-  const heroMobile = featured[0] ? featured[0].previewImage.replace(/desktop\.(svg|webp|png|jpe?g)$/, "mobile.$1") : FALLBACK_MOBILE;
-
   return (
     <>
-      <Hero desktopSrc={heroDesktop} mobileSrc={heroMobile} />
+      <Hero desktopSrc={HERO_DESKTOP} mobileSrc={HERO_MOBILE} />
       <MetricsBar metrics={metrics} />
       <ServicesSection services={services} />
       <DomainsTeaser />
