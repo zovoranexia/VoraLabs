@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Khmer, Noto_Sans_Lao, Noto_Sans_Myanmar, Noto_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/noto-sans-khmer";
+import "@fontsource-variable/noto-sans-lao";
+import "@fontsource-variable/noto-sans-myanmar";
+import "@fontsource-variable/noto-sans-thai";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -14,15 +18,11 @@ import { getSiteSettings, localizedOr } from "@/lib/settings";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-jakarta", display: "swap" });
 
-// Scripts Plus Jakarta Sans does not cover. `preload: false` keeps them off the critical path: the browser only
-// downloads a file when a page actually contains characters of that script (unicode-range).
-// (next/font needs literal options — no spreading shared objects.)
-const notoThai = Noto_Sans_Thai({ subsets: ["thai"], variable: "--font-noto-thai", display: "swap", preload: false });
-// Noto Sans Myanmar is not a variable font on Google Fonts, so the weights the site uses must be listed.
-const notoMyanmar = Noto_Sans_Myanmar({ subsets: ["myanmar"], weight: ["400", "600", "800"], variable: "--font-noto-myanmar", display: "swap", preload: false });
-const notoKhmer = Noto_Sans_Khmer({ subsets: ["khmer"], variable: "--font-noto-khmer", display: "swap", preload: false });
-const notoLao = Noto_Sans_Lao({ subsets: ["lao"], variable: "--font-noto-lao", display: "swap", preload: false });
-const fontVariables = [jakarta, notoThai, notoMyanmar, notoKhmer, notoLao].map((f) => f.variable).join(" ");
+// Thai, Burmese, Khmer and Lao use the Noto Sans variable fonts bundled from npm (@fontsource-variable/*, OFL).
+// They are imported above as plain CSS rather than through next/font/google on purpose: that loader downloads the
+// font files from Google during `next build`, which made production (Docker) builds fail on the server. Each
+// font's @font-face rules carry unicode-range, so a visitor only downloads the script their page actually uses.
+const fontVariables = jakarta.variable;
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
