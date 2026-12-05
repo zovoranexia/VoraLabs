@@ -45,7 +45,7 @@ export function LoginForm({ next }: { next: string }) {
         <input ref={passwordRef} id="password" name="password" type="password" autoComplete="current-password" required className={input} />
       </div>
       {/* Cloudflare Turnstile: posts the token as `turnstileToken`; verified in loginAction. English-only admin UI. */}
-      <TurnstileWidget ref={cfRef} name="turnstileToken" onToken={() => undefined} action="admin-login" language="en" />
+      <TurnstileWidget ref={cfRef} name="turnstileToken" onToken={() => undefined} action="admin-login" language="en" appearance="always" />
       <button type="submit" disabled={pending} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold text-white transition hover:bg-brand-strong disabled:opacity-60">
         {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <LockKeyhole className="size-4" aria-hidden />}
         Sign in
