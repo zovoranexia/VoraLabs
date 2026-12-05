@@ -544,6 +544,7 @@
   },
   "validation": {
     "required": "Kampu ida ne'e presiza",
+    "captcha": "Halo verifikasaun seguransa ne'e no koko tan.",
     "email": "Hatama enderesu email ne'ebé válidu",
     "minLength": "Tenke ho karakter {min} ka liu",
     "maxLength": "Tenke ho karakter {max} ka menus",

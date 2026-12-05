@@ -29,9 +29,12 @@ COPY . .
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ARG NEXT_PUBLIC_WHATSAPP_NUMBER=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=
+# Cloudflare Turnstile site key (public by design). The secret key is runtime-only and never enters the image.
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_WHATSAPP_NUMBER=$NEXT_PUBLIC_WHATSAPP_NUMBER \
-    NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
+    NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL \
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 # Placeholder only so `prisma generate` can parse the schema; nothing connects to it during the build.
 ENV DATABASE_URL="postgresql://build:build@localhost:5432/build?schema=public"
 # Keep the build lean so it also fits small CI runners / Docker Desktop VMs.

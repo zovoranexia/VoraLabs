@@ -544,6 +544,7 @@
   },
   "validation": {
     "required": "Kinakailangan ang field na ito",
+    "captcha": "Kumpletuhin ang security check at subukang muli.",
     "email": "Maglagay ng wastong email address",
     "minLength": "Dapat ay hindi bababa sa {min} character",
     "maxLength": "Dapat ay hindi hihigit sa {max} character",

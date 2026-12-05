@@ -544,6 +544,7 @@
   },
   "validation": {
     "required": "Este campo é obrigatório",
+    "captcha": "Conclua a verificação de segurança e tente novamente.",
     "email": "Introduza um endereço de email válido",
     "minLength": "Deve ter pelo menos {min} caracteres",
     "maxLength": "Deve ter no máximo {max} caracteres",

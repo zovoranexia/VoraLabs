@@ -15,6 +15,7 @@ import { buildIcs } from "../src/lib/ics";
 import { extractHeadings, slugify } from "../src/lib/markdown";
 import { calculateEstimate, type EstimateInput, estimateFromSearchParams, estimateToSearchParams, normalizeEstimateInput } from "../src/lib/pricing";
 import { businessSlotsForDay, diliToUtc, isBusinessDay, toDiliDateKey } from "../src/lib/time";
+import { turnstileEnabled, verifyTurnstile } from "../src/lib/turnstile";
 import { bookingSchema, chatMessageSchema, quoteFormSchema } from "../src/lib/validation";
 
 let passed = 0;
@@ -207,4 +208,77 @@ test("password policy rejects weak and default passwords", () => {
   assert.ok(passwordSchema.safeParse("Correct-horse-battery-9").success);
 });
 
-console.log(`✔ ${passed} unit checks passed`);
+// ── Cloudflare Turnstile verification (network injected, no real calls) ───────
+const asyncTests: Array<[string, () => Promise<void>]> = [];
+const testAsync = (name: string, fn: () => Promise<void>) => void asyncTests.push([name, fn]);
+
+const jsonResponse = (body: unknown, status = 200) => async () => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+testAsync("turnstile is skipped when no secret key is configured", async () => {
+  delete process.env.TURNSTILE_SECRET_KEY;
+  assert.equal(turnstileEnabled(), false);
+  assert.deepEqual(await verifyTurnstile(undefined), { ok: true, skipped: true });
+});
+
+testAsync("turnstile rejects a missing, empty or oversized token without calling Cloudflare", async () => {
+  process.env.TURNSTILE_SECRET_KEY = "test-secret";
+  let calls = 0;
+  const spy = (async () => {
+    calls++;
+    return new Response("{}");
+  }) as typeof fetch;
+  for (const bad of [undefined, null, "", "   ", 42, {}, "x".repeat(2049)]) {
+    assert.deepEqual(await verifyTurnstile(bad, "1.2.3.4", spy), { ok: false, reason: "missing" });
+  }
+  assert.equal(calls, 0);
+});
+
+testAsync("turnstile accepts a token Cloudflare confirms and sends secret, token and ip", async () => {
+  process.env.TURNSTILE_SECRET_KEY = "test-secret";
+  let sent: URLSearchParams | undefined;
+  const fake = (async (_url: unknown, init?: RequestInit) => {
+    sent = init?.body as URLSearchParams;
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
+  }) as typeof fetch;
+  assert.deepEqual(await verifyTurnstile(" good-token ", "203.0.113.9", fake), { ok: true, skipped: false });
+  assert.equal(sent?.get("secret"), "test-secret");
+  assert.equal(sent?.get("response"), "good-token");
+  assert.equal(sent?.get("remoteip"), "203.0.113.9");
+  await verifyTurnstile("t", "unknown", (async (_u: unknown, init?: RequestInit) => {
+    sent = init?.body as URLSearchParams;
+    return new Response(JSON.stringify({ success: true }));
+  }) as typeof fetch);
+  assert.equal(sent?.has("remoteip"), false);
+});
+
+testAsync("turnstile rejects a token Cloudflare refuses and keeps the error codes", async () => {
+  process.env.TURNSTILE_SECRET_KEY = "test-secret";
+  const r = await verifyTurnstile("bad", undefined, jsonResponse({ success: false, "error-codes": ["invalid-input-response"] }) as typeof fetch);
+  assert.deepEqual(r, { ok: false, reason: "failed", codes: ["invalid-input-response"] });
+});
+
+testAsync("turnstile fails closed when Cloudflare is down, slow or answers with an error", async () => {
+  process.env.TURNSTILE_SECRET_KEY = "test-secret";
+  const down = (async () => {
+    throw new Error("network down");
+  }) as typeof fetch;
+  assert.deepEqual(await verifyTurnstile("t", undefined, down), { ok: false, reason: "unavailable" });
+  assert.deepEqual(await verifyTurnstile("t", undefined, jsonResponse({}, 500) as typeof fetch), { ok: false, reason: "unavailable" });
+});
+
+async function runAsyncTests() {
+  for (const [name, fn] of asyncTests) {
+    try {
+      await fn();
+      passed++;
+    } catch (error) {
+      console.error(`✖ ${name}\n`, error);
+      process.exit(1);
+    }
+  }
+  delete process.env.TURNSTILE_SECRET_KEY;
+}
+
+void runAsyncTests().then(() => {
+  console.log(`✔ ${passed} unit checks passed`);
+});

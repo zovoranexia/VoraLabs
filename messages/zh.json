@@ -544,6 +544,7 @@
   },
   "validation": {
     "required": "此项为必填",
+    "captcha": "请完成安全验证后重试。",
     "email": "请输入有效的电子邮箱地址",
     "minLength": "至少需要 {min} 个字符",
     "maxLength": "最多 {max} 个字符",

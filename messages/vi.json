@@ -544,6 +544,7 @@
   },
   "validation": {
     "required": "Vui lòng điền trường này",
+    "captcha": "Vui lòng hoàn tất bước kiểm tra bảo mật rồi thử lại.",
     "email": "Nhập địa chỉ email hợp lệ",
     "minLength": "Tối thiểu {min} ký tự",
     "maxLength": "Tối đa {max} ký tự",

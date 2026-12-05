@@ -30,5 +30,14 @@ export function badRequest(errors: Record<string, string>) {
 
 export const serverError = () => NextResponse.json({ ok: false, error: "server" }, { status: 500 });
 
+/**
+ * Response for a failed Turnstile check. A missing/invalid token is a 400 with the field `turnstile` (the forms show a
+ * localised "complete the security check" message and reset the widget); an unreachable Cloudflare is a 503.
+ */
+export function captchaRejected(reason: "missing" | "failed" | "unavailable") {
+  if (reason === "unavailable") return NextResponse.json({ ok: false, error: "captcha_unavailable" }, { status: 503 });
+  return badRequest({ turnstile: "captcha" });
+}
+
 /** Public id shown to visitors after submitting: last 8 chars of the cuid, upper-case. */
 export const publicReference = (id: string) => id.slice(-8).toUpperCase();

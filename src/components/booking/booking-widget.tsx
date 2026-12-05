@@ -3,9 +3,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarCheck, CalendarPlus, ChevronLeft, ChevronRight, Clock, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { APP_TIMEZONE_LABEL, BOOKING } from "@/config/site";
+import { SiteTurnstile, turnstileConfigured, type TurnstileHandle } from "@/components/security/turnstile";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Field, inputClass, textareaClass } from "@/components/ui/field";
 import { LANGUAGES, isLocale } from "@/i18n/languages";
@@ -56,6 +57,8 @@ export function BookingWidget() {
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState<string>();
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+  const [cfToken, setCfToken] = useState<string | null>(null);
+  const cfRef = useRef<TurnstileHandle>(null);
 
   // Calendar logic is anchored to Dili "today"; computed after mount to avoid SSR/client clock mismatch.
   useEffect(() => {
@@ -147,13 +150,15 @@ export function BookingWidget() {
 
   const onSubmit = handleSubmit(async (values) => {
     if (!selectedSlot) return setNotice(tv("slot"));
-    setSubmitting(true);
     setNotice(undefined);
+    // Cloudflare Turnstile: the check must have produced a token (the server verifies it again).
+    if (turnstileConfigured && !cfToken) return setNotice(tv("captcha"));
+    setSubmitting(true);
     try {
       const res = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, slot: selectedSlot, locale, visitorTimezone: visitorTz, website: "" }),
+        body: JSON.stringify({ ...values, slot: selectedSlot, locale, visitorTimezone: visitorTz, website: "", turnstileToken: cfToken ?? undefined }),
       });
       const data = (await res.json().catch(() => ({}))) as Partial<Confirmation> & { ok?: boolean; error?: string; fields?: Record<string, string> };
 
@@ -168,6 +173,7 @@ export function BookingWidget() {
       } else if (res.status === 400 && data.fields) {
         for (const [field, code] of Object.entries(data.fields)) {
           if (field === "slot") setNotice(tv("slot"));
+          else if (field === "turnstile") setNotice(tv("captcha"));
           else setError(field as keyof FormValues, { message: code });
         }
       } else {
@@ -177,6 +183,7 @@ export function BookingWidget() {
       setNotice(t("error"));
     } finally {
       setSubmitting(false);
+      cfRef.current?.reset(); // tokens are single-use: get a fresh one for the next attempt
     }
   });
 
@@ -367,6 +374,8 @@ export function BookingWidget() {
           <Field id="b-topic" label={t("topic")} error={msg("topic")} {...req}>
             <textarea id="b-topic" rows={4} placeholder={t("topicPlaceholder")} disabled={!selectedSlot} className={textareaClass} {...register("topic")} />
           </Field>
+
+          <SiteTurnstile ref={cfRef} onToken={setCfToken} action="booking" />
 
           {notice && (
             <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/5 p-3 text-sm font-medium text-red-700 dark:text-red-300">

@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
-import { badRequest, fieldErrors, limitOr429, serverError } from "@/lib/api";
+import { badRequest, captchaRejected, clientIp, fieldErrors, limitOr429, serverError } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { chatMessageSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -46,6 +47,15 @@ export async function POST(request: Request) {
   if (!parsed.success) return badRequest(fieldErrors(parsed.error));
   const v = parsed.data;
   if (v.website !== "") return NextResponse.json({ ok: true, token: v.token ?? "", message: null }); // honeypot
+
+  // Cloudflare Turnstile — only when this message would START a conversation. Follow-ups in a thread the visitor already
+  // owns (valid, existing token) skip it, otherwise every chat line would need a fresh challenge. An unknown/stale token
+  // counts as "no thread", so a random token cannot be used to dodge the check.
+  const knownThread = v.token ? await prisma.chatThread.findUnique({ where: { visitorToken: v.token }, select: { id: true } }) : null;
+  if (!knownThread) {
+    const captcha = await verifyTurnstile((body as { turnstileToken?: unknown }).turnstileToken, clientIp(request));
+    if (!captcha.ok) return captchaRejected(captcha.reason);
+  }
 
   try {
     const result = await prisma.$transaction(async (tx) => {

@@ -1,10 +1,11 @@
 import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { BOOKING, CONTACT } from "@/config/site";
-import { badRequest, fieldErrors, limitOr429, publicReference, serverError } from "@/lib/api";
+import { badRequest, captchaRejected, clientIp, fieldErrors, limitOr429, publicReference, serverError } from "@/lib/api";
 import { isSlotInGrid } from "@/lib/booking";
 import { prisma } from "@/lib/prisma";
 import { slotKeyFor } from "@/lib/time";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { bookingSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -33,6 +34,10 @@ export async function POST(request: Request) {
 
   const start = new Date(v.slot);
   if (Number.isNaN(start.getTime()) || !isSlotInGrid(start)) return badRequest({ slot: "slot" });
+
+  // Cloudflare Turnstile — after validation (a bad slot must not burn the one-time token), before touching the database.
+  const captcha = await verifyTurnstile((body as { turnstileToken?: unknown }).turnstileToken, clientIp(request));
+  if (!captcha.ok) return captchaRejected(captcha.reason);
   const end = new Date(start.getTime() + BOOKING.slotMinutes * 60 * 1000);
 
   const meetingLink = v.platform === "WHATSAPP_CALL" && CONTACT.whatsappNumber ? `https://wa.me/${CONTACT.whatsappNumber}` : null;

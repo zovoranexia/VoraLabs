@@ -406,7 +406,23 @@ Yang **wajib** Anda sunting di `nano`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHAT
 | `APP_BIND` / `APP_PORT` | Alamat/port aplikasi di host | Biarkan `127.0.0.1:3000` di belakang Caddy. |
 | `STORAGE_DRIVER` | `local` (volume Docker) atau `s3` | Untuk `s3` lihat [12.1](#121-penyimpanan-unggahan-di-s3--r2--minio). |
 | `UPLOAD_MAX_BYTES` | Batas lampiran formulir kuota | Selaraskan dengan `request_body max_size` di Caddyfile. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Site key Cloudflare Turnstile (publik) | Opsional. **Ditanam saat build** → build ulang jika berubah. Lihat kotak Turnstile di bawah. |
+| `TURNSTILE_SECRET_KEY` | Secret key Turnstile (rahasia) | Opsional, hanya dibaca server. Tanpa secret key, verifikasi dimatikan. |
 | `SEED_*` | Akun admin awal | Hanya dipakai `seed`; hapus setelah Langkah 8. |
+
+> **Cloudflare Turnstile (anti-bot, opsional tetapi disarankan).** Melindungi formulir kuota, booking, live chat (pesan pertama), dan login admin.
+>
+> 1. Buka [dash.cloudflare.com](https://dash.cloudflare.com) → **Turnstile** → **Add widget**. Isi *Hostname* `labs.vorakai.com`, mode **Managed**.
+> 2. Salin **Site Key** dan **Secret Key**, lalu tambahkan ke `/opt/voralabs/.env`:
+>
+>    ```bash
+>    NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAA...
+>    TURNSTILE_SECRET_KEY=0x4AAAAAAA...
+>    ```
+>
+> 3. Build ulang (site key ditanam saat build): `cd /opt/voralabs && docker compose up -d --build`.
+>
+> Jika kedua kunci kosong, perlindungan nonaktif dan semua formulir tetap berfungsi. Bila hanya secret key yang diisi tanpa site key, formulir akan menolak semua kiriman, jadi isi keduanya bersamaan. Kunci uji Cloudflare (selalu lolos): site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
 
 > Jangan menaruh kutip/tanda `$` pada nilai kata sandi buatan sendiri. Jika terpaksa memakai `$`, tulis `$$`.
 

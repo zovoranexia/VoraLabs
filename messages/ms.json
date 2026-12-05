@@ -544,6 +544,7 @@
   },
   "validation": {
     "required": "Medan ini wajib diisi",
+    "captcha": "Sila lengkapkan semakan keselamatan dan cuba lagi.",
     "email": "Masukkan alamat e-mel yang sah",
     "minLength": "Mestilah sekurang-kurangnya {min} aksara",
     "maxLength": "Mestilah tidak melebihi {max} aksara",

@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { UPLOAD } from "@/config/site";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Field, inputClass, textareaClass } from "@/components/ui/field";
+import { SiteTurnstile, turnstileConfigured, type TurnstileHandle } from "@/components/security/turnstile";
 import { Link } from "@/i18n/navigation";
 import { formatUsdRange } from "@/lib/currency";
 import type { EstimateResult } from "@/lib/pricing";
@@ -40,6 +41,8 @@ export function QuoteForm({ defaults, projectTitle, estimate }: QuoteFormProps) 
   const [reference, setReference] = useState("");
   const [formError, setFormError] = useState<string>();
   const fileRef = useRef<HTMLInputElement>(null);
+  const [cfToken, setCfToken] = useState<string | null>(null);
+  const cfRef = useRef<TurnstileHandle>(null);
 
   const {
     register,
@@ -86,10 +89,16 @@ export function QuoteForm({ defaults, projectTitle, estimate }: QuoteFormProps) 
   }
 
   const onSubmit = handleSubmit(async (values) => {
-    setState("sending");
     setFormError(undefined);
+    // Cloudflare Turnstile: the check must have produced a token (the server verifies it again).
+    if (turnstileConfigured && !cfToken) {
+      setFormError("captcha");
+      return;
+    }
+    setState("sending");
 
     const body = new FormData();
+    if (cfToken) body.set("turnstileToken", cfToken);
     for (const [key, value] of Object.entries(values)) if (typeof value === "string") body.set(key, value);
     body.set("locale", locale);
     body.set("pageUrl", window.location.href);
@@ -113,6 +122,7 @@ export function QuoteForm({ defaults, projectTitle, estimate }: QuoteFormProps) 
       if (res.status === 400 && data.fields) {
         for (const [field, code] of Object.entries(data.fields)) {
           if (field === "attachment") setFileError(translateIssue(tv as never, code));
+          else if (field === "turnstile") setFormError("captcha");
           else setError(field as keyof QuoteFormValues, { message: code });
         }
         setState("idle");
@@ -123,6 +133,8 @@ export function QuoteForm({ defaults, projectTitle, estimate }: QuoteFormProps) 
     } catch {
       setFormError("generic");
       setState("error");
+    } finally {
+      cfRef.current?.reset(); // tokens are single-use: get a fresh one for the next attempt
     }
   });
 
@@ -238,9 +250,11 @@ export function QuoteForm({ defaults, projectTitle, estimate }: QuoteFormProps) 
         </p>
       </div>
 
+      <SiteTurnstile ref={cfRef} onToken={setCfToken} action="quote" />
+
       {formError && (
         <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/5 p-4 text-sm font-medium text-red-700 dark:text-red-300">
-          {formError === "tooMany" ? terr("tooManyRequests") : t("error")}
+          {formError === "tooMany" ? terr("tooManyRequests") : formError === "captcha" ? tv("captcha") : t("error")}
         </p>
       )}
 

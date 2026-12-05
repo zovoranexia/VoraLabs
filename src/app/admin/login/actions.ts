@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { signIn } from "@/auth";
 import { fail, str, type ActionState } from "@/lib/admin/forms";
 import { rateLimit } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const FIFTEEN_MIN = 15 * 60 * 1000;
 
@@ -25,6 +26,12 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
     return fail({}, "Too many sign-in attempts. Please wait 15 minutes and try again.");
   }
   if (!email || !password) return fail({}, "Enter your email and password.");
+
+  // Cloudflare Turnstile — after the throttles above (they still count every attempt), before the password is checked.
+  const captcha = await verifyTurnstile(formData.get("turnstileToken"), ip);
+  if (!captcha.ok) {
+    return fail({}, captcha.reason === "unavailable" ? "The security check is temporarily unavailable. Please try again in a moment." : "Please complete the security check and try again.");
+  }
 
   try {
     await signIn("credentials", { email, password, redirectTo: next });

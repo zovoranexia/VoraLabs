@@ -3,6 +3,7 @@
 import { Loader2, Send, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SiteTurnstile, turnstileConfigured, type TurnstileHandle } from "@/components/security/turnstile";
 import { cn } from "@/lib/utils";
 
 const TOKEN_KEY = "voradev:chat-token";
@@ -52,6 +53,10 @@ export function ChatDrawer({ open, onClose, onTeamReply }: { open: boolean; onCl
   const [error, setError] = useState<string>();
   const [sentNote, setSentNote] = useState(false);
   const tokenRef = useRef("");
+  // Cloudflare Turnstile is only asked for the FIRST message of a conversation (while there is no thread yet).
+  const [threadKnown, setThreadKnown] = useState(false);
+  const [cfToken, setCfToken] = useState<string | null>(null);
+  const cfRef = useRef<TurnstileHandle>(null);
   const knownTeam = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -59,6 +64,7 @@ export function ChatDrawer({ open, onClose, onTeamReply }: { open: boolean; onCl
   // Restore visitor identity.
   useEffect(() => {
     tokenRef.current = store.get(TOKEN_KEY);
+    setThreadKnown(!!tokenRef.current);
     try {
       const saved = JSON.parse(store.get(CONTACT_KEY) || "{}") as { name?: string; email?: string };
       setName(saved.name ?? "");
@@ -113,25 +119,38 @@ export function ChatDrawer({ open, onClose, onTeamReply }: { open: boolean; onCl
     e.preventDefault();
     const message = text.trim();
     if (!message || sending) return;
-    setSending(true);
     setError(undefined);
+    if (turnstileConfigured && !threadKnown && !cfToken) {
+      setError(tv("captcha"));
+      return;
+    }
+    setSending(true);
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: tokenRef.current || undefined, name, email, message, locale, pageUrl: window.location.href, website: "" }),
+        body: JSON.stringify({ token: tokenRef.current || undefined, name, email, message, locale, pageUrl: window.location.href, website: "", turnstileToken: threadKnown ? undefined : (cfToken ?? undefined) }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; token?: string; fields?: Record<string, string> };
       if (res.ok && data.ok) {
         if (data.token) {
           tokenRef.current = data.token;
           store.set(TOKEN_KEY, data.token);
+          setThreadKnown(true);
         }
         store.set(CONTACT_KEY, JSON.stringify({ name, email }));
         setText("");
         setSentNote(true);
         window.setTimeout(() => setSentNote(false), 6000);
         await refresh();
+      } else if (res.status === 400 && data.fields?.turnstile) {
+        // A stale stored thread token also lands here (the server no longer knows that thread): start over with a check.
+        if (threadKnown) {
+          tokenRef.current = "";
+          store.set(TOKEN_KEY, "");
+          setThreadKnown(false);
+        }
+        setError(tv("captcha"));
       } else if (res.status === 400 && data.fields?.email) {
         setError(tv("email"));
       } else {
@@ -141,6 +160,7 @@ export function ChatDrawer({ open, onClose, onTeamReply }: { open: boolean; onCl
       setError(t("error"));
     } finally {
       setSending(false);
+      cfRef.current?.reset(); // tokens are single-use: get a fresh one for the next attempt
     }
   }
 
@@ -194,6 +214,7 @@ export function ChatDrawer({ open, onClose, onTeamReply }: { open: boolean; onCl
             <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder={t("emailPlaceholder")} aria-label={t("emailPlaceholder")} autoComplete="email" className="h-9 rounded-lg border border-border bg-background px-3 text-xs outline-none focus:border-brand" />
           </div>
         )}
+        {!threadKnown && <SiteTurnstile ref={cfRef} onToken={setCfToken} size="compact" action="chat" />}
         <div className="flex items-end gap-2">
           <textarea
             ref={inputRef}

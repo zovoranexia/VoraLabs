@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { badRequest, fieldErrors, limitOr429, publicReference, serverError } from "@/lib/api";
+import { badRequest, captchaRejected, clientIp, fieldErrors, limitOr429, publicReference, serverError } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { calculateEstimate } from "@/lib/pricing";
 import { diliToUtc } from "@/lib/time";
 import { getStorage } from "@/lib/storage";
@@ -50,6 +51,10 @@ export async function POST(request: Request) {
   const attachment = entry instanceof File && entry.size > 0 ? entry : null;
 
   if (!parsed.success) return badRequest(errors);
+
+  // Cloudflare Turnstile — after validation, so a typo in the form does not burn the one-time token; before any upload/DB work.
+  const captcha = await verifyTurnstile(raw.turnstileToken, clientIp(request));
+  if (!captcha.ok) return captchaRejected(captcha.reason);
 
   let savedFile: Awaited<ReturnType<typeof validateAndStoreUpload>> | null = null;
   if (attachment) {
