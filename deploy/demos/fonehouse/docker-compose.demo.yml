@@ -13,6 +13,14 @@ services:
     ports:
       - "127.0.0.1:${APP_PORT:-3108}:3000"
 
+  # The seed decides which pictures exist with `existsSync(<repo>/apps/web/public/catalog/...)`, but the API image only
+  # contains apps/api, so inside the container EVERY picture looks missing: products/categories get no image and the hero
+  # slides are skipped altogether (it works on a developer machine because the whole repo is there). Mount the catalogue
+  # folder at the path the seed expects (/app/apps/api/prisma/seed/../../../web/public/catalog) while seeding.
+  migrate:
+    volumes:
+      - ./apps/web/public/catalog:/app/apps/web/public/catalog:ro
+
   nginx:
     profiles: !override ["disabled"]
 

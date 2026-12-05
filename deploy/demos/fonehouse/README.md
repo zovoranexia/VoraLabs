@@ -8,7 +8,7 @@ dengan Caddy di VPS ini. Karena itu paket ini menambah:
 
 | Berkas | Fungsi |
 |---|---|
-| `docker-compose.demo.yml` | mematikan nginx/certbot bawaan dan membuka container `web` hanya di `127.0.0.1:3108` |
+| `docker-compose.demo.yml` | mematikan nginx/certbot bawaan, membuka container `web` hanya di `127.0.0.1:3108`, dan memasang folder gambar katalog ke container `migrate` agar seed mengenali gambar produk dan hero |
 | `Caddyfile.example` | blok Caddy untuk `shop2.vorakai.com` (+ izin tampil di viewer Vora Labs) |
 | `create-demo-users.sh` | membuat akun demo `admin12345` / `user12345` |
 
@@ -75,6 +75,10 @@ port publik atau subdomain terpisah.
    `migrate` berjalan otomatis lebih dulu (menerapkan migrasi). Perintah `prisma db seed` mengisi peran RBAC, akun admin, metode pembayaran, pengaturan,
    zona pengiriman, dan katalog. Seed aman diulang dan tidak menimpa data yang diedit di admin.
    Semua service harus `healthy`/`running` (`web` baru sehat setelah `api` sehat).
+
+   **Gambar produk/hero kosong?** Seed repo ini mengecek gambar di `apps/web/public/catalog`, folder yang tidak ada di image API. Berkas override di atas
+   sudah memasangnya ke container `migrate`, tetapi seed **tidak menimpa** baris yang sudah ada. Jika Anda pernah menjalankan seed *sebelum* berkas override
+   ini diperbarui, produk lama tetap tanpa gambar: reset datanya (lihat "Reset data demo" di bawah).
 
 5. **Akun demo**
 
