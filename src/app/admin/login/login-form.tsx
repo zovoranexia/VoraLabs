@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, LockKeyhole, TriangleAlert } from "lucide-react";
+import { Loader2, Lock, LockKeyhole, Mail, TriangleAlert } from "lucide-react";
 import { startTransition, useActionState, useRef } from "react";
 import { TurnstileWidget, type TurnstileHandle } from "@/components/security/turnstile";
 import { initialState } from "@/lib/admin/forms";
@@ -10,7 +10,8 @@ export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState(loginAction, initialState);
   const passwordRef = useRef<HTMLInputElement>(null);
   const cfRef = useRef<TurnstileHandle>(null);
-  const input = "h-12 w-full rounded-xl border border-border bg-card px-4 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
+  const label = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600";
+  const input = "h-11 w-full rounded-xl border border-border bg-white pl-11 pr-4 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
 
   return (
     <form
@@ -33,20 +34,26 @@ export function LoginForm({ next }: { next: string }) {
         </p>
       )}
       <div>
-        <label htmlFor="email" className="mb-1.5 block text-sm font-semibold">
+        <label htmlFor="email" className={label}>
           Email
         </label>
-        <input id="email" name="email" type="email" autoComplete="username" required className={input} />
+        <div className="relative">
+          <Mail className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <input id="email" name="email" type="email" autoComplete="username" required className={input} />
+        </div>
       </div>
       <div>
-        <label htmlFor="password" className="mb-1.5 block text-sm font-semibold">
+        <label htmlFor="password" className={label}>
           Password
         </label>
-        <input ref={passwordRef} id="password" name="password" type="password" autoComplete="current-password" required className={input} />
+        <div className="relative">
+          <Lock className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <input ref={passwordRef} id="password" name="password" type="password" autoComplete="current-password" required className={input} />
+        </div>
       </div>
       {/* Cloudflare Turnstile: posts the token as `turnstileToken`; verified in loginAction. English-only admin UI. */}
       <TurnstileWidget ref={cfRef} name="turnstileToken" onToken={() => undefined} action="admin-login" language="en" appearance="always" />
-      <button type="submit" disabled={pending} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold text-white transition hover:bg-brand-strong disabled:opacity-60">
+      <button type="submit" disabled={pending} className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-sm font-bold text-white shadow-lg shadow-sky-500/25 transition hover:bg-brand-strong disabled:opacity-60">
         {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <LockKeyhole className="size-4" aria-hidden />}
         Sign in
       </button>
