@@ -28,21 +28,6 @@ export const testimonials: TestimonialSeed[] = [
     ),
   },
   {
-    authorName: "Dewi Anggraini",
-    jobTitle: l("Co-founder", "Hamutuk-Fundadora", "Cofundadora", "Salah Satu Pendiri", "联合创始人", "공동 창업자"),
-    company: "Marketly Fashion",
-    rating: 5,
-    projectSlug: "marketly-fashion-store",
-    quote: l(
-      "We went from chaotic DMs to a real store. Revenue more than doubled and cart abandonment halved.",
-      "Husi DM ne'ebé konfuzu ami bá ba loja loos. Reseita sa'e liu dala rua no karrinhu abandona tun kuaze metade.",
-      "Passámos de DMs caóticas a uma loja a sério. A receita mais que duplicou e o abandono de carrinho caiu para metade.",
-      "Kami beralih dari DM yang kacau ke toko sungguhan. Pendapatan lebih dari dua kali lipat dan keranjang yang ditinggalkan berkurang setengah.",
-      "我们从混乱的私信接单变成了真正的网店。收入翻了一倍多，购物车放弃率减半。",
-      "혼란스러운 DM 주문에서 제대로 된 스토어로 바뀌었습니다. 매출은 두 배 이상 늘고 장바구니 이탈은 절반으로 줄었습니다."
-    ),
-  },
-  {
     authorName: "Park Min-jun",
     jobTitle: l("Head of Digital", "Xefe Dijitál", "Responsável Digital", "Kepala Digital", "数字化负责人", "디지털 총괄"),
     company: "Nexora Group",

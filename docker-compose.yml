@@ -78,6 +78,8 @@ services:
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@voradev.example}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe!2026}
       SEED_EDITOR_PASSWORD: ${SEED_EDITOR_PASSWORD:-}
+      # Optional: "slug-a,slug-b" seeds ONLY those portfolio projects and leaves all other content (CMS edits) untouched.
+      SEED_PROJECT_SLUGS: ${SEED_PROJECT_SLUGS:-}
       NODE_ENV: ${SEED_NODE_ENV:-development}
 
 volumes:

@@ -1,13 +1,17 @@
 /**
  * Captures real screenshots of a live demo for the portfolio (case-study banner, card thumbnail, gallery).
  *
- *   node scripts/capture-demo-screenshots.mjs <slug> <baseUrl> [innerPath]
+ *   node scripts/capture-demo-screenshots.mjs <slug> <baseUrl> [innerPath] [homePath]
  *   node scripts/capture-demo-screenshots.mjs brew-and-bubble https://cafe1.vorakai.com /en/menu
+ *   COOKIES="ad_lang=en" node scripts/capture-demo-screenshots.mjs auradili https://shop1.vorakai.com /product/camel-handbag /
  *
  * Writes public/projects/<slug>/{desktop,inner,mobile}.webp:
  *   desktop  1600×1000  (16:10, first screen of the home page)
  *   inner    1600×1000  (an inner page, default /en/menu)
  *   mobile    780×1688  (390×844 @2x, first screen of the home page)
+ *
+ * Env: WAIT_MS (extra wait after load, default 6000) and COOKIES ("name=value;name2=value2", set before the first page).
+ * The home page is captured at `/en`, so sites without a locale prefix need `/en` to resolve (or pass COOKIES instead).
  *
  * Needs Microsoft Edge or Google Chrome and `sharp` (already a dependency). The browser is driven over the
  * DevTools protocol (no extra packages) so the page can finish its entrance animations before the shot.
@@ -19,7 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const [slug, baseUrl, innerPath = "/en/menu"] = process.argv.slice(2);
+const [slug, baseUrl, innerPath = "/en/menu", homePath = "/en"] = process.argv.slice(2);
 if (!slug || !baseUrl) {
   console.error("Usage: node scripts/capture-demo-screenshots.mjs <slug> <baseUrl> [innerPath]");
   process.exit(1);
@@ -123,10 +127,20 @@ try {
   await client.send("Page.enable");
   await client.send("Runtime.enable");
 
+  // Optional cookies, e.g. COOKIES="ad_lang=en" to capture a site that stores its language in a cookie.
+  const cookieSpec = process.env.COOKIES ?? "";
+  if (cookieSpec) {
+    await client.send("Network.enable");
+    for (const pair of cookieSpec.split(";")) {
+      const [name, ...rest] = pair.trim().split("=");
+      if (name) await client.send("Network.setCookie", { name, value: rest.join("="), url: base });
+    }
+  }
+
   const jobs = [
-    { name: "desktop", url: `${base}/en`, width: 1600, height: 1000, scale: 1, mobile: false, size: [1600, 1000] },
+    { name: "desktop", url: `${base}${homePath}`, width: 1600, height: 1000, scale: 1, mobile: false, size: [1600, 1000] },
     { name: "inner", url: `${base}${innerPath}`, width: 1600, height: 1000, scale: 1, mobile: false, size: [1600, 1000] },
-    { name: "mobile", url: `${base}/en`, width: 390, height: 844, scale: 2, mobile: true, size: [780, 1688] },
+    { name: "mobile", url: `${base}${homePath}`, width: 390, height: 844, scale: 2, mobile: true, size: [780, 1688] },
   ];
   for (const job of jobs) {
     const png = await capture(client, job);

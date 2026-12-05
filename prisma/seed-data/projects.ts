@@ -34,6 +34,8 @@ export interface ProjectSeed {
   demoLogins?: { label: string; username: string; password: string }[];
   /** Slug of an older seeded project this one replaces: an existing row with that slug is renamed instead of duplicated. */
   replaces?: string;
+  /** Slug of the replaced client's logo in the logo marquee (see clientLogos in settings.ts): removed together with the old row. */
+  replacesClientLogo?: string;
 }
 
 const f = (en: string) => l(en);
@@ -212,52 +214,64 @@ export const projects: ProjectSeed[] = [
     inpMs: 90,
   },
   {
-    slug: "marketly-fashion-store",
+    slug: "auradili",
+    replaces: "marketly-fashion-store",
+    replacesClientLogo: "marketly-fashion",
     category: "ecommerce",
     featured: true,
     sortOrder: 4,
-    daysSincePublished: 20,
-    title: "Marketly — Fashion E-Commerce Store",
+    daysSincePublished: 1,
+    title: "Aura Dili — Fashion & Accessories Boutique Store",
     summary: l(
-      "A fast, mobile-first fashion store with one-page checkout and local payment options.",
-      "Loja moda lalais ba telemovel ho pagamentu pájina ida no opsaun pagamentu lokál.",
-      "Uma loja de moda rápida e mobile-first com checkout numa página e opções de pagamento locais.",
-      "Toko fesyen cepat dan mobile-first dengan checkout satu halaman dan opsi pembayaran lokal.",
-      "快速、移动优先的时尚网店，支持单页结账和本地支付方式。",
-      "원페이지 결제와 현지 결제 옵션을 갖춘 빠른 모바일 우선 패션 스토어."
+      "A fashion and accessories boutique store for Dili: local payment methods, cash on delivery and an admin dashboard with granular permissions.",
+      "Loja moda no asesóriu ba Dili: pagamentu lokál, pagamentu bainhira simu no painél admin ho permisaun detalladu.",
+      "Uma loja de moda e acessórios para Díli: pagamentos locais, pagamento na entrega e painel de administração com permissões detalhadas.",
+      "Toko mode dan aksesori untuk Dili: pembayaran lokal, bayar di tempat, dan dasbor admin dengan izin terperinci.",
+      "面向帝力的时尚配饰精品网店：本地支付方式、货到付款，以及支持细粒度权限的管理后台。",
+      "딜리를 위한 패션·액세서리 부티크 스토어. 현지 결제 수단, 현금 결제(COD), 세분화된 권한의 관리자 대시보드를 제공합니다."
     ),
-    clientName: "Marketly Fashion",
-    industry: "Fashion retail",
+    clientName: "Aura Dili",
+    industry: "Fashion & accessories",
     challenge: l(
-      "Marketly sold through social media DMs. Orders were lost in chat threads, stock levels were unclear and customers abandoned manual bank-transfer checkouts."
+      "Aura Dili is a fashion and accessories boutique in Dili. It needed an online shop that fits how customers in Timor-Leste pay — bank and ATM transfers, TuQR, Mosan, T-Pay and cash on delivery inside Dili — in four languages with Tetum as the default, plus an admin dashboard where each staff role sees only what it needs."
     ),
     solution: l(
-      "We launched a Next.js storefront with variant-aware product pages, a one-page checkout, real-time inventory and automated order emails. An admin dashboard lets staff manage products, discount codes and fulfilment from a phone."
+      "We built a Next.js storefront and admin dashboard on PostgreSQL. Customers pay with local methods and upload a payment proof that finance staff verify; cash on delivery is limited to Dili delivery zones and has abuse controls. Prices are stored in integer USD cents, every day bucket, coupon window and report uses Asia/Dili time, and access is controlled by roles and granular permissions with an audit log."
     ),
     features: [
-      f("Product variants (size, colour) with live stock"),
-      f("One-page checkout with card and bank transfer options"),
-      f("Discount codes, bundles and free-shipping thresholds"),
-      f("Order tracking page and automated email updates"),
-      f("Mobile admin dashboard for inventory and fulfilment"),
-      f("Product schema markup and image-optimised catalogue"),
+      f("Product catalogue with categories, colour variants, search, wishlist and reviews"),
+      f("Local payments: BNCTL bank and ATM transfer, TuQR, Mosan and T-Pay with proof upload verified by staff"),
+      f("Cash on delivery for Dili only, with delivery zones, sucos and abuse controls"),
+      f("Discount coupons and a free-delivery threshold"),
+      f("Admin dashboard with granular roles and permissions, audit log and sales reports on Dili time"),
+      f("Four languages: Tetum (default), Portuguese, English and Indonesian"),
     ],
     results: [
-      { value: "+112%", label: l("Online revenue (first 90 days)") },
-      { value: "-48%", label: l("Cart abandonment") },
-      { value: "3.9%", label: l("Conversion rate") },
+      { value: "4", label: l("Languages") },
+      { value: "6", label: l("Local payment methods") },
+      { value: "5", label: l("Staff roles") },
     ],
-    priceUsd: 5200,
-    deliveryDays: 56,
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Stripe", "Tailwind CSS"],
-    tags: ["store", "fashion", "checkout", "inventory"],
-    perfScore: 95,
-    accessibilityScore: 97,
-    seoScore: 100,
-    bestPracticesScore: 100,
-    lcpMs: 1400,
+    priceUsd: 2200,
+    deliveryDays: 49,
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Docker"],
+    tags: ["store", "fashion", "payments", "rbac", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs (COOKIES="ad_lang=en" selects English).
+    imageExt: "webp",
+    demoUrl: "https://shop1.vorakai.com",
+    // The accounts are created by deploy/demos/auradili/create-demo-users.sh. Admin signs in at /admin/login; the user is a storefront customer.
+    demoLogins: [
+      { label: "Admin · shop1.vorakai.com/admin/login", username: "admin@auradili.local", password: "admin12345" },
+      { label: "User · customer account", username: "user@auradili.local", password: "user12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://shop1.vorakai.com are entered
+    // (CMS → Portfolio → Aura Dili → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
     clsScore: 0.02,
-    inpMs: 120,
+    inpMs: 150,
   },
   {
     slug: "daily-meridian-news-magazine",

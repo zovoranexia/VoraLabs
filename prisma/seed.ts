@@ -69,10 +69,19 @@ async function seedCategories() {
   console.log(`  • ${categories.length} categories`);
 }
 
+/**
+ * SEED_PROJECT_SLUGS="slug-a,slug-b" → "targeted" run: only categories and those projects are written; everything else
+ * (other projects, services, FAQs, blog, settings, testimonials, logos) is left exactly as it is in the database, so edits
+ * made in the CMS survive. A full seed rewrites every seeded row from the seed files.
+ */
+const onlySlugs = new Set((process.env.SEED_PROJECT_SLUGS ?? "").split(",").map((s) => s.trim()).filter(Boolean));
+const targeted = onlySlugs.size > 0;
+
 async function seedProjects() {
   const categoryBySlug = new Map((await prisma.category.findMany()).map((c) => [c.slug, c.id]));
 
   for (const p of projects) {
+    if (targeted && !onlySlugs.has(p.slug)) continue;
     const categoryId = categoryBySlug.get(p.category);
     if (!categoryId) throw new Error(`Unknown category "${p.category}" for project ${p.slug}`);
     const base = `/projects/${p.slug}`;
@@ -86,7 +95,16 @@ async function seedProjects() {
         prisma.project.findUnique({ where: { slug: p.replaces }, select: { id: true } }),
         prisma.project.findUnique({ where: { slug: p.slug }, select: { id: true } }),
       ]);
-      if (old && !current) await prisma.project.update({ where: { id: old.id }, data: { slug: p.slug } });
+      if (old && !current) {
+        await prisma.project.update({ where: { id: old.id }, data: { slug: p.slug } });
+        // Testimonials of the replaced client no longer belong on this project.
+        const gone = await prisma.testimonial.deleteMany({ where: { projectId: old.id } });
+        if (gone.count > 0) console.log(`  • removed ${gone.count} testimonial(s) of the replaced project ${p.replaces}`);
+        if (p.replacesClientLogo) {
+          const logo = await prisma.clientLogo.deleteMany({ where: { id: `seed-logo-client-${p.replacesClientLogo}` } });
+          if (logo.count > 0) console.log(`  • removed the client logo of the replaced project (${p.replacesClientLogo})`);
+        }
+      }
     }
 
     const data = {
@@ -254,6 +272,13 @@ async function seedSettings() {
 
 async function main() {
   console.log("Seeding Vora Labs database…");
+  if (targeted) {
+    console.log(`Targeted run (SEED_PROJECT_SLUGS=${[...onlySlugs].join(",")}): only categories and those projects are written.`);
+    await seedCategories();
+    await seedProjects();
+    console.log("✔ Seed complete.");
+    return;
+  }
   await seedAdmin();
   await seedCategories();
   await seedProjects();

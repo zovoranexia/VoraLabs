@@ -1,6 +1,6 @@
 # Panduan Instalasi, Konfigurasi & Pengujian Live Demos (Portofolio)
 
-Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Marketly, Pixelhaus, Daily Meridian, dll.; plus Brew & Bubble, Kafe Atsabe, dan Lorosa'e Express sebagai demo sungguhan di `cafe1`, `cafe2`, dan `travel1`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
+Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Pixelhaus, Daily Meridian, Nexora, dll.; plus Brew & Bubble, Kafe Atsabe, Lorosa'e Express, dan Aura Dili sebagai demo sungguhan di `cafe1`, `cafe2`, `travel1`, dan `shop1`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
 
 Panduan ini melengkapi [`panduan-instalasi-ubuntu-vps.md`](panduan-instalasi-ubuntu-vps.md). Domain contoh: **`labs.vorakai.com`**.
 
@@ -36,12 +36,11 @@ Kartu portofolio ──[DEMO]──▶ /{bahasa}/portfolio/{slug}/preview      (
 
 ### Apa yang sebenarnya ada di demo bawaan (jujur soal batasnya)
 
-Lima demo bawaan di bawah adalah **situs tiruan responsif yang dirender server** dari konfigurasi di `src/lib/demo-sites.ts`. Mereka **tidak** punya database, login, atau data langsung: tombol bersifat dekoratif (`href="#"`) dan angka di dalamnya adalah **contoh statis**. Tiga proyek lain (Brew & Bubble di `cafe1`, Kafe Atsabe di `cafe2`, Lorosa'e Express di `travel1`) adalah **aplikasi sungguhan** di subdomain sendiri. Tujuannya: memperlihatkan desain, tata letak, dan responsivitas. Jika Anda butuh dashboard yang benar-benar bisa dipakai (login, filter, data berubah), gunakan [Bagian 5](#5-demo-fungsional-sebagai-aplikasi-terpisah-subdomain).
+Empat demo bawaan di bawah adalah **situs tiruan responsif yang dirender server** dari konfigurasi di `src/lib/demo-sites.ts`. Mereka **tidak** punya database, login, atau data langsung: tombol bersifat dekoratif (`href="#"`) dan angka di dalamnya adalah **contoh statis**. Empat proyek lain (Brew & Bubble di `cafe1`, Kafe Atsabe di `cafe2`, Lorosa'e Express di `travel1`, Aura Dili di `shop1`) adalah **aplikasi sungguhan** di subdomain sendiri. Tujuannya: memperlihatkan desain, tata letak, dan responsivitas. Jika Anda butuh dashboard yang benar-benar bisa dipakai (login, filter, data berubah), gunakan [Bagian 5](#5-demo-fungsional-sebagai-aplikasi-terpisah-subdomain).
 
 | Proyek | Slug / alamat demo | Jenis tampilan |
 |---|---|---|
 | Pixelhaus — Creative Agency | `/demo/pixelhaus-creative-agency` | `content` |
-| Marketly — Fashion E-Commerce | `/demo/marketly-fashion-store` | `store` (grid produk) |
 | Daily Meridian — News & Magazine | `/demo/daily-meridian-news-magazine` | `content` |
 | Nexora Group — Corporate & Client Portal | `/demo/nexora-corporate-web-app` | `content` |
 | Lorosa'e Academy — Online School | `/demo/lorosae-academy-online-school` | `content` |
@@ -357,7 +356,7 @@ Cek gulir horizontal cepat (Console DevTools): `document.documentElement.scrollW
 ```bash
 # butuh Chrome terpasang; hasil HTML dibuka di browser
 npx lighthouse https://labs.vorakai.com/demo/pixelhaus-creative-agency --form-factor=mobile --output=html --output-path=./lh-pixelhaus.html
-npx lighthouse https://labs.vorakai.com/demo/marketly-fashion-store --preset=desktop --output=html --output-path=./lh-marketly.html
+npx lighthouse https://labs.vorakai.com/demo/pixelhaus-creative-agency --preset=desktop --output=html --output-path=./lh-pixelhaus.html
 ```
 
 Acuan Core Web Vitals yang dipakai di studi kasus: **LCP ≤ 2,5 detik, INP ≤ 200 ms, CLS ≤ 0,1**.

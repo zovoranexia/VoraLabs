@@ -39,13 +39,6 @@ const projects = [
     cards: [["Nova Bank", "Branding"], ["Orbit App", "Product"], ["Lumen Co.", "Campaign"], ["Atlas Tours", "Web"]],
   },
   {
-    slug: "marketly-fashion-store", brand: "Marketly", kind: "store",
-    pal: { bg: "#FFFFFF", surface: "#F8F5F2", ink: "#17171A", muted: "#76706A", accent: "#E4572E", accent2: "#2E86AB", line: "#ECE6E0" },
-    nav: ["New in", "Women", "Men", "Sale"], cta: "Cart (2)",
-    head: ["Summer edit.", "Up to 40% off."], sub: "Effortless pieces, delivered in 3 days.",
-    cards: [["Linen shirt", "$39"], ["Wide trousers", "$54"], ["Canvas tote", "$24"], ["Knit polo", "$42"]],
-  },
-  {
     slug: "daily-meridian-news-magazine", brand: "Daily Meridian", kind: "magazine",
     pal: { bg: "#FFFFFF", surface: "#F3F4F6", ink: "#111827", muted: "#6B7280", accent: "#D62828", accent2: "#003049", line: "#E5E7EB" },
     nav: ["World", "Business", "Tech", "Culture"], cta: "Subscribe",
@@ -320,8 +313,8 @@ for (const c of covers) {
 }
 
 // ── logos ────────────────────────────────────────────────────────────────────
-const clientColors = { "pixelhaus-studio": "#FF3D6E", "marketly-fashion": "#E4572E", "daily-meridian": "#D62828", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
-const clientNames = { "pixelhaus-studio": "pixelhaus", "marketly-fashion": "Marketly", "daily-meridian": "DAILY MERIDIAN", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
+const clientColors = { "pixelhaus-studio": "#FF3D6E", "daily-meridian": "#D62828", "nexora-group": "#0EA5E9", "lorosae-academy": "#16A34A" };
+const clientNames = { "pixelhaus-studio": "pixelhaus", "daily-meridian": "DAILY MERIDIAN", "nexora-group": "NEXORA", "lorosae-academy": "Lorosa'e" };
 for (const [slug, color] of Object.entries(clientColors)) {
   const name = clientNames[slug];
   write(`logos/clients/${slug}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="260" height="72" role="img" aria-label="${esc(name)}">${rect(8, 18, 36, 36, color, 10)}${rect(18, 28, 16, 16, "#fff", 4, 'opacity=".9"')}${text(56, 46, name, 26, color, 800, "start", 'letter-spacing="-.5"')}</svg>`);

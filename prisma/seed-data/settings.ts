@@ -35,7 +35,6 @@ export const pageSeoKeys = ["home", "services", "portfolio", "estimator", "booki
 /** Fictional client wordmarks (generated as SVG by scripts/generate-previews.mjs) and the real tech we build with. */
 export const clientLogos = [
   { name: "Pixelhaus Studio", slug: "pixelhaus-studio" },
-  { name: "Marketly Fashion", slug: "marketly-fashion" },
   { name: "Daily Meridian", slug: "daily-meridian" },
   { name: "Nexora Group", slug: "nexora-group" },
   { name: "Lorosa'e Academy", slug: "lorosae-academy" },
