@@ -274,6 +274,64 @@ export const projects: ProjectSeed[] = [
     inpMs: 150,
   },
   {
+    slug: "fonehouse",
+    category: "ecommerce",
+    featured: true,
+    sortOrder: 9,
+    daysSincePublished: 1,
+    title: "FoneHaus — Phone & Gadget Online Shop",
+    summary: l(
+      "A phone and gadget online shop for Timor-Leste: local payment methods, flash sales and a role-based admin backoffice.",
+      "Loja online ba telemóvel no gadjet iha Timor-Leste: pagamentu lokál, flash sale no painél admin ho papél staff nian.",
+      "Uma loja online de telemóveis e gadgets para Timor-Leste: pagamentos locais, vendas relâmpago e um backoffice com permissões por função.",
+      "Toko online ponsel dan gadget untuk Timor-Leste: pembayaran lokal, flash sale, dan backoffice admin berbasis peran.",
+      "面向东帝汶的手机与数码配件网店：本地支付方式、限时抢购，以及基于角色权限的管理后台。",
+      "동티모르를 위한 휴대폰·가젯 온라인 스토어. 현지 결제 수단, 플래시 세일, 역할 기반 관리자 백오피스를 제공합니다."
+    ),
+    clientName: "FoneHaus",
+    industry: "Phones & gadgets retail",
+    challenge: l(
+      "FoneHaus sells phones, earphones, speakers and gadgets in Timor-Leste. It needed an online shop that fits how customers there pay — bank transfer, T-Pay, Mosan, PayPal and cash at the office — in four languages with English as the default, plus a backoffice where each staff member sees only what their role allows."
+    ),
+    solution: l(
+      "We built a Next.js storefront and a NestJS API on PostgreSQL and Redis. Customers pay with local methods and upload a payment proof that finance staff verify; orders are priced on the server and recomputed at checkout, flash sales and coupons are managed from the admin, and access is controlled by roles and granular permissions with an audit log."
+    ),
+    features: [
+      f("Product catalogue with brands, categories, search, wishlist and reviews"),
+      f("Five payment methods: BNCTL bank transfer, T-Pay, Mosan, PayPal and cash at the office, with proof upload verified by staff"),
+      f("Flash sales, discount coupons and shipping zones for Timor-Leste municipalities"),
+      f("Customer accounts with addresses, order history and public order tracking"),
+      f("Admin backoffice with five staff roles, granular permissions, inventory, reports and an audit log"),
+      f("Four languages: English (default), Tetum, Portuguese and Indonesian"),
+    ],
+    results: [
+      { value: "4", label: l("Languages") },
+      { value: "5", label: l("Payment methods") },
+      { value: "5", label: l("Staff roles") },
+    ],
+    priceUsd: 2600,
+    deliveryDays: 56,
+    techStack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker"],
+    tags: ["store", "phones", "payments", "rbac", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs once https://shop2.vorakai.com is up.
+    imageExt: "webp",
+    demoUrl: "https://shop2.vorakai.com",
+    // The accounts are created by deploy/demos/fonehouse/create-demo-users.sh. Admin signs in at /admin/login; the user is a storefront customer.
+    demoLogins: [
+      { label: "Admin · shop2.vorakai.com/admin/login", username: "admin@fonehaus.demo", password: "admin12345" },
+      { label: "User · customer account", username: "user@fonehaus.demo", password: "user12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://shop2.vorakai.com are entered
+    // (CMS → Portfolio → FoneHaus → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
+  },
+  {
     slug: "daily-meridian-news-magazine",
     category: "corporate",
     featured: false,
