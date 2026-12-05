@@ -1,0 +1,30 @@
+# Caddy block for the Aura Dili live demo (shop1.vorakai.com). Append it to /etc/caddy/Caddyfile, then:
+#   sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# Why the two `header_down` lines: the app sends  Content-Security-Policy: …; frame-ancestors 'none'  and
+# X-Frame-Options: DENY, so no page may frame it. The Vora Labs preview viewer shows the demo in an <iframe>, so we drop
+# the DENY header and rewrite ONLY the frame-ancestors part of the CSP (every other CSP rule stays in force) to allow
+# https://labs.vorakai.com.
+#
+# No `health_uri` on purpose: Caddy only treats 2xx as healthy, and a redirect on "/" would mark the backend down (503).
+
+shop1.vorakai.com {
+	encode zstd gzip
+
+	# Payment-proof uploads are limited to 5 MB by the app; leave headroom for the multipart envelope.
+	request_body {
+		max_size 7MB
+	}
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3107 {
+		# The app runs with TRUST_PROXY=1 and uses the forwarded address for rate limits and audit logs.
+		header_up X-Real-IP {remote_host}
+		header_down -X-Frame-Options
+		header_down Content-Security-Policy "frame-ancestors 'none'" "frame-ancestors 'self' https://labs.vorakai.com"
+	}
+}
