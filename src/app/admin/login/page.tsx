@@ -19,9 +19,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(148,163,184,0.35)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(circle_at_50%_48%,black,transparent_72%)]" />
         <div className="absolute left-1/2 top-[48%] size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/20 blur-3xl" />
         {/* concentric rings */}
-        <div className="absolute left-1/2 top-[48%] size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sky-300/20" />
-        <div className="absolute left-1/2 top-[48%] size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-300/25" />
-        <span className="absolute left-[calc(50%+8.3rem)] top-[calc(48%-8.6rem)] size-3 rounded-full bg-cta shadow-[0_0_18px_4px_rgba(249,115,22,0.55)]" />
+        {/* outer dashed ring turns slowly one way (with a small sky satellite), the inner ring carries the orange dot the other way */}
+        <div className="absolute left-1/2 top-[48%] size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sky-300/20">
+          <div className="absolute inset-0 animate-spin [animation-direction:reverse] [animation-duration:70s] motion-reduce:animate-none">
+            <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300 shadow-[0_0_12px_3px_rgba(125,211,252,0.5)]" />
+          </div>
+        </div>
+        <div className="absolute left-1/2 top-[48%] size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-300/25">
+          <div className="absolute inset-0 animate-spin [animation-duration:22s] motion-reduce:animate-none">
+            <span className="absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cta shadow-[0_0_18px_4px_rgba(249,115,22,0.55)]" />
+          </div>
+        </div>
 
         <div className="relative flex h-full flex-col items-center justify-center px-12 text-center text-white">
           <LogoMark className="h-28 text-white dark:text-white" />
