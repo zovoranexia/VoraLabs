@@ -1,6 +1,6 @@
 # Panduan Instalasi, Konfigurasi & Pengujian Live Demos (Portofolio)
 
-Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Pixelhaus, Daily Meridian, Nexora, dll.; plus Brew & Bubble, Kafe Atsabe, Lorosa'e Express, dan Aura Dili sebagai demo sungguhan di `cafe1`, `cafe2`, `travel1`, dan `shop1`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
+Panduan ini menjelaskan cara kerja **Live Demos** — kartu **DEMO** di portofolio (Pixelhaus, Daily Meridian, Nexora, dll.; plus Brew & Bubble, Kafe Atsabe, Lorosa'e Express, dan Aura Dili, dan FoneHaus sebagai demo sungguhan di `cafe1`, `cafe2`, `travel1`, `shop1`, dan `shop2`) — dan cara memasang, mengonfigurasi, menambah, mengganti dengan aplikasi demo sungguhan, serta **menguji** situs/dashboard tersebut di VPS.
 
 Panduan ini melengkapi [`panduan-instalasi-ubuntu-vps.md`](panduan-instalasi-ubuntu-vps.md). Domain contoh: **`labs.vorakai.com`**.
 
@@ -36,7 +36,7 @@ Kartu portofolio ──[DEMO]──▶ /{bahasa}/portfolio/{slug}/preview      (
 
 ### Apa yang sebenarnya ada di demo bawaan (jujur soal batasnya)
 
-Empat demo bawaan di bawah adalah **situs tiruan responsif yang dirender server** dari konfigurasi di `src/lib/demo-sites.ts`. Mereka **tidak** punya database, login, atau data langsung: tombol bersifat dekoratif (`href="#"`) dan angka di dalamnya adalah **contoh statis**. Empat proyek lain (Brew & Bubble di `cafe1`, Kafe Atsabe di `cafe2`, Lorosa'e Express di `travel1`, Aura Dili di `shop1`) adalah **aplikasi sungguhan** di subdomain sendiri. Tujuannya: memperlihatkan desain, tata letak, dan responsivitas. Jika Anda butuh dashboard yang benar-benar bisa dipakai (login, filter, data berubah), gunakan [Bagian 5](#5-demo-fungsional-sebagai-aplikasi-terpisah-subdomain).
+Empat demo bawaan di bawah adalah **situs tiruan responsif yang dirender server** dari konfigurasi di `src/lib/demo-sites.ts`. Mereka **tidak** punya database, login, atau data langsung: tombol bersifat dekoratif (`href="#"`) dan angka di dalamnya adalah **contoh statis**. Lima proyek lain (Brew & Bubble di `cafe1`, Kafe Atsabe di `cafe2`, Lorosa'e Express di `travel1`, Aura Dili di `shop1`, FoneHaus di `shop2`) adalah **aplikasi sungguhan** di subdomain sendiri. Tujuannya: memperlihatkan desain, tata letak, dan responsivitas. Jika Anda butuh dashboard yang benar-benar bisa dipakai (login, filter, data berubah), gunakan [Bagian 5](#5-demo-fungsional-sebagai-aplikasi-terpisah-subdomain).
 
 | Proyek | Slug / alamat demo | Jenis tampilan |
 |---|---|---|

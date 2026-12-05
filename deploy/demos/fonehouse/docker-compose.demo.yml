@@ -1,0 +1,20 @@
+# Override for the FoneHaus live demo (shop2.vorakai.com). Copy it next to the repo's docker-compose.yml:
+#   cp /opt/voralabs/deploy/demos/fonehouse/docker-compose.demo.yml /opt/demos/shop2/
+# and load both files with  COMPOSE_FILE=docker-compose.yml:docker-compose.demo.yml  (already in the .env of the README).
+#
+# What it changes:
+#   - the repo's own nginx + certbot are switched off (they would fight Caddy for ports 80/443);
+#   - the web container is published on 127.0.0.1 only, so Caddy can reach it. The browser talks to ONE origin: Next.js
+#     proxies /api/* and /uploads/* to the API container itself (see apps/web/next.config.ts), so the API needs no public port.
+# `!override` needs Docker Compose v2.24 or newer (docker compose version).
+
+services:
+  web:
+    ports:
+      - "127.0.0.1:${APP_PORT:-3108}:3000"
+
+  nginx:
+    profiles: !override ["disabled"]
+
+  certbot:
+    profiles: !override ["disabled"]
