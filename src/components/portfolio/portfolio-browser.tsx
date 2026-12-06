@@ -64,8 +64,11 @@ export function PortfolioBrowser({
     <div>
       {/* filter bar */}
       <div className="sticky top-[4.5rem] z-30 -mx-4 border-b border-border bg-background/90 px-4 py-4 backdrop-blur-lg sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-2xl lg:border lg:px-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label={t("filterLabel")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+        {/* Two tidy rows: the category pills get the full width (all seven fit on one line from ~1100px), search and sort sit below. */}
+        <div className="flex flex-col gap-4">
+          {/* Phones: one swipeable row. md and up: every pill is visible (wraps onto a second line if more categories are added),
+              nothing hides behind a scroll area. */}
+          <div role="group" aria-label={t("filterLabel")} className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,#000_calc(100%-1.75rem),transparent)] [scrollbar-width:none] after:block after:w-6 after:shrink-0 after:content-[''] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 md:[mask-image:none] md:after:hidden">
             {pills.map((p) => (
               <button
                 key={p.slug}
@@ -82,8 +85,8 @@ export function PortfolioBrowser({
             ))}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <label className="relative block sm:w-72">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <label className="relative block sm:w-72 lg:w-96">
               <span className="sr-only">{t("searchLabel")}</span>
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
               <input
