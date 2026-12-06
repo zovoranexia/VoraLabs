@@ -332,6 +332,64 @@ export const projects: ProjectSeed[] = [
     inpMs: 150,
   },
   {
+    slug: "timor-marina-square",
+    category: "property",
+    featured: true,
+    sortOrder: 10,
+    daysSincePublished: 1,
+    title: "Timor Marina Square — Hotel, Residences & Leasing Platform",
+    summary: l(
+      "A hotel, apartments, retail and office-leasing platform for Dili's Lecidere twin-tower development, with online booking and a full backoffice.",
+      "Plataforma ba otél, apartamentu, loja no arrenda eskritóriu iha edifísiu na'in-rua Lecidere, Dili nian, ho rezerva online no backoffice kompletu.",
+      "Uma plataforma de hotel, apartamentos, lojas e arrendamento de escritórios para o empreendimento de duas torres de Lecidere, em Díli, com reservas online e um backoffice completo.",
+      "Platform hotel, apartemen, ritel, dan sewa kantor untuk kompleks menara kembar Lecidere di Dili, dengan pemesanan online dan backoffice lengkap.",
+      "面向帝力莱西代雷双塔综合体的酒店、公寓、商铺与写字楼租赁平台，含在线预订和完整的管理后台。",
+      "딜리 레시데레 쌍둥이 타워 단지를 위한 호텔·아파트·상가·오피스 임대 플랫폼. 온라인 예약과 완전한 백오피스를 제공합니다."
+    ),
+    clientName: "Timor Marina Square S.A.",
+    industry: "Hospitality & real estate",
+    challenge: l(
+      "Timor Marina Square is a twin-tower development in Lecidere, Dili that combines a hotel, serviced and residential apartments, retail shops and Grade-A offices. It needed one platform where guests book rooms online and tenants send leasing enquiries, with payment options that work in Timor-Leste, content in 13 languages, and a backoffice for the front desk, finance and leasing teams."
+    ),
+    solution: l(
+      "We built a Next.js platform on PostgreSQL and Redis: room search with availability holds that expire automatically, checkout by Stripe card or by wire transfer with a proof that finance verifies, and a backoffice with role-based access, a reservations calendar, housekeeping, a leasing CRM and an audit log. Calendar dates follow Dili time and money is stored in integer USD cents."
+    ),
+    features: [
+      f("Hotel booking: room search, availability holds, checkout, confirmation emails and PDF receipts"),
+      f("Serviced and residential apartments, retail shops and Grade-A offices with leasing enquiries"),
+      f("Stripe card payments confirmed by webhook, and wire transfer with a proof upload verified by finance"),
+      f("Backoffice with KPIs, a reservations calendar with walk-ins, rooms and pricing, promotions and housekeeping"),
+      f("Leasing CRM, a 13-language CMS, staff roles and an audit log"),
+      f("Dili-time dates, integer USD cents and Redis-backed rate limits"),
+    ],
+    results: [
+      { value: "13", label: l("Languages") },
+      { value: "4", label: l("Property types") },
+      { value: "5", label: l("Staff roles") },
+    ],
+    priceUsd: 4800,
+    deliveryDays: 84,
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Stripe", "Docker"],
+    tags: ["hotel", "booking", "leasing", "payments", "rbac", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs once https://hotel1.vorakai.com is up.
+    imageExt: "webp",
+    demoUrl: "https://hotel1.vorakai.com",
+    // The accounts are created by deploy/demos/hotel01/create-demo-users.sh. Both sign in at /login; staff are sent on to /admin.
+    demoLogins: [
+      { label: "Admin · hotel1.vorakai.com/login", username: "admin@timormarina.demo", password: "admin12345" },
+      { label: "User · guest account", username: "user@timormarina.demo", password: "user12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://hotel1.vorakai.com are entered
+    // (CMS → Portfolio → Timor Marina Square → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
+  },
+  {
     slug: "daily-meridian-news-magazine",
     category: "corporate",
     featured: false,

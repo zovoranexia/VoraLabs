@@ -288,7 +288,9 @@ test("stored secret is encrypted, decryptable, and tamper-evident", () => {
   assert.equal(decryptSecret(blob), secret);
   assert.notEqual(encryptSecret(secret), blob, "fresh IV every time");
   const parts = blob.split(".");
-  parts[3] = (parts[3] ?? "").replace(/.$/, (c) => (c === "A" ? "B" : "A"));
+  // Flip the FIRST character of the ciphertext: all 6 bits of it are real data. (The last base64 character carries unused padding
+  // bits, so flipping it sometimes leaves the decoded bytes unchanged, which made this check fail about 1 run in 16.)
+  parts[3] = ((parts[3] ?? "").startsWith("A") ? "B" : "A") + (parts[3] ?? "").slice(1);
   assert.throws(() => decryptSecret(parts.join(".")));
   const original = process.env.AUTH_SECRET;
   process.env.AUTH_SECRET = "a-different-auth-secret";
