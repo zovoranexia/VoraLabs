@@ -424,6 +424,19 @@ Yang **wajib** Anda sunting di `nano`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHAT
 >
 > Jika kedua kunci kosong, perlindungan nonaktif dan semua formulir tetap berfungsi. Bila hanya secret key yang diisi tanpa site key, formulir akan menolak semua kiriman, jadi isi keduanya bersamaan. Kunci uji Cloudflare (selalu lolos): site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
 
+> **Autentikasi dua faktor / 2FA (disarankan untuk semua akun admin).** Setiap pengguna CMS bisa mengaktifkannya sendiri: **My account → Two-factor authentication → Set up**. Pindai kode QR dengan aplikasi authenticator (Google Authenticator, Microsoft Authenticator, 1Password, Authy…), ketik kode 6 digit, lalu **simpan 10 kode pemulihan** yang tampil sekali (password manager atau cetak). Sesudahnya login meminta kode 6 digit setelah password.
+>
+> - **Ponsel hilang:** pakai salah satu kode pemulihan di kolom "Authentication code" (tiap kode hanya berlaku sekali). Buat kode baru di *My account*.
+> - **Kode pemulihan juga hilang:** admin lain membuka **Users → (nama) → Reset two-factor**. Jika *semua* admin terkunci, jalankan di VPS (ganti emailnya), lalu login dengan password saja dan daftar ulang:
+>
+>   ```bash
+>   cd /opt/voralabs && docker compose exec db psql -U voradev -d voradev -c "UPDATE \"User\" SET \"totpSecretEnc\"=NULL, \"totpEnabledAt\"=NULL, \"totpLastStep\"=NULL, \"recoveryHashes\"='{}' WHERE email='admin@vorakai.com';"
+>   ```
+>
+> - **Wajibkan untuk semua:** tambahkan `ADMIN_REQUIRE_2FA=true` ke `.env`, lalu `docker compose up -d`. Pengguna yang belum punya 2FA hanya bisa membuka *My account* sampai selesai mendaftar. Aktifkan setelah admin utama sendiri sudah mendaftar.
+> - **Jangan ganti `AUTH_SECRET` begitu saja:** rahasia 2FA di database dienkripsi dengan kunci turunan `AUTH_SECRET`. Jika diganti, semua authenticator tidak berlaku dan tiap pengguna harus di-reset lalu mendaftar ulang (juga membuat semua admin logout).
+> - Migrasi database untuk 2FA berjalan otomatis saat kontainer start (`prisma migrate deploy`).
+
 > Jangan menaruh kutip/tanda `$` pada nilai kata sandi buatan sendiri. Jika terpaksa memakai `$`, tulis `$$`.
 
 ---

@@ -8,7 +8,9 @@ export const dynamic = "force-dynamic";
 
 /** Every page under (panel) requires a signed-in, active user — the guard re-checks the database each request. */
 export default async function PanelLayout({ children }: { children: ReactNode }) {
-  const user = await requireUser();
+  // The layout lets a user without two-factor in (so they can reach "My account" to set it up); every page then applies the
+  // ADMIN_REQUIRE_2FA gate itself through requireUser()/requireAdmin().
+  const user = await requireUser({ allowWithout2fa: true });
   const [newLeads, unreadChats] = await Promise.all([
     prisma.lead.count({ where: { status: "NEW" } }),
     prisma.chatThread.aggregate({ where: { status: "OPEN" }, _sum: { unreadByTeam: true } }),

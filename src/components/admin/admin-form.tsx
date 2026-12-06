@@ -67,7 +67,8 @@ export function AdminForm({
 
   return (
     <ErrorsContext.Provider value={state.errors ?? {}}>
-      <form ref={formRef} onSubmit={onSubmit} className={cn("space-y-8", className)}>
+      {/* method="post": a submit before hydration must never put field values (passwords, 2FA codes) into the URL */}
+      <form ref={formRef} method="post" onSubmit={onSubmit} className={cn("space-y-8", className)}>
         {state.message && (
           <div
             role={state.ok ? "status" : "alert"}

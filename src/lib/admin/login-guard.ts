@@ -24,7 +24,8 @@ export const LOGIN_LIMITS = {
   perEmail: 100,
 } as const;
 
-export type LoginBlock = "rate_limited" | "captcha" | "captcha_unavailable";
+/** Why a sign-in stops before it is complete. The last two belong to the second step (the account has two-factor on). */
+export type LoginBlock = "rate_limited" | "captcha" | "captcha_unavailable" | "totp_required" | "totp_invalid";
 
 export interface LoginGuardDeps {
   rateLimit: (key: string, limit: number, windowMs: number) => { ok: boolean };
@@ -59,4 +60,6 @@ export const LOGIN_BLOCK_MESSAGES: Record<LoginBlock, string> = {
   rate_limited: "Too many sign-in attempts. Please wait 15 minutes and try again.",
   captcha: "Please complete the security check and try again.",
   captcha_unavailable: "The security check is temporarily unavailable. Please try again in a moment.",
+  totp_required: "Enter the 6-digit code from your authenticator app, or one of your recovery codes.",
+  totp_invalid: "That code is not valid. Check your authenticator app and try again, or use a recovery code.",
 };

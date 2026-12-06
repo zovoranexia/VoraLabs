@@ -56,6 +56,8 @@ services:
       # Cloudflare Turnstile: bot protection stays OFF until both keys are set (site key needs a rebuild).
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      # true = every admin/editor must set up two-factor (they can still reach "My account" to do it). Off by default.
+      ADMIN_REQUIRE_2FA: ${ADMIN_REQUIRE_2FA:-}
       STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
       UPLOAD_MAX_BYTES: ${UPLOAD_MAX_BYTES:-10485760}
       S3_ENDPOINT: ${S3_ENDPOINT:-}

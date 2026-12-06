@@ -17,6 +17,7 @@ import { calculateEstimate, type EstimateInput, estimateFromSearchParams, estima
 import { businessSlotsForDay, diliToUtc, isBusinessDay, toDiliDateKey } from "../src/lib/time";
 import { turnstileEnabled, verifyTurnstile } from "../src/lib/turnstile";
 import { checkLoginAttempt, LOGIN_LIMITS, type LoginGuardDeps } from "../src/lib/admin/login-guard";
+import { base32Decode, base32Encode, decryptSecret, encryptSecret, generateRecoveryCodes, generateSecret, hashRecoveryCode, looksLikeRecoveryCode, normalizeRecoveryCode, otpauthUri, stepAt, totpAt, verifyTotp } from "../src/lib/admin/totp";
 import { bookingSchema, chatMessageSchema, quoteFormSchema } from "../src/lib/validation";
 
 let passed = 0;
@@ -207,6 +208,92 @@ test("password policy rejects weak and default passwords", () => {
     assert.equal(passwordSchema.safeParse(bad).success, false, `should reject ${bad}`);
   }
   assert.ok(passwordSchema.safeParse("Correct-horse-battery-9").success);
+});
+
+// ── two-factor (TOTP, RFC 6238) ────────────────────────────────────────────────
+process.env.AUTH_SECRET ||= "unit-test-auth-secret-value";
+// RFC 6238 appendix B, HMAC-SHA1, secret "12345678901234567890" (the RFC lists 8 digits; we use the last 6).
+const RFC_SECRET = base32Encode(Buffer.from("12345678901234567890"));
+
+test("base32 round-trips and matches the RFC secret", () => {
+  assert.equal(RFC_SECRET, "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ");
+  assert.equal(base32Decode(RFC_SECRET).toString(), "12345678901234567890");
+  const s = generateSecret();
+  assert.equal(s.length, 32);
+  assert.deepEqual(base32Decode(s), base32Decode(s.toLowerCase().replace(/(.{4})/g, "$1 ")));
+});
+
+test("TOTP matches the RFC 6238 test vectors", () => {
+  const vectors: Array<[number, string]> = [
+    [59, "287082"],
+    [1111111109, "081804"],
+    [1111111111, "050471"],
+    [1234567890, "005924"],
+    [2000000000, "279037"],
+    [20000000000, "353130"],
+  ];
+  for (const [seconds, expected] of vectors) assert.equal(totpAt(RFC_SECRET, seconds * 1000), expected, `t=${seconds}`);
+});
+
+test("TOTP verification allows one step of clock drift, not more", () => {
+  const now = 1234567890 * 1000;
+  const code = totpAt(RFC_SECRET, now);
+  assert.equal(verifyTotp(RFC_SECRET, code, { now }), stepAt(now));
+  assert.equal(verifyTotp(RFC_SECRET, code, { now: now + 30_000 }), stepAt(now), "one step later still ok");
+  assert.equal(verifyTotp(RFC_SECRET, code, { now: now - 30_000 }), stepAt(now), "one step earlier still ok");
+  assert.equal(verifyTotp(RFC_SECRET, code, { now: now + 90_000 }), null, "three steps away is rejected");
+  assert.equal(verifyTotp(RFC_SECRET, " " + code.slice(0, 3) + " " + code.slice(3), { now }), stepAt(now), "spaces are ignored");
+  for (const bad of ["", "12345", "1234567", "abcdef", "000000x"]) assert.equal(verifyTotp(RFC_SECRET, bad, { now }), null, bad);
+});
+
+test("TOTP codes cannot be replayed once their step was accepted", () => {
+  const now = 1234567890 * 1000;
+  const code = totpAt(RFC_SECRET, now);
+  const step = verifyTotp(RFC_SECRET, code, { now });
+  assert.ok(step !== null);
+  assert.equal(verifyTotp(RFC_SECRET, code, { now, afterStep: step }), null);
+  assert.equal(verifyTotp(RFC_SECRET, totpAt(RFC_SECRET, now + 30_000), { now: now + 30_000, afterStep: step }), stepAt(now) + 1);
+});
+
+test("otpauth link carries issuer, account and secret", () => {
+  const uri = otpauthUri({ secret: RFC_SECRET, account: "admin@vorakai.com", issuer: "Vora Labs" });
+  assert.ok(uri.startsWith("otpauth://totp/Vora%20Labs:admin%40vorakai.com?"));
+  const params = new URL(uri).searchParams;
+  assert.equal(params.get("secret"), RFC_SECRET);
+  assert.equal(params.get("issuer"), "Vora Labs");
+  assert.equal(params.get("digits"), "6");
+  assert.equal(params.get("period"), "30");
+});
+
+test("recovery codes: format, uniqueness, normalisation and hashing", () => {
+  const codes = generateRecoveryCodes(10);
+  assert.equal(codes.length, 10);
+  assert.equal(new Set(codes).size, 10);
+  for (const c of codes) {
+    assert.match(c, /^[A-Z2-7]{5}-[A-Z2-7]{5}$/);
+    assert.ok(looksLikeRecoveryCode(c));
+    assert.equal(hashRecoveryCode(c), hashRecoveryCode(c.toLowerCase()), "case-insensitive");
+    assert.equal(hashRecoveryCode(c), hashRecoveryCode(c.replace("-", " ")), "separator-insensitive");
+  }
+  assert.equal(normalizeRecoveryCode("ab cd-ef 234"), "ABCDEF234");
+  assert.notEqual(hashRecoveryCode(codes[0]!), hashRecoveryCode(codes[1]!));
+  assert.ok(!looksLikeRecoveryCode("123456"), "a 6-digit app code is not a recovery code");
+});
+
+test("stored secret is encrypted, decryptable, and tamper-evident", () => {
+  const secret = generateSecret();
+  const blob = encryptSecret(secret);
+  assert.ok(blob.startsWith("v1."));
+  assert.ok(!blob.includes(secret));
+  assert.equal(decryptSecret(blob), secret);
+  assert.notEqual(encryptSecret(secret), blob, "fresh IV every time");
+  const parts = blob.split(".");
+  parts[3] = (parts[3] ?? "").replace(/.$/, (c) => (c === "A" ? "B" : "A"));
+  assert.throws(() => decryptSecret(parts.join(".")));
+  const original = process.env.AUTH_SECRET;
+  process.env.AUTH_SECRET = "a-different-auth-secret";
+  assert.throws(() => decryptSecret(blob), "a different AUTH_SECRET cannot read it");
+  process.env.AUTH_SECRET = original;
 });
 
 // ── Cloudflare Turnstile verification (network injected, no real calls) ───────

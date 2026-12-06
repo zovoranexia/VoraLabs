@@ -100,6 +100,13 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  // Two-factor sign-in (TOTP). The secret is AES-256-GCM encrypted (src/lib/admin/totp.ts); while `totpEnabledAt` is null a stored
+  // secret is only a pending enrolment. `totpLastStep` rejects replays; recovery codes are stored as SHA-256 hashes, single use.
+  totpSecretEnc  String?
+  totpEnabledAt  DateTime?
+  totpLastStep   Int?
+  recoveryHashes String[] @default([])
+
   leadNotes LeadNote[]
   media     Media[]
 

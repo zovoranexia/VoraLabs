@@ -3,6 +3,7 @@ import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
 import { clearLoginFailures, checkLoginAttempt, type LoginBlock } from "@/lib/admin/login-guard";
+import { clearSecondFactorAttempts, takeSecondFactorAttempt, verifySecondFactor } from "@/lib/admin/two-factor";
 import { clientIp } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
 
@@ -31,7 +32,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: { signIn: "/admin/login" },
   providers: [
     Credentials({
-      credentials: { email: {}, password: {}, turnstileToken: {} },
+      credentials: { email: {}, password: {}, turnstileToken: {}, totp: {} },
       async authorize(raw, request) {
         // Throttle + Turnstile live HERE, not in the sign-in form's server action: Auth.js also exposes this provider at
         // POST /api/auth/callback/credentials, and anything checked only in the form could be skipped by calling it directly.
@@ -47,6 +48,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const user = await prisma.user.findUnique({ where: { email } });
         const valid = await compare(password, user?.passwordHash ?? DUMMY_HASH);
         if (!user || !user.active || !valid) return null;
+
+        // Second factor. Reached only with the right password, so asking for a code reveals nothing to someone who lacks it.
+        // It lives here (not in the form) for the same reason as the throttle above: the direct endpoint must not skip it.
+        if (user.totpEnabledAt && user.totpSecretEnc) {
+          const code = typeof raw?.totp === "string" ? raw.totp.trim() : "";
+          if (!code) throw new LoginBlockedError("totp_required");
+          if (!takeSecondFactorAttempt(user.id)) throw new LoginBlockedError("rate_limited");
+          if (!(await verifySecondFactor(user.id, code))) throw new LoginBlockedError("totp_invalid");
+          clearSecondFactorAttempts(user.id);
+        }
 
         clearLoginFailures(email, ip);
         await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });

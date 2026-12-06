@@ -1,12 +1,14 @@
 "use server";
 
 import { hash } from "bcryptjs";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { idSchema } from "@/lib/admin/content";
 import { bool, done, fail, isUniqueViolation, str, zodErrors, type ActionState } from "@/lib/admin/forms";
 import { requireAdmin } from "@/lib/admin/guard";
 import { passwordSchema } from "@/lib/admin/password";
+import { disableTwoFactor } from "@/lib/admin/two-factor";
 import { prisma } from "@/lib/prisma";
 
 const baseSchema = z.object({
@@ -58,6 +60,14 @@ export async function updateUser(userId: string, _prev: ActionState, fd: FormDat
     throw error;
   }
   return done(pw?.success ? "User updated and password reset." : "User updated.");
+}
+
+/** Lets an administrator switch off another person's two-factor sign-in (lost phone and recovery codes). They can enrol again afterwards. */
+export async function resetTwoFactor(userId: string): Promise<void> {
+  await requireAdmin();
+  const id = idSchema.parse(userId);
+  await disableTwoFactor(id);
+  revalidatePath(`/admin/users/${id}`);
 }
 
 export async function deleteUser(userId: string): Promise<void> {

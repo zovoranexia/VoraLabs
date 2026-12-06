@@ -7,6 +7,8 @@ export interface ActionState {
   ok?: boolean;
   message?: string;
   errors?: Record<string, string>;
+  /** One-time two-factor recovery codes, returned once by the action that created them. */
+  recoveryCodes?: string[];
 }
 
 export const initialState: ActionState = {};
