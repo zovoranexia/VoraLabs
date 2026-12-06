@@ -1,8 +1,18 @@
 import { compare } from "bcryptjs";
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
+import { clearLoginFailures, checkLoginAttempt, type LoginBlock } from "@/lib/admin/login-guard";
+import { clientIp } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
+
+/** A refusal before the password is even looked at (throttled, or Turnstile not passed). `code` tells the form which message to show. */
+class LoginBlockedError extends CredentialsSignin {
+  constructor(block: LoginBlock) {
+    super();
+    this.code = block;
+  }
+}
 
 /**
  * Auth.js (v5) — credentials sign-in for the admin CMS, JWT sessions, role carried in the token.
@@ -21,8 +31,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: { signIn: "/admin/login" },
   providers: [
     Credentials({
-      credentials: { email: {}, password: {} },
-      async authorize(raw) {
+      credentials: { email: {}, password: {}, turnstileToken: {} },
+      async authorize(raw, request) {
+        // Throttle + Turnstile live HERE, not in the sign-in form's server action: Auth.js also exposes this provider at
+        // POST /api/auth/callback/credentials, and anything checked only in the form could be skipped by calling it directly.
+        const ip = clientIp(request);
+        const rawEmail = typeof raw?.email === "string" ? raw.email.trim().toLowerCase().slice(0, 200) : "";
+        const blocked = await checkLoginAttempt({ email: rawEmail, ip, turnstileToken: raw?.turnstileToken });
+        if (blocked) throw new LoginBlockedError(blocked);
+
         const parsed = credentialsSchema.safeParse(raw);
         if (!parsed.success) return null;
         const { email, password } = parsed.data;
@@ -31,6 +48,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const valid = await compare(password, user?.passwordHash ?? DUMMY_HASH);
         if (!user || !user.active || !valid) return null;
 
+        clearLoginFailures(email, ip);
         await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
         return { id: user.id, name: user.name, email: user.email, role: user.role };
       },

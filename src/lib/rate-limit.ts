@@ -4,6 +4,11 @@
  */
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
+/** Forget a bucket (e.g. after a successful sign-in). */
+export function resetRateLimit(key: string): void {
+  buckets.delete(key);
+}
+
 export function rateLimit(key: string, limit: number, windowMs: number): { ok: boolean; retryAfterSeconds: number } {
   const now = Date.now();
   const bucket = buckets.get(key);

@@ -16,6 +16,7 @@ import { extractHeadings, slugify } from "../src/lib/markdown";
 import { calculateEstimate, type EstimateInput, estimateFromSearchParams, estimateToSearchParams, normalizeEstimateInput } from "../src/lib/pricing";
 import { businessSlotsForDay, diliToUtc, isBusinessDay, toDiliDateKey } from "../src/lib/time";
 import { turnstileEnabled, verifyTurnstile } from "../src/lib/turnstile";
+import { checkLoginAttempt, LOGIN_LIMITS, type LoginGuardDeps } from "../src/lib/admin/login-guard";
 import { bookingSchema, chatMessageSchema, quoteFormSchema } from "../src/lib/validation";
 
 let passed = 0;
@@ -264,6 +265,56 @@ testAsync("turnstile fails closed when Cloudflare is down, slow or answers with 
   }) as typeof fetch;
   assert.deepEqual(await verifyTurnstile("t", undefined, down), { ok: false, reason: "unavailable" });
   assert.deepEqual(await verifyTurnstile("t", undefined, jsonResponse({}, 500) as typeof fetch), { ok: false, reason: "unavailable" });
+});
+
+// ── admin login guard (throttle + Turnstile order) ─────────────────────────────
+/** Fixed-window counters like the real limiter, but local to one test. */
+function fakeDeps(captcha: "pass" | "missing" | "unavailable"): LoginGuardDeps & { counted: string[] } {
+  const counts = new Map<string, number>();
+  const counted: string[] = [];
+  return {
+    counted,
+    rateLimit: (key, limit) => {
+      counted.push(key);
+      const n = (counts.get(key) ?? 0) + 1;
+      counts.set(key, n);
+      return { ok: n <= limit };
+    },
+    verifyTurnstile: async () => (captcha === "pass" ? { ok: true, skipped: false } : { ok: false, reason: captcha === "missing" ? "missing" : "unavailable" }),
+  };
+}
+
+testAsync("login guard lets a normal attempt through", async () => {
+  assert.equal(await checkLoginAttempt({ email: "a@x.com", ip: "1.1.1.1", turnstileToken: "t" }, fakeDeps("pass")), null);
+});
+
+testAsync("login guard maps Turnstile failures to distinct reasons", async () => {
+  assert.equal(await checkLoginAttempt({ email: "a@x.com", ip: "1.1.1.1", turnstileToken: undefined }, fakeDeps("missing")), "captcha");
+  assert.equal(await checkLoginAttempt({ email: "a@x.com", ip: "1.1.1.1", turnstileToken: "t" }, fakeDeps("unavailable")), "captcha_unavailable");
+});
+
+testAsync("login guard caps one account from one address after the 5th attempt", async () => {
+  const deps = fakeDeps("pass");
+  for (let i = 1; i <= LOGIN_LIMITS.perIpAndEmail; i++) assert.equal(await checkLoginAttempt({ email: "a@x.com", ip: "2.2.2.2", turnstileToken: "t" }, deps), null, `attempt ${i}`);
+  assert.equal(await checkLoginAttempt({ email: "a@x.com", ip: "2.2.2.2", turnstileToken: "t" }, deps), "rate_limited");
+  // another address is not affected
+  assert.equal(await checkLoginAttempt({ email: "a@x.com", ip: "3.3.3.3", turnstileToken: "t" }, deps), null);
+});
+
+testAsync("login guard caps everything one address sends, whatever the account", async () => {
+  const deps = fakeDeps("pass");
+  for (let i = 1; i <= LOGIN_LIMITS.perIp; i++) assert.equal(await checkLoginAttempt({ email: `u${i}@x.com`, ip: "4.4.4.4", turnstileToken: "t" }, deps), null, `request ${i}`);
+  assert.equal(await checkLoginAttempt({ email: "another@x.com", ip: "4.4.4.4", turnstileToken: "t" }, deps), "rate_limited");
+});
+
+testAsync("login guard: attempts that fail Turnstile never use up the account's budget (no lock-out by strangers)", async () => {
+  const deps = fakeDeps("missing");
+  // 15 different addresses hammer the admin's e-mail without ever passing the challenge...
+  for (let i = 1; i <= 15; i++) assert.equal(await checkLoginAttempt({ email: "admin@x.com", ip: `9.9.9.${i}`, turnstileToken: undefined }, deps), "captcha");
+  assert.equal(deps.counted.filter((k) => k.startsWith("login-pair:") || k.startsWith("login-email:")).length, 0, "per-account buckets must not be touched");
+  // ...and the real admin, who does pass it, is still welcome.
+  const real = fakeDeps("pass");
+  assert.equal(await checkLoginAttempt({ email: "admin@x.com", ip: "8.8.8.8", turnstileToken: "t" }, real), null);
 });
 
 async function runAsyncTests() {
