@@ -135,6 +135,9 @@
     "searchPlaceholder": "프로젝트, 기술 또는 태그 검색…",
     "searchLabel": "프로젝트 검색",
     "filterLabel": "업종별 필터",
+    "filters": "필터",
+    "reset": "초기화",
+    "industry": "산업",
     "sortLabel": "정렬",
     "sort": {
       "newest": "최신순",

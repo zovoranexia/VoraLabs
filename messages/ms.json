@@ -135,6 +135,9 @@
     "searchPlaceholder": "Cari projek, teknologi atau teg…",
     "searchLabel": "Cari projek",
     "filterLabel": "Tapis mengikut industri",
+    "filters": "Penapis",
+    "reset": "Tetapkan semula",
+    "industry": "Industri",
     "sortLabel": "Isih mengikut",
     "sort": {
       "newest": "Terbaharu",

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpDown, ChevronDown, Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import type { CategoryData, ProjectCardData } from "@/lib/data";
@@ -60,21 +60,50 @@ export function PortfolioBrowser({
     ...categories.map((c) => ({ slug: c.slug, name: c.name, count: counts.get(c.slug) ?? 0 })).filter((c) => c.count > 0 || c.slug === category),
   ];
 
+  const filtersActive = category !== "all" || query.trim() !== "";
+  const activeCategoryName = pills.find((p) => p.slug === category)?.name ?? category;
+  const resetFilters = () => {
+    setQuery("");
+    selectCategory("all");
+  };
+
   return (
-    <div>
-      {/* filter bar */}
-      <div className="sticky top-[4.5rem] z-30 -mx-4 border-b border-border bg-background/90 px-4 py-3 backdrop-blur-lg sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-2xl lg:border lg:px-4">
-        {/* A grid, so the two rows always run edge to edge and every control is 40px high.
-            xl and up   row 1: category pills (flex) + sort · row 2: search (flex) + result count
-            sm to xl    row 1: pills · row 2: search (flex) + sort
-            phones      pills (swipeable), search, sort stacked */}
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] xl:gap-x-4">
-          {/* Phones: one swipeable row that fades out at the edge. md and up: every pill is visible (it wraps if more categories are
-              added), nothing hides behind a scroll area. */}
+    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-10">
+      {/* ── Filters: a left panel from lg (search stays narrow, categories listed with their counts); above the results on smaller screens ── */}
+      <aside aria-label={t("filters")} className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-extrabold">{t("filters")}</h2>
+          {filtersActive && (
+            <button type="button" onClick={resetFilters} className="text-sm font-bold text-brand hover:underline">
+              {t("reset")}
+            </button>
+          )}
+        </div>
+
+        <label className="relative mt-4 block md:max-w-sm">
+          <span className="sr-only">{t("searchLabel")}</span>
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t("searchLabel")}
+            className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-9 text-sm outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/20 [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery("")} aria-label={t("clearFilters")} className="absolute right-2 top-1/2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-surface-strong">
+              <X className="size-4" aria-hidden />
+            </button>
+          )}
+        </label>
+
+        <div className="mt-5 border-t border-border pt-5">
+          <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wider text-muted lg:px-4">{t("industry")}</p>
+          {/* Phones/tablets: one swipeable row of pills that fades out at the edge. lg and up: a vertical list, name left and count right. */}
           <div
             role="group"
             aria-label={t("filterLabel")}
-            className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,#000_calc(100%-1.75rem),transparent)] [scrollbar-width:none] after:block after:w-6 after:shrink-0 after:content-[''] sm:col-span-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 md:[mask-image:none] md:after:hidden xl:col-span-1 xl:col-start-1 xl:row-start-1"
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,#000_calc(100%-1.75rem),transparent)] [scrollbar-width:none] after:block after:w-6 after:shrink-0 after:content-[''] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0 lg:[mask-image:none] lg:after:hidden"
           >
             {pills.map((p) => {
               const active = category === p.slug;
@@ -85,81 +114,82 @@ export function PortfolioBrowser({
                   aria-pressed={active}
                   onClick={() => selectCategory(p.slug)}
                   className={cn(
-                    "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition",
-                    active ? "border-brand bg-brand text-white shadow-md shadow-sky-500/25" : "border-border bg-card text-foreground/80 hover:border-brand hover:text-brand",
+                    "flex h-10 shrink-0 items-center justify-between gap-3 rounded-full px-4 text-sm font-semibold transition lg:w-full lg:text-left",
+                    active
+                      ? "bg-brand text-white shadow-md shadow-sky-500/25"
+                      : "border border-border bg-card text-foreground/80 hover:border-brand hover:text-brand lg:border-transparent lg:bg-transparent lg:hover:bg-surface-strong lg:hover:text-foreground",
                   )}
                 >
-                  {p.name}
-                  <span className={cn("rounded-full px-1.5 py-1 text-[0.6875rem] font-bold leading-none tabular-nums", active ? "bg-white/25 text-white" : "bg-surface-strong text-muted")}>{p.count}</span>
+                  <span className="whitespace-nowrap">{p.name}</span>
+                  <span className={cn("text-xs font-semibold tabular-nums", active ? "text-white/80" : "text-muted")}>{p.count}</span>
                 </button>
               );
             })}
           </div>
+        </div>
+      </aside>
 
-          <label className="relative block sm:col-start-1 sm:row-start-2">
-            <span className="sr-only">{t("searchLabel")}</span>
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("searchPlaceholder")}
-              className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-9 text-sm outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/20 [&::-webkit-search-cancel-button]:hidden"
-            />
-            {query && (
-              <button type="button" onClick={() => setQuery("")} aria-label={t("clearFilters")} className="absolute right-2 top-1/2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-surface-strong">
-                <X className="size-4" aria-hidden />
-              </button>
-            )}
-          </label>
-
-          <label className="relative block sm:col-start-2 sm:row-start-2 sm:w-52 xl:row-start-1 xl:w-48 xl:self-start">
-            <span className="sr-only">{t("sortLabel")}</span>
-            <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as SortKey)}
-              className="h-10 w-full appearance-none rounded-full border border-border bg-card pl-10 pr-9 text-sm font-semibold text-foreground outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
-            >
-              <option value="featured">{t("sort.featured")}</option>
-              <option value="newest">{t("sort.newest")}</option>
-              <option value="priceAsc">{t("sort.priceAsc")}</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-          </label>
-
-          {/* xl and up: the result count lives in the bar (it stays in view while scrolling); below xl it is the line under the bar. */}
-          <p className="hidden whitespace-nowrap text-right text-sm font-medium text-muted xl:col-start-2 xl:row-start-2 xl:block xl:self-center" role="status" aria-live="polite">
+      {/* ── Results ── */}
+      <div className="mt-8 min-w-0 lg:mt-0">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-3 border-b border-border pb-4">
+          <p className="text-base font-extrabold" role="status" aria-live="polite">
             {t("results", { count: visible.length })}
           </p>
+          {category !== "all" && (
+            <button
+              type="button"
+              onClick={() => selectCategory("all")}
+              aria-label={`${t("clearFilters")}: ${activeCategoryName}`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card pl-3.5 pr-2.5 text-sm font-semibold transition hover:border-brand"
+            >
+              {activeCategoryName}
+              <X className="size-3.5 text-muted" aria-hidden />
+            </button>
+          )}
+          {query.trim() !== "" && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label={`${t("clearFilters")}: ${query.trim()}`}
+              className="inline-flex h-9 max-w-[16rem] items-center gap-1.5 rounded-full border border-border bg-card pl-3.5 pr-2.5 text-sm font-semibold transition hover:border-brand"
+            >
+              <span className="truncate">“{query.trim()}”</span>
+              <X className="size-3.5 shrink-0 text-muted" aria-hidden />
+            </button>
+          )}
+
+          <label className="ml-auto flex items-center gap-2 text-sm font-medium text-muted">
+            <span className="whitespace-nowrap">{t("sortLabel")}</span>
+            <span className="relative block">
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SortKey)}
+                className="h-10 appearance-none rounded-full border border-border bg-card pl-4 pr-10 text-sm font-semibold text-foreground outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+              >
+                <option value="featured">{t("sort.featured")}</option>
+                <option value="newest">{t("sort.newest")}</option>
+                <option value="priceAsc">{t("sort.priceAsc")}</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+            </span>
+          </label>
         </div>
+
+        {visible.length > 0 ? (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {visible.map((p, i) => (
+              <ProjectCard key={p.id} project={p} priority={i < 3} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 rounded-3xl border border-dashed border-border bg-surface p-12 text-center">
+            <p className="text-muted">{t("empty")}</p>
+            <button type="button" onClick={resetFilters} className="mt-4 text-sm font-semibold text-brand hover:underline">
+              {t("clearFilters")}
+            </button>
+          </div>
+        )}
       </div>
-
-      <p className="mt-6 text-sm font-medium text-muted xl:hidden" role="status" aria-live="polite">
-        {t("results", { count: visible.length })}
-      </p>
-
-      {visible.length > 0 ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((p, i) => (
-            <ProjectCard key={p.id} project={p} priority={i < 4} />
-          ))}
-        </div>
-      ) : (
-        <div className="mt-10 rounded-3xl border border-dashed border-border bg-surface p-12 text-center">
-          <p className="text-muted">{t("empty")}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              selectCategory("all");
-            }}
-            className="mt-4 text-sm font-semibold text-brand hover:underline"
-          >
-            {t("clearFilters")}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

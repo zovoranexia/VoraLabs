@@ -135,6 +135,9 @@
     "searchPlaceholder": "ค้นหาโปรเจกต์ เทคโนโลยี หรือแท็ก…",
     "searchLabel": "ค้นหาโปรเจกต์",
     "filterLabel": "กรองตามอุตสาหกรรม",
+    "filters": "ตัวกรอง",
+    "reset": "รีเซ็ต",
+    "industry": "อุตสาหกรรม",
     "sortLabel": "เรียงตาม",
     "sort": {
       "newest": "ใหม่ล่าสุด",

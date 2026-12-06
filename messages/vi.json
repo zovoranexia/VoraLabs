@@ -135,6 +135,9 @@
     "searchPlaceholder": "Tìm dự án, công nghệ hoặc thẻ…",
     "searchLabel": "Tìm dự án",
     "filterLabel": "Lọc theo ngành",
+    "filters": "Bộ lọc",
+    "reset": "Đặt lại",
+    "industry": "Ngành",
     "sortLabel": "Sắp xếp theo",
     "sort": {
       "newest": "Mới nhất",

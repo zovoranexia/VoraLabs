@@ -135,6 +135,9 @@
     "searchPlaceholder": "Maghanap ng proyekto, teknolohiya o tag…",
     "searchLabel": "Maghanap ng mga proyekto",
     "filterLabel": "I-filter ayon sa industriya",
+    "filters": "Mga filter",
+    "reset": "I-reset",
+    "industry": "Industriya",
     "sortLabel": "Ayusin ayon sa",
     "sort": {
       "newest": "Pinakabago",

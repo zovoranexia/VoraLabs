@@ -135,6 +135,9 @@
     "searchPlaceholder": "Cari proyek, teknologi, atau tag…",
     "searchLabel": "Cari proyek",
     "filterLabel": "Filter berdasarkan industri",
+    "filters": "Filter",
+    "reset": "Atur ulang",
+    "industry": "Industri",
     "sortLabel": "Urutkan",
     "sort": {
       "newest": "Terbaru",

@@ -135,6 +135,9 @@
     "searchPlaceholder": "Pesquisar projetos, tecnologias ou etiquetas…",
     "searchLabel": "Pesquisar projetos",
     "filterLabel": "Filtrar por setor",
+    "filters": "Filtros",
+    "reset": "Repor",
+    "industry": "Setor",
     "sortLabel": "Ordenar por",
     "sort": {
       "newest": "Mais recentes",

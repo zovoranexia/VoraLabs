@@ -135,6 +135,9 @@
     "searchPlaceholder": "ស្វែងរកគម្រោង បច្ចេកវិទ្យា ឬស្លាក…",
     "searchLabel": "ស្វែងរកគម្រោង",
     "filterLabel": "ត្រងតាមវិស័យ",
+    "filters": "តម្រង",
+    "reset": "កំណត់ឡើងវិញ",
+    "industry": "ឧស្សាហកម្ម",
     "sortLabel": "តម្រៀបតាម",
     "sort": {
       "newest": "ថ្មីបំផុត",

@@ -135,6 +135,9 @@
     "searchPlaceholder": "ຊອກຫາໂຄງການ, ເທັກໂນໂລຢີ ຫຼື ແທັກ…",
     "searchLabel": "ຊອກຫາໂຄງການ",
     "filterLabel": "ກັ່ນຕອງຕາມອຸດສາຫະກຳ",
+    "filters": "ຕົວກັ່ນຕອງ",
+    "reset": "ຣີເຊັດ",
+    "industry": "ອຸດສາຫະກຳ",
     "sortLabel": "ຮຽງຕາມ",
     "sort": {
       "newest": "ໃໝ່ລ່າສຸດ",

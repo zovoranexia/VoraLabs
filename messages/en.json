@@ -135,6 +135,9 @@
     "searchPlaceholder": "Search projects, technologies or tags…",
     "searchLabel": "Search projects",
     "filterLabel": "Filter by industry",
+    "filters": "Filters",
+    "reset": "Reset",
+    "industry": "Industry",
     "sortLabel": "Sort by",
     "sort": {
       "newest": "Newest",

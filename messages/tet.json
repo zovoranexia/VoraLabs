@@ -135,6 +135,9 @@
     "searchPlaceholder": "Buka projetu, teknolojia ka etiketa…",
     "searchLabel": "Buka projetu",
     "filterLabel": "Filtra tuir setór",
+    "filters": "Filtru",
+    "reset": "Hahú fali",
+    "industry": "Setór",
     "sortLabel": "Ordena tuir",
     "sort": {
       "newest": "Foun liu",
