@@ -1,0 +1,17 @@
+# Override for the Timor Marina Square live demo (hotel1.vorakai.com). Copy it next to the repo's docker-compose.prod.yml:
+#   cp /opt/voralabs/deploy/demos/hotel01/docker-compose.demo.yml /opt/demos/hotel1/
+# and load both files with  COMPOSE_FILE=docker-compose.prod.yml:docker-compose.demo.yml  (already in the .env of the README).
+#
+# What it changes:
+#   - the repo's own nginx is switched off (it would fight Caddy for ports 80/443; Caddy already does TLS for this VPS);
+#   - the app container is published on 127.0.0.1 only, so Caddy can reach it.
+# Postgres and Redis stay on the private compose network (the prod file publishes no ports for them).
+# `!override` needs Docker Compose v2.24 or newer (docker compose version).
+
+services:
+  app:
+    ports:
+      - "127.0.0.1:${APP_PORT:-3109}:3000"
+
+  nginx:
+    profiles: !override ["disabled"]

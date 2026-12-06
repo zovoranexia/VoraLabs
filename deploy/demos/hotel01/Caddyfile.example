@@ -1,0 +1,29 @@
+# Caddy block for the Timor Marina Square live demo (hotel1.vorakai.com). Append it to /etc/caddy/Caddyfile, then:
+#   sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# Why the two `header_down` lines: the app sends X-Frame-Options: SAMEORIGIN, so only its own pages may frame it. The Vora Labs
+# preview viewer shows the demo in an <iframe>, so we drop that header and allow https://labs.vorakai.com with a CSP
+# frame-ancestors rule instead (the app sends no CSP of its own; the repo's nginx would have, but it is switched off here).
+#
+# No `health_uri` on purpose: Caddy only treats 2xx as healthy, and a redirect on "/" would mark the backend down (503).
+
+hotel1.vorakai.com {
+	encode zstd gzip
+
+	# Wire-transfer proofs are small images/PDFs; leave headroom for the multipart envelope.
+	request_body {
+		max_size 12MB
+	}
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3109 {
+		# The app uses the forwarded address for rate limits and audit logs.
+		header_up X-Real-IP {remote_host}
+		header_down -X-Frame-Options
+		header_down Content-Security-Policy "frame-ancestors 'self' https://labs.vorakai.com"
+	}
+}
