@@ -390,6 +390,64 @@ export const projects: ProjectSeed[] = [
     inpMs: 150,
   },
   {
+    slug: "timor-fleet",
+    category: "mobility-services",
+    featured: true,
+    sortOrder: 11,
+    daysSincePublished: 1,
+    title: "Timor Fleet — Car Rental & Fleet Management System",
+    summary: l(
+      "A car-rental information system for Timor-Leste: Dili-time availability, no double booking, local payment options and a back office with a fleet timeline and a driver app.",
+      "Sistema informasaun arrenda kareta ba Timor-Leste: disponibilidade tuir tempu Dili, la iha rezerva dupla, pagamentu lokál no backoffice ho timeline frota no aplikasaun ba drivér.",
+      "Um sistema de informação de aluguer de viaturas para Timor-Leste: disponibilidade à hora de Díli, sem reservas duplicadas, pagamentos locais e um backoffice com cronograma da frota e app para motoristas.",
+      "Sistem informasi rental mobil untuk Timor-Leste: ketersediaan berdasarkan waktu Dili, tanpa pemesanan ganda, pembayaran lokal, serta back office dengan linimasa armada dan aplikasi pengemudi.",
+      "面向东帝汶的租车信息系统：按帝力时间查询可用车辆、杜绝重复预订、支持本地支付，并配有车队时间线后台和司机端。",
+      "동티모르를 위한 렌터카 정보 시스템. 딜리 시간 기준 예약 가능 여부, 이중 예약 방지, 현지 결제 수단, 차량 타임라인 백오피스와 기사용 앱을 제공합니다."
+    ),
+    clientName: "Timor Fleet",
+    industry: "Car rental & fleet",
+    challenge: l(
+      "Timor Fleet rents cars, with or without a driver, across Timor-Leste. It needed one system where customers search, book and pay online, staff run the fleet and drivers manage their trips, in four languages, with every date following Dili time, a vehicle never booked twice, and customers' ID and licence photos kept private."
+    ),
+    solution: l(
+      "We built a Next.js platform on PostgreSQL and Redis. A database exclusion constraint makes double booking impossible, checkouts hold a vehicle for 15 minutes, and prices are shown with a transparent breakdown. Customers pay by card, bank transfer with a receipt that staff verify, or cash; ID and licence photos are watermarked and stored privately. Staff get a fleet timeline with cleaning buffers and maintenance, handover with e-signature and owner reports, and drivers get a phone-first app for trips, expenses and commission."
+    ),
+    features: [
+      f("Vehicle search on Dili time with a transparent price breakdown: base rate, extras, deposit and overtime"),
+      f("No double booking, guaranteed by a PostgreSQL exclusion constraint, with a 15-minute checkout hold"),
+      f("Stripe cards, bank transfer with receipt verification and cash, with idempotent payment webhooks"),
+      f("KYC documents watermarked and stored in private storage, reviewed by staff, with a customer blacklist"),
+      f("Back office with a fleet timeline (cleaning buffers, maintenance), handover with e-signature and owner reports"),
+      f("Phone-first driver app for trips, expenses and commission, in English, Tetum, Portuguese and Indonesian"),
+    ],
+    results: [
+      { value: "4", label: l("Languages") },
+      { value: "3", label: l("Payment methods") },
+      { value: "3", label: l("Staff roles") },
+    ],
+    priceUsd: 4600,
+    deliveryDays: 91,
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Stripe", "Docker"],
+    tags: ["rental", "fleet", "booking", "payments", "rbac", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs once https://car1.vorakai.com is up.
+    imageExt: "webp",
+    demoUrl: "https://car1.vorakai.com",
+    // The accounts are created by deploy/demos/timorfleet/create-demo-users.sh. Both sign in at /login; the admin is an OWNER and lands in /admin.
+    demoLogins: [
+      { label: "Admin · car1.vorakai.com/login", username: "admin@timorfleet.demo", password: "admin12345" },
+      { label: "User · customer account", username: "user@timorfleet.demo", password: "user12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://car1.vorakai.com are entered
+    // (CMS → Portfolio → Timor Fleet → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
+  },
+  {
     slug: "daily-meridian-news-magazine",
     category: "corporate",
     featured: false,
