@@ -1,0 +1,30 @@
+# Caddy block for the Timor Fleet live demo (car1.vorakai.com). Append it to /etc/caddy/Caddyfile, then:
+#   sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# FIRST check the block is not there yet (a second copy makes Caddy refuse the whole file: "ambiguous site definition"):
+#   grep -n "^car1.vorakai.com" /etc/caddy/Caddyfile     (must print nothing)
+#
+# Why `header_down`: the Vora Labs preview viewer shows the demo in an <iframe>. The app sends no frame headers of its own,
+# so we only add a CSP frame-ancestors rule that allows https://labs.vorakai.com (and the site itself).
+#
+# No `health_uri` on purpose: Caddy only treats 2xx as healthy, and a redirect on "/" would mark the backend down (503).
+
+car1.vorakai.com {
+	encode zstd gzip
+
+	# KYC photos are downscaled in the browser (<= 1600 px WebP); leave headroom for the multipart envelope.
+	request_body {
+		max_size 12MB
+	}
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3110 {
+		# The app uses the forwarded address for rate limits and audit logs.
+		header_up X-Real-IP {remote_host}
+		header_down Content-Security-Policy "frame-ancestors 'self' https://labs.vorakai.com"
+	}
+}

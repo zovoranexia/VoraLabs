@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.github
+.devdb
+.dev-storage
+.env
+.env.*
+!.env.example
+*.log
+.claude

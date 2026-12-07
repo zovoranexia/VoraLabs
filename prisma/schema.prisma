@@ -119,7 +119,7 @@ model User {
 
 model Category {
   id        String   @id @default(cuid())
-  slug      String   @unique // property | fnb | education | corporate | ecommerce | logistics-saas
+  slug      String   @unique // property | fnb | education | corporate | ecommerce | logistics-saas | mobility-services
   name      Json // LocalizedText
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())

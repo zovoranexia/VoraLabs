@@ -161,7 +161,8 @@
       "education": "教育",
       "corporate": "企业",
       "ecommerce": "电子商务",
-      "logistics-saas": "物流 / SaaS"
+      "logistics-saas": "物流 / SaaS",
+      "mobility-services": "出行服务"
     }
   },
   "preview": {
