@@ -507,6 +507,66 @@ export const projects: ProjectSeed[] = [
     inpMs: 150,
   },
   {
+    slug: "timor-plaza",
+    category: "corporate",
+    featured: false,
+    sortOrder: 13,
+    daysSincePublished: 1,
+    title: "Timor Plaza — Dili Central Precinct Platform",
+    summary: l(
+      "A multilingual website and staff back office for a mall, office and hotel precinct: store and corporate directory, cinema, promotions, leasing enquiries and careers in one app.",
+      "Website multilingua no back office ba staff ba prédiu sentru komersiál, eskritóriu no hotel: diretóriu loja no kompañia, sinema, promosaun, pergunta aluga no karreira iha aplikasaun ida de'it.",
+      "Um website multilingue e back office para um complexo de centro comercial, escritórios e hotel: diretório de lojas e empresas, cinema, promoções, pedidos de arrendamento e carreiras numa só aplicação.",
+      "Situs multibahasa dan back office staf untuk kawasan mal, perkantoran, dan hotel: direktori toko dan perusahaan, bioskop, promo, pertanyaan sewa ruang, dan lowongan kerja dalam satu aplikasi.",
+      "面向购物中心、写字楼和酒店综合体的多语言网站与员工后台：商铺与企业名录、影院、促销、租赁咨询和招聘，集于一个应用。",
+      "쇼핑몰·오피스·호텔 복합단지를 위한 다국어 웹사이트와 직원용 백오피스: 매장·기업 디렉터리, 영화관, 프로모션, 임대 문의, 채용을 하나의 앱으로 제공합니다."
+    ),
+    clientName: "Timor Plaza",
+    industry: "Retail & commercial property",
+    challenge: l(
+      "A mixed-use precinct in central Dili, with a shopping mall, corporate buildings and a hotel, needs one website that shows its stores, offices, promotions, cinema, leasing space and vacancies in many languages. Behind it, small teams with different responsibilities (marketing, leasing, HR, front desk) must keep it up to date without seeing or breaking each other's data, with every change traceable, all prices in US dollars and all times in Dili time."
+    ),
+    solution: l(
+      "We built the public website and the staff back office as one Next.js application on PostgreSQL. Visitors browse a filterable store and corporate directory, promotions and news, cinema showtimes, leasing spaces and a careers page with online applications, in 13 languages. Staff sign in to a back office with six roles, optional two-factor authentication and an append-only audit log protected by database triggers; leasing leads and job applicants move through Kanban boards, and CVs can only be downloaded by HR through an audited endpoint."
+    ),
+    features: [
+      f("Store, dining and corporate directory with building and floor structure, logos, opening hours and live open/closed status in Dili time"),
+      f("Promotions, events and news with scheduled publishing and automatic expiry, plus cinema listings with showtimes and prices"),
+      f("Leasing spaces with an enquiry CRM: lead Kanban board, general inbox, notes and assignees"),
+      f("Careers mini-ATS with vacancies, an online application form, applicant board and audited CV downloads"),
+      f("Six staff roles with permissions enforced at the proxy, in pages and in every API handler, optional TOTP two-factor and an immutable audit log"),
+      f("13 interface languages with localised SEO (canonical links, hreflang, sitemap, structured data) and a keyboard-driven site search"),
+    ],
+    results: [
+      { value: "13", label: l("Languages") },
+      { value: "6", label: l("Staff roles") },
+      { value: "66", label: l("Tenant listings") },
+    ],
+    priceUsd: 5600,
+    deliveryDays: 105,
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Better Auth", "Tailwind CSS", "Docker"],
+    tags: ["directory", "leasing", "cinema", "careers", "rbac", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs from https://store1.vorakai.com
+    // (desktop + mobile = the home page, inner = the signed-in admin dashboard).
+    imageExt: "webp",
+    demoUrl: "https://store1.vorakai.com",
+    // The accounts are created by deploy/demos/timorplaza/create-demo-users.sh. Everyone signs in at /admin/login.
+    demoLogins: [
+      { label: "Admin · store1.vorakai.com/admin/login", username: "admin@timorplaza.demo", password: "admin12345" },
+      { label: "Staff · marketing manager", username: "marketing@timorplaza.demo", password: "staff12345" },
+      { label: "Staff · leasing officer", username: "leasing@timorplaza.demo", password: "staff12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://store1.vorakai.com are entered
+    // (CMS → Portfolio → Timor Plaza → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
+  },
+  {
     slug: "daily-meridian-news-magazine",
     category: "corporate",
     featured: false,
