@@ -7,7 +7,7 @@ import type { DemoLogin } from "@/lib/content-types";
 import { cn } from "@/lib/utils";
 
 /** One credential value with a copy button. */
-function CopyValue({ label, value }: { label: string; value: string }) {
+function CopyValue({ label, value, onCopy }: { label: string; value: string; onCopy?: () => void }) {
   const t = useTranslations("demoLogin");
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -16,6 +16,7 @@ function CopyValue({ label, value }: { label: string; value: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
+      onCopy?.();
       setCopied(true);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1600);
@@ -43,8 +44,8 @@ function CopyValue({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** List of public demo accounts (e.g. Admin / Barista) with copy buttons. */
-export function DemoLoginList({ logins, className }: { logins: DemoLogin[]; className?: string }) {
+/** List of public demo accounts (e.g. Admin / Barista) with copy buttons. `onCopy` gets a short "which login, which field" label. */
+export function DemoLoginList({ logins, className, onCopy }: { logins: DemoLogin[]; className?: string; onCopy?: (what: string) => void }) {
   const t = useTranslations("demoLogin");
   return (
     <ul className={cn("space-y-4", className)}>
@@ -52,8 +53,8 @@ export function DemoLoginList({ logins, className }: { logins: DemoLogin[]; clas
         <li key={`${l.username}-${i}`} className="rounded-2xl border border-border bg-card p-3.5">
           {l.label && <p className="mb-2.5 text-sm font-extrabold">{l.label}</p>}
           <div className="space-y-2.5">
-            <CopyValue label={t("username")} value={l.username} />
-            <CopyValue label={t("password")} value={l.password} />
+            <CopyValue label={t("username")} value={l.username} onCopy={() => onCopy?.(`${l.label || l.username} · username`)} />
+            <CopyValue label={t("password")} value={l.password} onCopy={() => onCopy?.(`${l.label || l.username} · password`)} />
           </div>
         </li>
       ))}

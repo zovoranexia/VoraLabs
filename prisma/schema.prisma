@@ -481,3 +481,33 @@ model PageSeo {
   noIndex     Boolean  @default(false)
   updatedAt   DateTime @updatedAt
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Live-demo activity (privacy-minded visitor log for the Live Preview viewer; see src/lib/demo-activity.ts)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// One row per event in the preview viewer. `ip` is SHORTENED by default (IPv4 last octet and IPv6 below /48 zeroed) unless
+/// DEMO_LOG_FULL_IP=true; `visitorHash` is a salted per-day hash, so unique visitors can be counted without a stable identifier.
+/// Rows older than DEMO_LOG_RETENTION_DAYS (default 90) are deleted automatically.
+model DemoVisit {
+  id          String   @id @default(cuid())
+  projectSlug String
+  /// view | open_new_tab | show_logins | copy_login | viewport
+  event       String
+  /// Event detail, e.g. the viewport name or the demo-login label (never the password).
+  detail      String?
+  ip          String?
+  visitorHash String
+  country     String? // from Cloudflare's CF-IPCountry header when the site is proxied by Cloudflare
+  device      String // desktop | mobile | tablet | bot
+  browser     String?
+  os          String?
+  userAgent   String?
+  referrer    String?
+  locale      String?
+  isBot       Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([projectSlug, createdAt])
+}

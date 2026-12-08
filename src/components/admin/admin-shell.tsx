@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Activity,
   BookOpen,
   CalendarClock,
   ChevronsLeft,
@@ -81,6 +82,7 @@ export function AdminShell({
         { href: "/admin/leads", label: "Leads", icon: Inbox, badge: badges.leads },
         { href: "/admin/bookings", label: "Consultations", icon: CalendarClock },
         { href: "/admin/chat", label: "Live chat", icon: MessagesSquare, badge: badges.chat },
+        { href: "/admin/demo-activity", label: "Demo activity", icon: Activity, adminOnly: true },
       ],
     },
     {

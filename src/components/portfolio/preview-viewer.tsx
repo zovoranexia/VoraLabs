@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { DemoLogin } from "@/lib/content-types";
 import { formatUsd } from "@/lib/currency";
+import { trackDemo, trackDemoView } from "@/lib/demo-activity-client";
 import { cn } from "@/lib/utils";
 
 type Viewport = "desktop" | "tablet" | "mobile";
@@ -40,6 +41,17 @@ export function PreviewViewer({
   const [loaded, setLoaded] = useState(false);
   const [loginsOpen, setLoginsOpen] = useState(false);
   const loginsRef = useRef<HTMLDivElement>(null);
+
+  // Visitor log (see src/lib/demo-activity.ts): one "view" per demo per session window.
+  useEffect(() => {
+    trackDemoView(slug);
+  }, [slug]);
+
+  function chooseViewport(key: Viewport) {
+    if (key === viewport) return;
+    setViewport(key);
+    trackDemo(slug, "viewport", key);
+  }
 
   useEffect(() => {
     if (!loginsOpen) return;
@@ -82,7 +94,7 @@ export function PreviewViewer({
             <button
               key={key}
               type="button"
-              onClick={() => setViewport(key)}
+              onClick={() => chooseViewport(key)}
               aria-pressed={viewport === key}
               className={cn(
                 "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold transition",
@@ -103,7 +115,10 @@ export function PreviewViewer({
                 type="button"
                 aria-expanded={loginsOpen}
                 aria-haspopup="dialog"
-                onClick={() => setLoginsOpen((v) => !v)}
+                onClick={() => {
+                  if (!loginsOpen) trackDemo(slug, "show_logins");
+                  setLoginsOpen((v) => !v);
+                }}
                 className="inline-flex h-9 items-center gap-2 rounded-full border border-white/25 px-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 <KeyRound className="size-4 text-sky-300" aria-hidden />
@@ -112,7 +127,7 @@ export function PreviewViewer({
               {loginsOpen && (
                 <div role="dialog" aria-label={tl("title")} className="absolute right-0 top-full z-30 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-border bg-background p-4 text-foreground shadow-2xl">
                   <p className="mb-3 text-sm text-muted">{tl("hint")}</p>
-                  <DemoLoginList logins={demoLogins} />
+                  <DemoLoginList logins={demoLogins} onCopy={(what) => trackDemo(slug, "copy_login", what)} />
                 </div>
               )}
             </div>
@@ -125,6 +140,7 @@ export function PreviewViewer({
             href={demoUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackDemo(slug, "open_new_tab")}
             className="inline-flex size-9 items-center justify-center rounded-full border border-white/25 text-white transition hover:bg-white/10"
             aria-label={t("openNewTab")}
             title={t("openNewTab")}

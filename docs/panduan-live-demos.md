@@ -108,6 +108,25 @@ Catatan penting:
 - Untuk menyembunyikan satu demo sementara: ubah proyek menjadi **Unpublish**.
 - Perubahan di CMS langsung tampil (cache dibersihkan otomatis).
 
+### 3.1 Catatan aktivitas demo (Admin → Demo activity)
+
+Setiap kali orang membuka viewer (`/portfolio/<slug>/preview`), situs mencatat satu baris di tabel `DemoVisit`. Halaman **Admin → Demo activity** (khusus ADMIN) menampilkan ringkasan per demo (tampilan, pengunjung unik per hari, buka di tab baru, melihat login, menyalin login), perangkat, negara, dan daftar aktivitas terbaru dengan filter demo, periode, dan jenis kejadian, plus **Export CSV**.
+
+Yang dicatat: waktu, demo, jenis kejadian (`view`, `open_new_tab`, `show_logins`, `copy_login`, `viewport`), IP, negara, browser/OS/perangkat, asal kunjungan (tanpa query string), bahasa, dan ID pengunjung harian (hash bergaram yang berganti tiap hari, jadi tidak bisa mengikuti satu orang lintas hari). Password demo yang disalin **tidak** disimpan, hanya "login mana, kolom apa".
+
+| Pengaturan (`.env`) | Bawaan | Arti |
+|---|---|---|
+| `DEMO_LOG_FULL_IP` | `false` | IP disimpan **dipersingkat** (`203.0.113.57` → `203.0.113.0`; IPv6 hanya 3 grup pertama). Isi `true` untuk menyimpan IP utuh. |
+| `DEMO_LOG_RETENTION_DAYS` | `90` | Baris yang lebih lama dihapus otomatis (dibersihkan paling sering sekali per jam). |
+
+Batasan dan catatan:
+
+- Hanya **viewer di labs** yang tercatat. Apa yang dilakukan pengunjung *di dalam* demo (aplikasi dan database terpisah) tidak terlihat di sini; untuk itu pakai log akses Caddy per subdomain atau log audit aplikasi demo itu sendiri.
+- Pengunjung yang mengirim **Do-Not-Track** atau **Global Privacy Control** tidak dicatat sama sekali. Crawler dan bot pratinjau tautan ditandai `Bot` dan disembunyikan secara bawaan (centang *Include bots* untuk melihatnya).
+- **Negara** hanya terisi bila labs berada di belakang proxy Cloudflare (header `CF-IPCountry`); tanpa itu kolomnya kosong.
+- Tabel baru dibuat oleh migrasi `20261208120000_demo_visit`, yang berjalan otomatis saat kontainer start (`prisma migrate deploy`).
+- IP adalah data pribadi: cantumkan pencatatan ini di kebijakan privasi situs.
+
 ---
 
 ## 4. Mengubah isi & menambah demo bawaan baru
