@@ -133,7 +133,8 @@ try {
     await client.send("Network.enable");
     for (const pair of cookieSpec.split(";")) {
       const [name, ...rest] = pair.trim().split("=");
-      if (name) await client.send("Network.setCookie", { name, value: rest.join("="), url: base });
+      // `secure` is required for cookies with a __Secure-/__Host- prefix (e.g. Auth.js session cookies on https sites).
+      if (name) await client.send("Network.setCookie", { name, value: rest.join("="), url: base, secure: base.startsWith("https:") });
     }
   }
 

@@ -448,6 +448,65 @@ export const projects: ProjectSeed[] = [
     inpMs: 150,
   },
   {
+    slug: "wms-integrated",
+    category: "corporate",
+    featured: true,
+    sortOrder: 12,
+    daysSincePublished: 1,
+    title: "WMS Integrated — Enterprise Warehouse Management System",
+    summary: l(
+      "A warehouse management system with scan-verified receiving, picking and packing, FIFO/FEFO stock, multi-warehouse control and an Integration Hub for ERP, accounting, marketplace and shipping.",
+      "Sistema jestaun armazén ho simu, pick no pack ne'ebé verifika ho scan, stok FIFO/FEFO, kontrolu armazén barak no Integration Hub ba ERP, kontabilidade, marketplace no transporte.",
+      "Um sistema de gestão de armazéns com receção, picking e embalamento verificados por leitura, stock FIFO/FEFO, controlo multi-armazém e um Integration Hub para ERP, contabilidade, marketplace e transporte.",
+      "Sistem manajemen gudang dengan penerimaan, picking, dan packing yang diverifikasi lewat pemindaian, stok FIFO/FEFO, kontrol multi-gudang, serta Integration Hub untuk ERP, akuntansi, marketplace, dan pengiriman.",
+      "仓库管理系统：扫码核验的收货、拣货与打包，FIFO/FEFO 库存，多仓控制，以及连接 ERP、财务、电商平台和物流的集成中心。",
+      "스캔으로 검증하는 입고·피킹·패킹, FIFO/FEFO 재고, 다중 창고 관리, ERP·회계·마켓플레이스·운송 연동 허브를 갖춘 창고관리시스템입니다."
+    ),
+    clientName: "WMS Integrated",
+    industry: "Warehousing & logistics",
+    challenge: l(
+      "A distribution business running warehouses in Timor-Leste needs one system that knows exactly what is on every shelf: goods received and quality-checked, put away to the right bin, reserved for orders, picked and packed without mistakes, shipped, and returned if needed. Stock and money have to agree to the cent, every change has to be traceable, and the warehouse must exchange events with ERP, accounting, marketplace and courier systems, in four languages with all times in Dili time."
+    ),
+    solution: l(
+      "We built a Next.js platform on PostgreSQL and Redis around an append-only stock ledger that the database itself protects with triggers and constraints. Inbound goes through scan-based receiving, QC and a putaway engine; allocation follows FEFO or FIFO; outbound runs from an SLA queue through route-optimised picking, scan-verified packing and manifest handover, with returns handled as RMAs. An Integration Hub delivers outbox events to signed webhooks with retries and a dead-letter queue, and role-based access, an audit viewer and analytics cover the management side."
+    ),
+    features: [
+      f("Scan-based receiving, QC and a putaway engine with zone, temperature, size and capacity rules"),
+      f("FIFO/FEFO allocation, transfers between warehouses and blind cycle counts with manager approval"),
+      f("Outbound with an SLA queue, route-optimised picking, scan-verified packing, manifests and courier handover, plus RMA returns"),
+      f("Append-only stock ledger protected by database triggers, with moving-average and FIFO valuation and balanced journals"),
+      f("Integration Hub: transactional outbox, signed webhooks with retries and a dead-letter queue, and a REST API with idempotency keys"),
+      f("Analytics, labour KPIs, ABC analysis and an audit viewer, with five roles and four languages (English, Tetum, Portuguese, Indonesian)"),
+    ],
+    results: [
+      { value: "4", label: l("Languages") },
+      { value: "5", label: l("Staff roles") },
+      { value: "57", label: l("Data models") },
+    ],
+    priceUsd: 6800,
+    deliveryDays: 120,
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Docker"],
+    tags: ["warehouse", "inventory", "logistics", "integration", "rbac", "multilingual"],
+    // Real, live site — screenshots captured with scripts/capture-demo-screenshots.mjs once https://warehouse1.vorakai.com is up.
+    imageExt: "webp",
+    demoUrl: "https://warehouse1.vorakai.com",
+    // The accounts are created by deploy/demos/wms/create-demo-users.sh. Everyone signs in at /login.
+    demoLogins: [
+      { label: "Admin · warehouse1.vorakai.com/login", username: "admin@wms.local", password: "admin12345" },
+      { label: "Staff · warehouse manager", username: "manager@wms.local", password: "staff12345" },
+      { label: "Staff · operator (scanner screens)", username: "operator1@wms.local", password: "staff12345" },
+    ],
+    // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://warehouse1.vorakai.com are entered
+    // (CMS → Portfolio → WMS Integrated → "Performance snapshot").
+    perfScore: 90,
+    accessibilityScore: 95,
+    seoScore: 95,
+    bestPracticesScore: 95,
+    lcpMs: 2200,
+    clsScore: 0.02,
+    inpMs: 150,
+  },
+  {
     slug: "daily-meridian-news-magazine",
     category: "corporate",
     featured: false,
