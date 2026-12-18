@@ -550,12 +550,11 @@ export const projects: ProjectSeed[] = [
     // (desktop + mobile = the home page, inner = the signed-in admin dashboard).
     imageExt: "webp",
     demoUrl: "https://store1.vorakai.com",
-    // The accounts are created by deploy/demos/timorplaza/create-demo-users.sh. Everyone signs in at /admin/login.
-    demoLogins: [
-      { label: "Admin · store1.vorakai.com/admin/login", username: "admin@timorplaza.demo", password: "admin12345" },
-      { label: "Staff · marketing manager", username: "marketing@timorplaza.demo", password: "staff12345" },
-      { label: "Staff · leasing officer", username: "leasing@timorplaza.demo", password: "staff12345" },
-    ],
+    // Demo logins are intentionally NOT shown on the card or in the viewer. The seed only rewrites demoLogins when the field is
+    // present, so an EMPTY list (not an omitted field) is what clears logins already stored. The staff accounts still exist on the
+    // live site (deploy/demos/timorplaza/create-demo-users.sh, sign-in at /admin/login); to show them again, list them here
+    // ({ label, username: "admin@timorplaza.demo", password: "admin12345" }, …) and re-seed.
+    demoLogins: [],
     // NOT MEASURED: placeholders until Lighthouse / PageSpeed numbers for https://store1.vorakai.com are entered
     // (CMS → Portfolio → Timor Plaza → "Performance snapshot").
     perfScore: 90,
