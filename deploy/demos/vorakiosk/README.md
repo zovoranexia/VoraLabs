@@ -68,6 +68,8 @@ Vora Kiosk **selalu** meminta kode authenticator (TOTP) saat staf masuk, dan sek
    curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3113/
    ```
 
+   Bila RAM VPS sempit, build image di mesin lain lalu kirim (`docker save vorakioskdemo-backend vorakioskdemo-web -o vk.tar`, salin, `docker load -i vk.tar`) dan jalankan `docker compose up -d` tanpa `--build`; begitulah pemasangan pertama di `kiosk1` dilakukan.
+
    `migrate` berjalan lebih dulu (tabel, *trigger*, dan invarian buku besar), lalu layanan lain start. Situs harus menjawab `200`.
    Satu image backend dipakai bersama oleh semua layanan Go, jadi Compose menampilkan `Built` beberapa kali untuk image yang sama.
 
@@ -109,10 +111,10 @@ Vora Kiosk **selalu** meminta kode authenticator (TOTP) saat staf masuk, dan sek
 7. **Reset otomatis setiap malam** (akun dipakai bersama, jadi pengunjung bisa mengganti password, mendaftar ulang authenticator, atau mengunci akun):
 
    ```bash
-   ( crontab -l 2>/dev/null | grep -v kiosk1/reset-demo.sh; echo "30 18 * * * /opt/demos/kiosk1/reset-demo.sh >> /opt/demos/kiosk1/reset.log 2>&1" ) | crontab -
+   ( crontab -l 2>/dev/null | grep -v kiosk1/reset-demo.sh; echo "30 3 * * * /opt/demos/kiosk1/reset-demo.sh >> /opt/demos/kiosk1/reset.log 2>&1" ) | crontab -
    ```
 
-   `30 18 * * *` (UTC, bila jam server UTC) = 03.30 waktu Dili. Reset menghapus **hanya** kontainer dan volume proyek Compose `vorakioskdemo`, lalu mengisi data lagi; image tidak di-build ulang. Halaman `/demo-access` sudah memberi tahu pengunjung bahwa demo direset setiap malam.
+   Jam VPS memakai `Asia/Dili` (`timedatectl show -p Timezone --value`), jadi `30 3 * * *` = 03.30 waktu Dili. Jika jam server UTC, pakai `30 18 * * *`. Reset menghapus **hanya** kontainer dan volume proyek Compose `vorakioskdemo`, lalu mengisi data lagi; image tidak di-build ulang. Halaman `/demo-access` sudah memberi tahu pengunjung bahwa demo direset setiap malam.
 
 ## Uji coba (sudah dijalankan di mesin pengembangan)
 
