@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  Demo access page for the Vora Kiosk live demo, served by Caddy at https://kiosk1.vorakai.com/demo-access
+  (README step 6 copies it to /opt/demos/kiosk1/demo-access/index.html).
+
+  Vora Kiosk requires an authenticator code for every staff sign-in and again before sensitive actions. This page shows
+  the live codes for the shared demo accounts, so visitors do not need an authenticator app. The seeds below are the FIXED
+  development seeds from the upstream seed-dev (backend/cmd/vkctl/main.go); they only exist in the demo database, which is
+  wiped every night. Codes are computed in the browser (RFC 6238: SHA-1, 6 digits, 30 s); nothing is sent anywhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vora Kiosk demo access</title>
+<style>
+  :root {
+    --bg: #000; --panel: #08090a; --panel-2: #0e1111; --line: #161b1a; --line-2: #252d2b;
+    --ink: #f4f6f5; --ink-2: #c6cecb; --muted: #7f8986; --teal: #14b593; --teal-hi: #2fd3ad; --teal-ink: #3bd9b4;
+    --warn: #f2b935; --bad: #ff7468; --mint: #a6eda4; --mint-ink: #0b2410;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Arial, "Helvetica Neue", Helvetica, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; }
+  p { margin: 8px 0; color: var(--ink-2); }
+  a { color: var(--teal-ink); }
+  code { font-family: inherit; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 6px; color: var(--ink); }
+  .note { border: 1px solid var(--line-2); border-left: 3px solid var(--warn); background: var(--panel); padding: 10px 14px; border-radius: 6px; color: var(--ink-2); margin: 16px 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 6px; background: var(--teal); color: #000; font-weight: bold; text-decoration: none; }
+  .btn:hover { background: var(--teal-hi); }
+  .btn.alt { background: var(--mint); color: var(--mint-ink); }
+  .table { width: 100%; border-collapse: collapse; border: 1px solid var(--line-2); }
+  .table th, .table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .table th { color: var(--muted); font-weight: normal; font-size: 13px; background: var(--panel); }
+  .wrap { overflow-x: auto; }
+  .user { font-weight: bold; }
+  .roles { color: var(--ink-2); font-size: 13px; }
+  .code { font-size: 22px; font-weight: bold; letter-spacing: 2px; color: var(--teal-ink); white-space: nowrap; }
+  .next { font-size: 14px; color: var(--muted); letter-spacing: 1px; white-space: nowrap; }
+  .copy { cursor: pointer; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink-2); border-radius: 4px; padding: 3px 8px; font: inherit; font-size: 12px; margin-left: 6px; }
+  .copy:hover { color: var(--ink); border-color: var(--teal); }
+  .timer { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 6px 0 10px; }
+  .bar { flex: 0 0 160px; height: 4px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--teal); width: 100%; }
+  ol { color: var(--ink-2); padding-left: 22px; }
+  ol li { margin: 6px 0; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vora Kiosk live demo</h1>
+  <p>Village agents sell EDTL prepaid electricity tokens for cash, and every dollar lands in a double-entry ledger.
+     This demo is fully simulated: payments go to a bundled EDTL simulator, no real money or real tokens are involved,
+     and <strong>everything is wiped and seeded again every night</strong>.</p>
+
+  <div class="btns">
+    <a class="btn" href="/back-office/login" target="_blank" rel="noopener">Open the Back Office</a>
+    <a class="btn alt" href="/pos" target="_blank" rel="noopener">Open the Web POS</a>
+    <a class="btn alt" href="/" target="_blank" rel="noopener">Public website</a>
+  </div>
+
+  <h2>Back Office staff</h2>
+  <p>Every account uses the password <code>vorakiosk-dev-2026</code> <button class="copy" data-copy="vorakiosk-dev-2026">copy</button>
+     plus the 6-digit authenticator code shown here. The back office asks for a code again before token reveals,
+     approvals and settings changes.</p>
+  <div class="timer"><span class="bar"><i id="bar"></i></span><span id="left">…</span></div>
+  <div class="wrap">
+    <table class="table">
+      <thead><tr><th>Username</th><th>Roles</th><th>Code now</th><th>Next code</th></tr></thead>
+      <tbody id="staff"></tbody>
+    </table>
+  </div>
+  <div class="note">These accounts are shared by every visitor. A code can be used only once per account: if the back office
+     says the code was already used, enter the <strong>next code</strong> (it is accepted straight away), or wait for the
+     timer. If an account is locked or its password was changed by someone else, use another account; the nightly reset
+     restores them all.</div>
+
+  <h2>Agents (Web POS)</h2>
+  <p>Every agent uses the PIN <code>246810</code> <button class="copy" data-copy="246810">copy</button>. Agents start with an opening float; the company holds USD 50,000 of simulated EDTL prefund.</p>
+  <div class="wrap">
+    <table class="table">
+      <thead><tr><th>Agent code</th><th>Type</th><th>Business</th><th>Area</th></tr></thead>
+      <tbody>
+        <tr><td class="user">MA-DIL-0001</td><td>Master agent</td><td>Distribuidora Dili</td><td>Dili</td></tr>
+        <tr><td class="user">SA-DIL-0001</td><td>Suku agent</td><td>Kiosk Comoro</td><td>Dili · Comoro</td></tr>
+        <tr><td class="user">SA-DIL-0002</td><td>Suku agent</td><td>Loja Bairro Pite</td><td>Dili · Bairro Pite</td></tr>
+        <tr><td class="user">MA-BAU-0001</td><td>Master agent</td><td>Baucau Float</td><td>Baucau</td></tr>
+        <tr><td class="user">SA-BAU-0001</td><td>Suku agent</td><td>Loja Ximenes</td><td>Baucau · Buruma</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Sell a token on the Web POS</h2>
+  <p>Each Web POS has its own signing key that never leaves the browser, so staff must register your browser before it can sell.</p>
+  <ol>
+    <li>Open the <a href="/pos" target="_blank" rel="noopener">Web POS</a> in this browser and note the device fingerprint it shows.
+        The POS starts in Tetun; once paired, switch to English under <strong>Konfigurasaun → Lian</strong>.</li>
+    <li>In the <a href="/back-office/login" target="_blank" rel="noopener">Back Office</a>, sign in as <code>itilman</code> or <code>jsoares</code> (helpdesk).</li>
+    <li>Go to <strong>Agents</strong>, pick an agent, then <strong>Devices → Register Web POS</strong>, enter the fingerprint and check that the code matches the one on the POS.</li>
+    <li>The Web POS opens by itself once the device is registered. Sell a token: enter a meter number and the amount, check the meter, then confirm with the agent PIN <code>246810</code>.</li>
+  </ol>
+
+  <h2>Test meter numbers</h2>
+  <p>Use any meter number of at least 11 digits, for example <code>14123456780</code>. The simulated tariff is USD 0.20 per kWh.
+     The last two digits make the simulator behave differently:</p>
+  <div class="wrap">
+    <table class="table">
+      <thead><tr><th>Meter ends in</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td class="user">anything else</td><td>Token issued straight away</td></tr>
+        <tr><td class="user">14</td><td>Invalid meter, refused at the inquiry</td></tr>
+        <tr><td class="user">51</td><td>Declined by EDTL (meter blocked); the held amount goes back to the agent's float</td></tr>
+        <tr><td class="user">91</td><td>Declined: EDTL host unavailable</td></tr>
+        <tr><td class="user">68</td><td>Pending, then the token arrives after the second status check</td></tr>
+        <tr><td class="user">69</td><td>Stays pending and ends in manual review, resolved by one staff member and approved by a second</td></tr>
+        <tr><td class="user">25</td><td>The payment never reaches EDTL; a later status check proves it, and the hold is released</td></tr>
+        <tr><td class="user">99</td><td>EDTL answers after the POS gave up waiting; a status check then delivers the token</td></tr>
+        <tr><td class="user">77</td><td>The reply carries a forged signature and is rejected; the real token is recovered by a status check</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p id="cryptoerr" class="err" hidden>This browser cannot compute the codes (it needs Web Crypto over HTTPS).</p>
+</main>
+<script>
+(function () {
+  // Fixed development seeds from the upstream seed-dev (backend/cmd/vkctl/main.go).
+  var staff = [
+    ["aadmin", "Ana Soares", "admin (users, settings; cannot move money)", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXA"],
+    ["sadmin", "Second Admin", "admin, reviewer", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXB"],
+    ["lbelo", "Lucia Belo", "NOC operator, reviewer", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXC"],
+    ["mguterres", "Mariana Guterres", "approver, treasury checker, reconciliation", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXD"],
+    ["adasilva", "Abílio da Silva", "treasury maker, reconciliation", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXE"],
+    ["itilman", "Isabel Tilman", "helpdesk (agents, devices)", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXF"],
+    ["jsoares", "José Soares", "helpdesk (agents, devices)", "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXG"]
+  ];
+  var subtle = window.crypto && window.crypto.subtle;
+  var tbody = document.getElementById("staff");
+  var cells = [];
+
+  staff.forEach(function (s) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><span class="user"></span><br><span class="roles"></span></td><td class="roles"></td>' +
+      '<td><span class="code">······</span><button class="copy">copy</button></td><td class="next">······</td>';
+    tr.querySelector(".user").textContent = s[0];
+    tr.querySelector("span.roles").textContent = s[1];
+    tr.querySelector("td.roles").textContent = s[2];
+    tbody.appendChild(tr);
+    cells.push({ secret: s[3], now: tr.querySelector(".code"), next: tr.querySelector(".next"), btn: tr.querySelector("button") });
+  });
+
+  function base32(s) {
+    var alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", bits = "", out = [];
+    s.replace(/=+$/, "").toUpperCase().split("").forEach(function (c) {
+      bits += ("00000" + alpha.indexOf(c).toString(2)).slice(-5);
+    });
+    for (var i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.substr(i, 8), 2));
+    return new Uint8Array(out);
+  }
+
+  var keys = {};
+  function key(secret) {
+    if (!keys[secret]) keys[secret] = subtle.importKey("raw", base32(secret), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+    return keys[secret];
+  }
+
+  function totp(secret, step) {
+    var msg = new Uint8Array(8), v = step;
+    for (var i = 7; i >= 0; i--) { msg[i] = v & 0xff; v = Math.floor(v / 256); }
+    return key(secret).then(function (k) { return subtle.sign("HMAC", k, msg); }).then(function (sig) {
+      var h = new Uint8Array(sig), o = h[h.length - 1] & 0x0f;
+      var n = ((h[o] & 0x7f) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1000000;
+      return ("000000" + n).slice(-6);
+    });
+  }
+
+  var shown = -1;
+  function tick() {
+    var t = Date.now() / 1000, step = Math.floor(t / 30), left = 30 - (t % 30);
+    document.getElementById("bar").style.width = (left / 30 * 100) + "%";
+    document.getElementById("left").textContent = "Codes change in " + Math.ceil(left) + " s";
+    if (step === shown) return;
+    shown = step;
+    cells.forEach(function (c) {
+      totp(c.secret, step).then(function (code) { c.now.textContent = code; c.btn.setAttribute("data-copy", code); });
+      totp(c.secret, step + 1).then(function (code) { c.next.textContent = code; });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-copy]") : null;
+    if (!b || !navigator.clipboard) return;
+    navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+      var old = b.textContent; b.textContent = "copied"; setTimeout(function () { b.textContent = old; }, 1200);
+    });
+  });
+
+  if (!subtle) { document.getElementById("cryptoerr").hidden = false; return; }
+  tick();
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>

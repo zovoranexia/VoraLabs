@@ -1,0 +1,67 @@
+# Caddy block for the Vora Kiosk live demo (kiosk1.vorakai.com). Append it to /etc/caddy/Caddyfile, then:
+#   sudo -u caddy caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# FIRST check the block is not there yet (a second copy makes Caddy refuse the whole file: "ambiguous site definition"):
+#   grep -n "^kiosk1.vorakai.com" /etc/caddy/Caddyfile     (must print nothing)
+#
+# Routing follows the upstream nginx config (deploy/nginx/vorakiosk.conf), folded into one host:
+#   /api/bo/*     -> back office service (127.0.0.1:3114), prefix stripped; /noc/stream is a live event stream, so it is
+#                    neither compressed nor buffered
+#   /api/agent/*  -> agent API (127.0.0.1:3115), prefix stripped
+#   /demo-access  -> the static page with the demo logins and live authenticator codes (README step 6)
+#   everything else -> the Next.js website, Back Office and Web POS (127.0.0.1:3113)
+# The metrics and readiness endpoints stay internal (404), as upstream.
+#
+# Why the `header_down` lines: the website sends  X-Frame-Options: DENY , so no other site may frame it. The Vora Labs
+# preview viewer shows the demo in an <iframe>, so we drop that header and add a CSP that allows https://labs.vorakai.com
+# to frame it. Session cookies are SameSite=Strict, which still works there: labs.vorakai.com and kiosk1.vorakai.com are
+# the same site.
+#
+# Client addresses: Caddy replaces any X-Forwarded-For sent by the browser with the visitor's address; the Go services
+# trust it only from private addresses (VK_TRUSTED_PROXIES in docker-compose.demo.yml).
+
+kiosk1.vorakai.com {
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	handle_path /api/bo/* {
+		@internal path /metrics
+		respond @internal 404
+		# 20 MB: bank statement uploads (as upstream)
+		request_body {
+			max_size 20MB
+		}
+		reverse_proxy 127.0.0.1:3114 {
+			flush_interval -1
+		}
+	}
+
+	handle_path /api/agent/* {
+		@internal path /metrics /readyz
+		respond @internal 404
+		request_body {
+			max_size 1MB
+		}
+		reverse_proxy 127.0.0.1:3115
+	}
+
+	handle /demo-access {
+		root * /opt/demos/kiosk1/demo-access
+		rewrite * /index.html
+		file_server
+		header {
+			Cache-Control "no-store"
+			Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'self' https://labs.vorakai.com"
+		}
+	}
+
+	handle {
+		encode zstd gzip
+		reverse_proxy 127.0.0.1:3113 {
+			header_down -X-Frame-Options
+			header_down +Content-Security-Policy "frame-ancestors 'self' https://labs.vorakai.com"
+		}
+	}
+}
